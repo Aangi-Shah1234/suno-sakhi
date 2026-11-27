@@ -783,8 +783,268 @@ body {
   margin-top: 12px;
 }
 
-@media (max-width: 1024px) {
+/* ================= MOBILE-FIRST RESPONSIVE ================= */
+
+/* Onboarding Banner */
+.onboarding-banner {
+  background: linear-gradient(135deg, rgba(251, 113, 133, 0.18), rgba(251, 191, 36, 0.12));
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: 18px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.onboard-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.onboard-title {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--rose);
+}
+
+.onboard-dismiss {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 2px 6px;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.feature-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.4;
+}
+
+.feature-chip .fc-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.feature-chip .fc-text strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.78rem;
+  margin-bottom: 1px;
+}
+
+.onboard-why {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+}
+
+.onboard-why strong { color: var(--gold); }
+
+/* Tablet: 2 col */
+@media (max-width: 1100px) {
+  .grid-3col {
+    grid-template-columns: 260px 1fr;
+  }
+
+  .right-panel {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Mobile: single column */
+@media (max-width: 768px) {
+  .workstation-shell {
+    padding: 10px 12px 20px;
+    gap: 12px;
+  }
+
+  .topbar {
+    padding: 10px 14px;
+    border-radius: 14px;
+    gap: 10px;
+  }
+
+  .brand-title { font-size: 1rem; }
+  .brand-sub { display: none; }
+
+  /* Topbar: stack brand above controls */
+  .topbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .topbar-right {
+    flex-wrap: nowrap;
+    gap: 7px;
+  }
+
+  /* Hide audio-only label text, keep button smaller */
+  #audio-only-label { font-size: 0.68rem; }
+
+  .btn-panic {
+    padding: 6px 11px;
+    font-size: 0.72rem;
+  }
+
+  .btn-panic span { display: none; }
+
+  /* Full-width single column */
   .grid-3col {
     grid-template-columns: 1fr;
+    gap: 12px;
   }
+
+  /* Collapse left panel into horizontal chips row */
+  .left-panel {
+    gap: 12px;
+  }
+
+  .lang-stack {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+
+  .lang-btn {
+    flex: 1;
+    text-align: center;
+    min-width: 90px;
+    padding: 8px 10px;
+    font-size: 0.78rem;
+  }
+
+  /* Tool buttons full width touch-friendly */
+  .tool-btn {
+    padding: 12px 14px;
+    font-size: 0.84rem;
+    border-radius: 14px;
+  }
+
+  /* Voice ORB — larger, centered, easy to tap */
+  .orb {
+    width: 190px;
+    height: 190px;
+  }
+
+  .orb-core {
+    width: 128px;
+    height: 128px;
+  }
+
+  .orb-core svg {
+    width: 44px;
+    height: 44px;
+  }
+
+  .stage-heading {
+    font-size: 1.25rem;
+  }
+
+  .stage-sub {
+    font-size: 0.82rem;
+  }
+
+  .db-meter-wrap {
+    width: 90%;
+  }
+
+  /* Wispr bar larger on mobile */
+  .wispr-wrap {
+    padding: 8px 10px;
+    border-radius: 16px;
+  }
+
+  .wispr-wrap input {
+    font-size: 0.9rem;
+  }
+
+  .btn-send {
+    width: 40px;
+    height: 40px;
+    font-size: 1.1rem;
+  }
+
+  /* Right panel cards */
+  .glass-card {
+    border-radius: 14px;
+    padding: 14px 14px;
+  }
+
+  .fir-textarea {
+    min-height: 100px;
+    font-size: 0.75rem;
+  }
+
+  /* Emergency row: 3 equal cols, big touch targets */
+  .emergency-row {
+    gap: 8px;
+  }
+
+  .em-btn {
+    padding: 13px 4px;
+    font-size: 0.82rem;
+    border-radius: 12px;
+  }
+
+  /* Feature grid on mobile: 1 col */
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Fake call phone fits screen */
+  .fakecall-phone {
+    width: 90vw;
+    max-width: 340px;
+    height: auto;
+    min-height: 480px;
+    padding: 32px 20px;
+  }
+
+  .caller-name { font-size: 1.7rem; }
+  .fakecall-avatar { font-size: 3.8rem; }
+}
+
+/* Very small screens (360px wide) */
+@media (max-width: 400px) {
+  .topbar-right {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .orb {
+    width: 160px;
+    height: 160px;
+  }
+
+  .orb-core {
+    width: 110px;
+    height: 110px;
+  }
+
+  .stage-heading { font-size: 1.1rem; }
+
+  .em-btn { font-size: 0.74rem; padding: 11px 2px; }
+
+  .lang-btn { font-size: 0.72rem; min-width: 80px; }
 }

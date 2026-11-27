@@ -61,6 +61,23 @@ let analyserRAF = null;
 
 const sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
 
+// ================= ONBOARDING BANNER DISMISS =================
+const onboardingBanner = document.getElementById("onboarding-banner");
+const dismissOnboard = document.getElementById("dismiss-onboard");
+if (dismissOnboard && onboardingBanner) {
+  // Hide if previously dismissed
+  if (localStorage.getItem("ss_onboard_dismissed")) {
+    onboardingBanner.style.display = "none";
+  }
+  dismissOnboard.addEventListener("click", () => {
+    onboardingBanner.style.transition = "opacity 0.4s ease";
+    onboardingBanner.style.opacity = "0";
+    setTimeout(() => { onboardingBanner.style.display = "none"; }, 420);
+    localStorage.setItem("ss_onboard_dismissed", "1");
+  });
+}
+
+
 // ================= 1. BACKEND STATUS =================
 async function checkStatus() {
   try {

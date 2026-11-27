@@ -140,6 +140,62 @@
     "helplineLabel": "Call 181 for Shelter"
   },
   {
+    "id": "stridhan",
+    "badge": "Stridhan Rights (BNS Sec 85 & Hindu Law)",
+    "title": "Your Gold & Jewellery Belongs Only to You",
+    "keywords": ["stridhan", "gold", "gehna", "jewellery", "jewelry", "saree", "clothes", "gifts", "in-law took", "sasural ne liya", "maa ka diya"],
+    "body": "Stridhan includes all gifts received before, during and after marriage — gold, jewellery, clothes, cash. It legally belongs solely to you. If in-laws/husband refuse to return it, you can file a criminal complaint under BNS Sec 85 and civil suit for recovery. No time limit to file.",
+    "speech": {
+      "hi-IN": "आपका स्त्रीधन — शादी से पहले, दौरान, और बाद में मिला सोना, गहने, कपड़े, नकदी — कानूनी रूप से सिर्फ आपका है। कोई भी इसे जबरदस्ती नहीं रख सकता। वापस न करने पर आप बीएनएस धारा 85 के तहत आपराधिक शिकायत दर्ज करा सकती हैं।",
+      "gu-IN": "તમારું સ્ત્રીધન — લગ્ન પહેલા, દરમ્યાન અને પછી મળેલ સોનું, દાગીના, કપડાં, રોકડ — કાયદેસર રીતે ફક્ત તમારું છે. કોઈ જબરદસ્તી રાખી ન શકે. ન આપે તો BNS કલમ 85 હેઠળ ફોજદારી ફરિયાદ કરી શકો.",
+      "en-IN": "Your stridhan — all gifts received before, during, and after marriage — legally belongs solely to you. If your husband or in-laws refuse to return it, you can file a criminal complaint under BNS Section 85. There is no time limit to file this case."
+    },
+    "helpline": "15100",
+    "helplineLabel": "Call 15100 Free Legal Aid"
+  },
+  {
+    "id": "acid_attack",
+    "badge": "BNS Sec 124 (Acid Attack)",
+    "title": "Acid Attack — Immediate Legal Rights",
+    "keywords": ["acid", "tezab", "burn", "jala", "attack", "face", "disfigure"],
+    "body": "Acid attack is punishable with minimum 10 years imprisonment under BNS Section 124. The government must provide free medical treatment under Supreme Court orders. Nirbhaya Fund covers treatment and rehabilitation. File Zero FIR at any police station immediately.",
+    "speech": {
+      "hi-IN": "एसिड हमला BNS की धारा 124 के तहत न्यूनतम 10 साल की सजा का अपराध है। सुप्रीम कोर्ट के आदेश से आपको मुफ्त चिकित्सा का पूरा अधिकार है। किसी भी पुलिस स्टेशन में तुरंत ज़ीरो FIR दर्ज करें।",
+      "gu-IN": "એસિડ હુમલો BNS કલમ 124 હેઠળ ન્યૂનતમ 10 વર્ષની સજાનો ગુનો છે. સુપ્રીમ કોર્ટના આદેશ મુજબ તમને મફત સારવારનો સંપૂર્ણ અધિકાર છે. તાત્કાલિક ઝીરો FIR નોંધાવો.",
+      "en-IN": "Acid attack is a minimum 10-year imprisonment offense under BNS Section 124. The Supreme Court mandates free government medical treatment for survivors. File a Zero FIR at any police station immediately."
+    },
+    "helpline": "112",
+    "helplineLabel": "Call 112 Police Emergency"
+  },
+  {
+    "id": "nri_abuse",
+    "badge": "NRI Domestic Abuse & Passport Rights",
+    "title": "NRI Husband Abuse — What You Can Do From India",
+    "keywords": ["nri", "abroad", "foreign", "husband went", "visa", "passport", "us", "uk", "canada", "dubai", "stranded"],
+    "body": "If your NRI husband abandoned you or took your passport, India's Ministry of External Affairs runs a dedicated NRI Marriage Cell. You can register your marriage, block his OCI/passport renewal, and get maintenance orders enforced via bilateral treaties. Call MEA helpline 1800-11-8111.",
+    "speech": {
+      "hi-IN": "अगर आपके NRI पति ने आपको छोड़ दिया है या आपका पासपोर्ट रोक लिया है, तो विदेश मंत्रालय का NRI शादी प्रकोष्ठ आपकी मदद करेगा। आप उनके OCI या पासपोर्ट नवीनीकरण को रोक सकती हैं। मुफ्त हेल्पलाइन 1800-11-8111 पर कॉल करें।",
+      "gu-IN": "જો NRI પતિ તમને છોડી ગયા કે પાસપોર્ટ રોક્યો, તો MEA NRI Marriage Cell મદદ કરે છે. OCI/પાસપોર્ટ રિન્યૂઅલ રોકી શકાય. મફત: 1800-11-8111.",
+      "en-IN": "If your NRI husband abandoned you or seized your passport, the Ministry of External Affairs NRI Marriage Cell can help. You can block his OCI renewal, file for maintenance, and get court orders enforced. Call MEA helpline 1800-11-8111 free."
+    },
+    "helpline": "18001118111",
+    "helplineLabel": "MEA NRI Marriage Cell"
+  },
+  {
+    "id": "maintenance",
+    "badge": "BNSS Sec 144 (Maintenance Rights)",
+    "title": "Monthly Maintenance — Even Without Divorce",
+    "keywords": ["maintenance", "alimony", "guzara", "paisa nahi", "paise nahi deta", "support", "monthly", "kharcha paani"],
+    "body": "Under BNSS Section 144, you can claim monthly maintenance from your husband even without filing for divorce. Courts can direct immediate interim maintenance within days of filing. Even unmarried live-in partners of 'reasonable duration' can claim maintenance.",
+    "speech": {
+      "hi-IN": "आप बिना तलाक लिए भी अपने पति से BNSS की धारा 144 के तहत मासिक गुजारा भत्ता पाने की हकदार हैं। कोर्ट कुछ ही दिनों में अंतरिम खर्चे का आदेश दे सकता है। 15100 पर मुफ्त कानूनी सहायता लें।",
+      "gu-IN": "BNSS કલમ 144 હેઠળ, છૂટાછેડા લીધા વિના પણ પતિ પાસેથી માસિક ભરણપોષણ મળી શકે. કોર્ટ ચોક્કસ દિવસોમાં અંતરિમ ખર્ચ આપી શકે. 15100 પર વિના મૂલ્યે.",
+      "en-IN": "Under BNSS Section 144, you are entitled to monthly maintenance from your husband even without filing for divorce. Courts can order interim maintenance quickly. Call 15100 for a free government lawyer to file your application."
+    },
+    "helpline": "15100",
+    "helplineLabel": "Call 15100 Free Legal Aid"
+  },
+  {
     "id": "sos",
     "badge": "Silent Emergency Trigger",
     "title": "Immediate Safety & 112 Routing",
