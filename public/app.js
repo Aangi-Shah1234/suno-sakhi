@@ -1,5 +1,5 @@
-// Suno-Sakhi Frontend — Connected to Verified Legal RAG Backend
-// Zero Sign-In • Ephemeral Session Memory • Wispr Flow + Optional Sarvam TTS
+// Suno-Sakhi — Aura Rose & Midnight AI Safety Workstation
+// SQLite Verified RAG + Acoustic Decibel Sentinel + Zero-FIR Drafter + Fake Call Escort
 
 const mainApp = document.getElementById("main-app");
 const disguiseScreen = document.getElementById("disguise-screen");
@@ -7,7 +7,6 @@ const panicBtn = document.getElementById("panic-btn");
 const unhideBtn = document.getElementById("unhide-btn");
 
 const ragModeLabel = document.getElementById("rag-mode-label");
-const themeToggle = document.getElementById("theme-toggle");
 const audioOnlyBtn = document.getElementById("audio-only-btn");
 const audioOnlyLabel = document.getElementById("audio-only-label");
 
@@ -18,6 +17,10 @@ const statusSub = document.getElementById("status-sub");
 const speakingBar = document.getElementById("speaking-bar");
 const stopAudioBtn = document.getElementById("stop-audio-btn");
 const repeatSlowBtn = document.getElementById("repeat-slow-btn");
+
+const dbReadout = document.getElementById("db-readout");
+const acousticBadge = document.getElementById("acoustic-badge");
+const dbFill = document.getElementById("db-fill");
 
 const wisprInput = document.getElementById("wispr-input");
 const wisprSendBtn = document.getElementById("wispr-send-btn");
@@ -30,6 +33,19 @@ const smartActions = document.getElementById("smart-actions");
 const clearCardBtn = document.getElementById("clear-card-btn");
 const wipeTimerEl = document.getElementById("wipe-timer");
 
+const firPreview = document.getElementById("fir-preview");
+const copyFirBtn = document.getElementById("copy-fir-btn");
+const downloadFirBtn = document.getElementById("download-fir-btn");
+
+const codewordToggle = document.getElementById("codeword-toggle");
+const codewordInput = document.getElementById("codeword-input");
+
+const fakeCallBtn = document.getElementById("fake-call-btn");
+const fakeCallModal = document.getElementById("fake-call-modal");
+const declineCallBtn = document.getElementById("decline-call-btn");
+const answerCallBtn = document.getElementById("answer-call-btn");
+const callTimer = document.getElementById("call-timer");
+
 const langBtns = document.querySelectorAll(".lang-btn");
 const stripBtns = document.querySelectorAll(".strip-btn");
 
@@ -40,59 +56,55 @@ let lastSpokenText = "";
 let lastFallbackEnglish = "";
 let wipeInterval = null;
 let currentAudioEl = null;
+let audioCtx = null;
+let analyserRAF = null;
 
-// Ephemeral session ID (lives only in RAM, wiped on Quick Hide or tab close)
 const sessionId = "sess_" + Math.random().toString(36).slice(2, 10);
 
-// ================= 1. BACKEND STATUS CHECK =================
-async function checkBackendStatus() {
+// ================= 1. BACKEND STATUS =================
+async function checkStatus() {
   try {
     const res = await fetch("/api/status");
     const data = await res.json();
-    if (data.mode === "live_ai_rag") {
-      ragModeLabel.textContent = "Zero-Trace • Live AI RAG";
-    } else {
-      ragModeLabel.textContent = "Zero-Trace • Verified Offline RAG (No Key Needed)";
-    }
+    ragModeLabel.textContent =
+      data.mode === "live_ai_rag"
+        ? "SQLite RAG • Live AI Active"
+        : "SQLite Verified RAG • Zero-Trace";
   } catch {
-    ragModeLabel.textContent = "No Sign-In • Zero-Trace";
+    ragModeLabel.textContent = "Zero-Trace • Offline Safe";
   }
 }
-checkBackendStatus();
+checkStatus();
 
-// ================= 2. THEME, AUDIO-ONLY & AUTO-WIPE =================
-themeToggle.addEventListener("click", () => {
-  const curr = document.documentElement.getAttribute("data-theme");
-  document.documentElement.setAttribute("data-theme", curr === "light" ? "dark" : "light");
-});
-
+// ================= 2. AUDIO-ONLY & AUTO-WIPE =================
 audioOnlyBtn.addEventListener("click", () => {
   audioOnlyMode = !audioOnlyMode;
   audioOnlyLabel.textContent = audioOnlyMode ? "Audio-Only: On" : "Audio-Only: Off";
-  if (audioOnlyMode) smartCard.classList.add("hidden");
+  smartCard.classList.toggle("hidden", audioOnlyMode);
 });
 
-clearCardBtn.addEventListener("click", wipeSmartCard);
+clearCardBtn.addEventListener("click", wipeCards);
 
-function wipeSmartCard() {
+function wipeCards() {
   if (wipeInterval) clearInterval(wipeInterval);
-  smartCard.classList.add("fading");
-  setTimeout(() => {
-    smartCard.classList.add("hidden");
-    smartCard.classList.remove("fading");
-  }, 380);
+  smartBadge.textContent = "Wiped Safely";
+  smartTitle.textContent = "Session Cleared";
+  smartBody.textContent = "All temporary guidance and drafts have been cleared from view.";
+  firPreview.value = "";
 }
 
 function startAutoWipeTimer() {
   if (wipeInterval) clearInterval(wipeInterval);
-  let secondsLeft = 30;
-  wipeTimerEl.textContent = `Auto-wipes in ${secondsLeft}s`;
+  let sec = 30;
+  wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
   wipeInterval = setInterval(() => {
-    secondsLeft--;
-    if (secondsLeft <= 0) {
-      wipeSmartCard();
+    sec--;
+    if (sec <= 0) {
+      wipeCards();
+      clearInterval(wipeInterval);
+      wipeTimerEl.textContent = "Wiped";
     } else {
-      wipeTimerEl.textContent = `Auto-wipes in ${secondsLeft}s`;
+      wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
     }
   }, 1000);
 }
@@ -150,10 +162,8 @@ async function speak(text, lang, rate = 0.92, fallbackEnglish = null) {
   lastSpokenText = text;
   lastFallbackEnglish = fallbackEnglish || text;
   repeatSlowBtn.classList.remove("hidden");
-
   stopAllAudio();
 
-  // Try Sarvam AI TTS first if key is configured on backend
   try {
     const res = await fetch("/api/tts", {
       method: "POST",
@@ -170,7 +180,7 @@ async function speak(text, lang, rate = 0.92, fallbackEnglish = null) {
       return;
     }
   } catch {
-    // Fall through to browser synthesis
+    // Fall back to browser TTS
   }
 
   if (!("speechSynthesis" in window)) return;
@@ -178,13 +188,12 @@ async function speak(text, lang, rate = 0.92, fallbackEnglish = null) {
   const hasNative = voices.some((v) =>
     v.lang.toLowerCase().startsWith(lang.split("-")[0].toLowerCase())
   );
-
   const textToSpeak = !hasNative && fallbackEnglish ? fallbackEnglish : text;
   const u = new SpeechSynthesisUtterance(textToSpeak);
-  const chosenVoice = pickVoice(hasNative ? lang : "en-IN");
-  if (chosenVoice) {
-    u.voice = chosenVoice;
-    u.lang = chosenVoice.lang;
+  const v = pickVoice(hasNative ? lang : "en-IN");
+  if (v) {
+    u.voice = v;
+    u.lang = v.lang;
   } else {
     u.lang = "en-US";
   }
@@ -200,18 +209,13 @@ function stopAllAudio() {
     currentAudioEl.pause();
     currentAudioEl = null;
   }
-  if ("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-  }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   speakingBar.classList.add("hidden");
 }
 
-window.repeatSlowly = function () {
-  if (lastSpokenText) {
-    speak(lastSpokenText, currentLang, 0.75, lastFallbackEnglish);
-  }
+window.repeatSlowly = () => {
+  if (lastSpokenText) speak(lastSpokenText, currentLang, 0.75, lastFallbackEnglish);
 };
-
 repeatSlowBtn.addEventListener("click", window.repeatSlowly);
 stopAudioBtn.addEventListener("click", stopAllAudio);
 
@@ -219,8 +223,23 @@ if ("speechSynthesis" in window) {
   window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
 }
 
-// ================= 5. QUERY BACKEND VERIFIED LEGAL RAG =================
+// ================= 5. BACKEND QUERY + ZERO-FIR DRAFTER + CODE-WORD =================
 async function askBackend(queryText) {
+  const clean = (queryText || "").trim();
+  const secretPhrase = (codewordInput.value || "").trim().toLowerCase();
+
+  // Check Secret Code-Word Trigger
+  if (codewordToggle.checked && secretPhrase && clean.toLowerCase().includes(secretPhrase)) {
+    acousticBadge.textContent = "Silent SOS Armed";
+    statusSub.textContent = "Secret code-word detected. Preparing silent 112 & GPS...";
+    askBackendDirect("bachao emergency police 112");
+    return;
+  }
+
+  askBackendDirect(clean);
+}
+
+async function askBackendDirect(queryText) {
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
@@ -235,24 +254,15 @@ async function askBackend(queryText) {
       smartBadge.textContent = data.badge;
       smartTitle.textContent = data.title;
       smartBody.textContent = data.body;
+      firPreview.value = data.firDraft || "";
 
-      let extraBtn = "";
-      if (data.id === "shelter") {
-        extraBtn = `<button id="gps-btn" class="action-btn action-primary" onclick="locateNearest()">Find Nearest Centre via GPS</button>`;
-      }
-
-      const shareMsg = encodeURIComponent(
-        `Note: Helpline ${data.helpline}. Keep this number saved.`
-      );
-
+      const shareMsg = encodeURIComponent(`Note: Helpline ${data.helpline}. Keep saved.`);
       smartActions.innerHTML = `
-        ${extraBtn}
-        <a href="tel:${data.helpline}" class="action-btn ${data.id === "sos" || data.id === "kidnapping" ? "action-danger" : "action-primary"}">${data.helplineLabel}</a>
-        <a href="https://wa.me/?text=${shareMsg}" target="_blank" rel="noopener" class="action-btn action-secondary">Share Safely (Context-Free)</a>
-        <button class="action-btn action-secondary" onclick="repeatSlowly()">🔁 Repeat Slowly</button>
+        <button id="gps-btn" class="action-btn btn-gold" onclick="locateNearest()">📍 Nearest Sakhi Centre (GPS)</button>
+        <a href="tel:${data.helpline}" class="action-btn ${data.id === "sos" || data.id === "kidnapping" ? "btn-danger" : "btn-rose"}">${data.helplineLabel}</a>
+        <a href="https://wa.me/?text=${shareMsg}" target="_blank" rel="noopener" class="action-btn btn-dark-outline">Share Safely (Context-Free)</a>
       `;
-
-      smartCard.classList.remove("hidden", "fading");
+      smartCard.classList.remove("hidden");
       startAutoWipeTimer();
     }
   } catch {
@@ -260,7 +270,24 @@ async function askBackend(queryText) {
   }
 }
 
-// GPS Nearest Sakhi Centre Lookup via Backend Haversine API
+// Copy & Download Zero-FIR Draft
+copyFirBtn.addEventListener("click", () => {
+  if (!firPreview.value) return;
+  navigator.clipboard.writeText(firPreview.value);
+  copyFirBtn.textContent = "Copied ✓";
+  setTimeout(() => (copyFirBtn.textContent = "Copy Draft"), 1500);
+});
+
+downloadFirBtn.addEventListener("click", () => {
+  if (!firPreview.value) return;
+  const blob = new Blob([firPreview.value], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "Zero_FIR_Draft.txt";
+  a.click();
+});
+
+// GPS Nearest Centre
 window.locateNearest = function () {
   const btn = document.getElementById("gps-btn");
   if (!btn) return;
@@ -271,10 +298,10 @@ window.locateNearest = function () {
       const url = lat != null ? `/api/nearest-centre?lat=${lat}&lng=${lng}` : "/api/nearest-centre";
       const res = await fetch(url);
       const data = await res.json();
-      const distText = data.distanceKm != null ? ` (${data.distanceKm} km away)` : "";
-      btn.textContent = `${data.centre.name}${distText}`;
+      const dist = data.distanceKm != null ? ` (${data.distanceKm} km away)` : "";
+      btn.textContent = `${data.centre.name}${dist}`;
     } catch {
-      btn.textContent = "Nearest: District Sakhi One Stop Centre (Call 181)";
+      btn.textContent = "District Sakhi One Stop Centre (Call 181)";
     }
   };
 
@@ -282,7 +309,6 @@ window.locateNearest = function () {
     fetchNearest(null, null);
     return;
   }
-
   navigator.geolocation.getCurrentPosition(
     (pos) => fetchNearest(pos.coords.latitude, pos.coords.longitude),
     () => fetchNearest(null, null),
@@ -290,22 +316,64 @@ window.locateNearest = function () {
   );
 };
 
-// Quick Strip Buttons
-const stripQueryMap = {
+// Topic Buttons
+const topicMap = {
   dv: "husband domestic violence home",
+  harassment: "someone is harassing me eve teasing",
+  posh: "workplace office boss harassment posh",
+  false_case: "false case blackmail cyber threat",
   legal: "free lawyer legal aid",
-  shelter: "nearest sakhi shelter centre",
-  sos: "bachao emergency police 112"
+  shelter: "nearest sakhi shelter centre"
 };
 
 stripBtns.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const q = stripQueryMap[btn.dataset.query] || btn.dataset.query;
-    askBackend(q);
-  });
+  btn.addEventListener("click", () => askBackend(topicMap[btn.dataset.query] || btn.dataset.query));
 });
 
-// ================= 6. VOICE RECOGNITION & WISPR FLOW =================
+// ================= 6. REAL-TIME ACOUSTIC DECIBEL SENTINEL =================
+function startDecibelMonitor(stream) {
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = audioCtx.createMediaStreamSource(stream);
+    const analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 256;
+    src.connect(analyser);
+    const dataArray = new Uint8Array(analyser.frequencyBinCount);
+
+    const tick = () => {
+      if (!isListening) return;
+      analyser.getByteFrequencyData(dataArray);
+      const avg = dataArray.reduce((a, b) => a + b, 0) / dataArray.length;
+      const db = Math.min(95, Math.max(22, Math.round(avg * 0.9 + 22)));
+      dbReadout.textContent = `Acoustic Sentinel: ${db} dB`;
+      dbFill.style.width = `${Math.min(100, db)}%`;
+
+      if (db < 34) {
+        acousticBadge.textContent = "Whisper Mode";
+      } else if (db > 76) {
+        acousticBadge.textContent = "Distress Spike!";
+      } else {
+        acousticBadge.textContent = "Normal Voice";
+      }
+      analyserRAF = requestAnimationFrame(tick);
+    };
+    tick();
+  } catch {
+    // Ignore if AudioContext unavailable
+  }
+}
+
+function stopDecibelMonitor() {
+  if (analyserRAF) cancelAnimationFrame(analyserRAF);
+  if (audioCtx) {
+    audioCtx.close().catch(() => {});
+    audioCtx = null;
+  }
+  dbFill.style.width = "10%";
+  dbReadout.textContent = "Acoustic Sentinel: Ready";
+}
+
+// ================= 7. VOICE RECOGNITION & WISPR FLOW =================
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 
@@ -322,15 +390,13 @@ if (SpeechRecognition) {
 
   recognition.onerror = (e) => {
     stopMicUI();
-    if (e.error === "not-allowed" || e.error === "service-not-allowed") {
-      statusSub.textContent = "Microphone blocked. Allow mic in Chrome or dictate via Wispr Flow below.";
+    if (e.error === "not-allowed") {
+      statusSub.textContent = "Mic blocked. Allow mic in Chrome or use Wispr Flow below.";
     } else if (e.error === "network") {
-      statusSub.textContent = "Browser speech service unreachable. Use the Wispr Flow bar below!";
+      statusSub.textContent = "Browser speech unreachable. Dictate via Wispr Flow below!";
       wisprInput.focus();
-    } else if (e.error === "no-speech") {
-      statusSub.textContent = "No speech detected. Tap mic and speak gently again.";
     } else {
-      statusSub.textContent = `Mic error (${e.error}). Try Wispr Flow below.`;
+      statusSub.textContent = "No speech detected. Tap mic and speak gently.";
     }
   };
 
@@ -341,13 +407,13 @@ function startMicUI() {
   isListening = true;
   voiceOrb.classList.add("listening");
   statusHeading.textContent = labels[currentLang].listening;
-  statusSub.textContent = "Listening via microphone...";
 }
 
 function stopMicUI() {
   isListening = false;
   voiceOrb.classList.remove("listening");
   statusHeading.textContent = labels[currentLang].idle;
+  stopDecibelMonitor();
 }
 
 micBtn.addEventListener("click", async () => {
@@ -361,26 +427,23 @@ micBtn.addEventListener("click", async () => {
   if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      stream.getTracks().forEach((t) => t.stop());
+      startMicUI();
+      startDecibelMonitor(stream);
     } catch {
-      statusSub.textContent = "Allow microphone access in Chrome, or use Wispr Flow below.";
+      statusSub.textContent = "Allow mic access in Chrome, or use Wispr Flow below.";
       return;
     }
+  } else {
+    startMicUI();
   }
 
-  startMicUI();
   if (recognition) {
     recognition.lang = currentLang;
     try {
       recognition.start();
     } catch {
       stopMicUI();
-      statusSub.textContent = "Could not start mic. Use the Wispr Flow box below!";
     }
-  } else {
-    stopMicUI();
-    statusSub.textContent = "Use the Wispr Flow box below to dictate!";
-    wisprInput.focus();
   }
 });
 
@@ -388,9 +451,7 @@ function handleWispr() {
   const val = wisprInput.value.trim();
   if (!val) return;
   askBackend(val);
-  setTimeout(() => {
-    wisprInput.value = "";
-  }, 1500);
+  setTimeout(() => (wisprInput.value = ""), 1500);
 }
 
 wisprSendBtn.addEventListener("click", handleWispr);
@@ -398,13 +459,55 @@ wisprInput.addEventListener("keydown", (e) => {
   if (e.key === "Enter") handleWispr();
 });
 
-// ================= 7. FULL-SCREEN PANIC SHIELD =================
+// ================= 8. FAKE CALL ESCORT ("MAA CALLING...") =================
+let callSeconds = 0;
+let callInterval = null;
+
+fakeCallBtn.addEventListener("click", () => {
+  stopAllAudio();
+  callTimer.textContent = "Mobile • +91 98XXX XXXXX";
+  fakeCallModal.classList.remove("hidden");
+});
+
+answerCallBtn.addEventListener("click", () => {
+  callSeconds = 0;
+  if (callInterval) clearInterval(callInterval);
+  callInterval = setInterval(() => {
+    callSeconds++;
+    const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+    const s = String(callSeconds % 60).padStart(2, "0");
+    callTimer.textContent = `Connected • ${m}:${s}`;
+  }, 1000);
+
+  const escortLine =
+    currentLang === "gu-IN"
+      ? "હા બેટા, હું ગેટ પર જ ઉભી છું. તું બિલકુલ ચિંતા ન કર, બે મિનિટમાં ઘરે પહોંચી જા."
+      : currentLang === "hi-IN"
+      ? "हाँ बेटा, मैं गेट पर ही खड़ी हूँ। तुम बिल्कुल चिंता मत करो, मैं तुम्हारी लोकेशन देख रही हूँ, दो मिनट में आ जाओ।"
+      : "Yes beta, I am waiting right at the gate. Do not worry, I am watching your live location, reach in two minutes.";
+
+  speak(
+    escortLine,
+    currentLang,
+    0.95,
+    "Yes beta, I am waiting right at the gate. Do not worry, I am watching your live location, reach in two minutes."
+  );
+});
+
+declineCallBtn.addEventListener("click", () => {
+  if (callInterval) clearInterval(callInterval);
+  stopAllAudio();
+  fakeCallModal.classList.add("hidden");
+});
+
+// ================= 9. PANIC SHIELD (DISGUISE MODE) =================
 function toggleDisguise(show) {
   stopAllAudio();
   if (recognition && isListening) recognition.stop();
   stopMicUI();
+  fakeCallModal.classList.add("hidden");
   wisprInput.value = "";
-  wipeSmartCard();
+  wipeCards();
   mainApp.classList.toggle("hidden", show);
   disguiseScreen.classList.toggle("hidden", !show);
 
@@ -417,7 +520,7 @@ function toggleDisguise(show) {
       body: JSON.stringify({ sessionId })
     }).catch(() => {});
   } else {
-    document.title = "Suno-Sakhi — Voice-First AI Companion";
+    document.title = "Suno-Sakhi — Voice-First AI Safety Workstation";
     history.replaceState(null, "", window.location.pathname);
   }
 }

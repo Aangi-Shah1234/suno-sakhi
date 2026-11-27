@@ -1,55 +1,38 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suno-Sakhi — Voice-First Legal &amp; Safety Companion</title>
+  <title>Suno-Sakhi — Voice-First AI Safety Workstation</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ================= MAIN APPLICATION ================= -->
-  <div id="main-app" class="page-wrap">
-    <!-- Top Navigation Bar -->
+  <!-- ================= MAIN 3-COLUMN WORKSTATION (AURA ROSE & MIDNIGHT) ================= -->
+  <div id="main-app" class="workstation-shell">
+    <!-- Top Bar -->
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-            <line x1="12" x2="12" y1="19" y2="22"/>
-          </svg>
-        </div>
+        <div class="brand-orb-mini"></div>
         <div>
           <span class="brand-title">Suno-Sakhi</span>
-          <span class="brand-tag">Powered by Wispr Flow • Public Civic Infrastructure</span>
+          <span class="brand-sub">Powered by Wispr Flow • Public Civic Infrastructure</span>
         </div>
       </div>
 
-      <div class="topbar-actions">
+      <div class="topbar-right">
         <div class="status-pill" title="Read-only SQLite Legal DB. Zero user chat logs stored.">
           <span class="dot-live"></span>
           <span id="rag-mode-label">SQLite Verified RAG • Zero-Trace</span>
         </div>
 
-        <button id="audio-only-btn" class="icon-pill" title="Hide all text cards for complete privacy">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
-            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
-            <line x1="1" y1="1" x2="23" y2="23"/>
-          </svg>
+        <button id="audio-only-btn" class="pill-btn" title="Hide screen cards for complete privacy">
           <span id="audio-only-label">Audio-Only: Off</span>
         </button>
 
-        <button id="theme-toggle" class="icon-btn" title="Switch Light / Dark Mode" aria-label="Toggle Theme">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-          </svg>
-        </button>
-
-        <button id="panic-btn" class="btn-hide" title="Instant Disguise (Press Esc)">
+        <button id="panic-btn" class="btn-panic" title="Instant Disguise (Press Esc)">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
           </svg>
@@ -58,157 +41,162 @@
       </div>
     </header>
 
-    <!-- ================= HERO SPLIT WORKSPACE ================= -->
-    <section class="hero-grid">
-      <!-- LEFT: Value Proposition & Language Controls -->
-      <div class="hero-intro">
-        <div class="hero-kicker">PRE-CRISIS VOICE LEGAL COMPANION</div>
-        <h1 class="hero-headline">Speak freely.<br />Leave no trace.</h1>
-        <p class="hero-desc">
-          A private, zero-login voice assistant for women in India. Ask anything in
-          <strong>Hindi, Gujarati, or Hinglish</strong> about domestic violence, harassment,
-          free government lawyers, or nearest Sakhi shelters—with <strong>zero browser or chat history saved</strong>.
-        </p>
-
-        <!-- Language Selector -->
-        <div class="lang-section">
-          <span class="mini-label">Choose your voice language:</span>
-          <div class="lang-bar">
+    <!-- 3-Column Workstation Grid -->
+    <main class="grid-3col">
+      <!-- LEFT COLUMN: Language, Stealth Tools & Quick Legal Topics -->
+      <aside class="panel left-panel">
+        <div class="panel-block">
+          <span class="block-label">VOICE LANGUAGE</span>
+          <div class="lang-stack">
             <button class="lang-btn active" data-lang="hi-IN">हिंदी (Hindi)</button>
             <button class="lang-btn" data-lang="gu-IN">ગુજરાતી (Gujarati)</button>
             <button class="lang-btn" data-lang="en-IN">Hinglish / EN</button>
           </div>
         </div>
 
-        <!-- Common Questions -->
-        <div class="topics-section">
-          <span class="mini-label">Common questions you can ask:</span>
-          <div class="quick-strip">
-            <button class="strip-btn" data-query="dv">Domestic Violence Rights</button>
-            <button class="strip-btn" data-query="legal">Free Govt Lawyer (15100)</button>
-            <button class="strip-btn" data-query="shelter">Nearest Sakhi Shelter</button>
-            <button class="strip-btn" data-query="sos">Emergency (112)</button>
+        <div class="panel-block">
+          <span class="block-label">STEALTH PROTECTION TOOLS</span>
+          <button id="fake-call-btn" class="tool-btn coral-outline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>Fake Call Escort (Maa)</span>
+          </button>
+
+          <div class="codeword-box">
+            <div class="codeword-head">
+              <span>🔑 Secret Code-Word SOS</span>
+              <input id="codeword-toggle" type="checkbox" checked aria-label="Enable Secret Code-Word" />
+            </div>
+            <input id="codeword-input" type="text" value="order pizza" placeholder="e.g. order pizza" />
+            <span class="codeword-hint">Say this phrase to silently prep 112 GPS</span>
           </div>
         </div>
-      </div>
 
-      <!-- RIGHT: Interactive Voice Console & Progressive Safe Glance Card -->
-      <div class="console-col">
-        <div class="voice-card">
-          <div class="orb-area">
-            <div id="voice-orb" class="orb">
-              <div class="orb-wave w1"></div>
-              <div class="orb-wave w2"></div>
-              <button id="mic-btn" class="orb-core" aria-label="Tap to Speak">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                  <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                  <line x1="12" x2="12" y1="19" y2="22"/>
-                </svg>
-              </button>
-            </div>
-
-            <h2 id="status-heading" class="stage-heading">आप यहाँ सुरक्षित हैं</h2>
-            <p id="status-sub" class="stage-sub">कोई जल्दी नहीं है। आराम से बताइए।</p>
-
-            <div id="speaking-bar" class="speaking-bar hidden">
-              <div class="eq-bars">
-                <span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <span>Speaking gently...</span>
-              <button id="stop-audio-btn" class="btn-stop">Stop</button>
-            </div>
-
-            <button id="repeat-slow-btn" class="btn-repeat-slow hidden">
-              🔁 Repeat Slowly
-            </button>
+        <div class="panel-block">
+          <span class="block-label">COMMON LEGAL TOPICS</span>
+          <div class="topic-list">
+            <button class="strip-btn" data-query="dv">Domestic Violence (PWDVA)</button>
+            <button class="strip-btn" data-query="harassment">Eve-Teasing / Stalking</button>
+            <button class="strip-btn" data-query="posh">Workplace Harassment (POSH)</button>
+            <button class="strip-btn" data-query="false_case">False Case / Cyber 1930</button>
+            <button class="strip-btn" data-query="legal">Free Govt Lawyer (15100)</button>
+            <button class="strip-btn" data-query="shelter">Nearest Sakhi Shelter</button>
           </div>
+        </div>
+      </aside>
 
-          <!-- Wispr Flow Ephemeral Input -->
-          <div class="wispr-input-wrap">
-            <div class="wispr-chip">Wispr Flow</div>
-            <input
-              id="wispr-input"
-              type="text"
-              placeholder="Click &amp; dictate via Wispr Flow (auto-wipes in 1.5s)..."
-              autocomplete="off"
-            />
-            <button id="wispr-send-btn" class="btn-send" aria-label="Send">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+      <!-- CENTER COLUMN: Luminous Voice Orb + Acoustic Whisper/Stress Sentinel -->
+      <section class="panel center-panel">
+        <div class="sentinel-bar">
+          <div class="sentinel-left">
+            <span class="sentinel-dot"></span>
+            <span id="db-readout">Acoustic Sentinel: Ready</span>
+          </div>
+          <span id="acoustic-badge" class="acoustic-badge">Normal Mode</span>
+        </div>
+
+        <div class="orb-stage">
+          <div id="voice-orb" class="orb">
+            <div class="orb-glow"></div>
+            <div class="orb-ring r1"></div>
+            <div class="orb-ring r2"></div>
+            <button id="mic-btn" class="orb-core" aria-label="Tap to Speak">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                <line x1="12" x2="12" y1="19" y2="22"/>
               </svg>
             </button>
           </div>
+
+          <h1 id="status-heading" class="stage-heading">आप यहाँ सुरक्षित हैं</h1>
+          <p id="status-sub" class="stage-sub">कोई जल्दी नहीं है। आराम से बताइए।</p>
+
+          <!-- Live Decibel Bar -->
+          <div class="db-meter-wrap">
+            <div id="db-fill" class="db-fill"></div>
+          </div>
+
+          <div class="voice-controls-row">
+            <div id="speaking-bar" class="speaking-bar hidden">
+              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+              <span>Speaking...</span>
+              <button id="stop-audio-btn" class="btn-stop">Stop</button>
+            </div>
+            <button id="repeat-slow-btn" class="btn-repeat hidden">🔁 Repeat Slowly</button>
+          </div>
         </div>
 
-        <!-- Progressive Safe Glance Card (Appears on answer, auto-wipes in 30s) -->
-        <aside id="smart-card" class="smart-card hidden">
-          <div class="smart-header">
-            <span id="smart-badge" class="smart-badge">Verified Guidance</span>
+        <!-- Wispr Flow Dictation Bar -->
+        <div class="wispr-wrap">
+          <span class="wispr-tag">Wispr Flow</span>
+          <input
+            id="wispr-input"
+            type="text"
+            placeholder="Click &amp; dictate via Wispr Flow (auto-wipes in 1.5s)..."
+            autocomplete="off"
+          />
+          <button id="wispr-send-btn" class="btn-send" aria-label="Ask">→</button>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: Safe Glance Card, Auto Zero-FIR Drafter & GPS -->
+      <aside class="panel right-panel">
+        <!-- Safe Glance Card -->
+        <div id="smart-card" class="glass-card">
+          <div class="card-top">
+            <span id="smart-badge" class="badge-rose">Pre-Crisis Guidance</span>
             <span id="wipe-timer" class="wipe-timer">Auto-wipes in 30s</span>
-            <button id="clear-card-btn" class="btn-clear" title="Wipe card from screen">Wipe ×</button>
+            <button id="clear-card-btn" class="btn-wipe">Wipe ×</button>
           </div>
-          <h3 id="smart-title" class="smart-title">Protection &amp; Next Steps</h3>
-          <p id="smart-body" class="smart-body"></p>
-          <div id="smart-actions" class="smart-actions"></div>
-        </aside>
-      </div>
-    </section>
-
-    <!-- ================= HOW SUNO-SAKHI WORKS (FOR FIRST-TIME USERS & JUDGES) ================= -->
-    <section class="features-section">
-      <div class="section-head">
-        <h2>How Suno-Sakhi Protects &amp; Empowers You</h2>
-        <p>Built for women sharing family smartphones—every feature is designed for physical safety, legal accuracy, and zero digital footprint.</p>
-      </div>
-
-      <div class="bento-grid">
-        <article class="bento-card">
-          <div class="bento-icon icon-terra">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <h2 id="smart-title" class="card-title">Speak or select a topic</h2>
+          <p id="smart-body" class="card-body">
+            Ask anything in Hindi, Gujarati, or Hinglish. Answers come strictly from our verified Indian Law SQLite database—zero chat history is ever saved.
+          </p>
+          <div id="smart-actions" class="card-actions">
+            <button id="gps-btn" class="action-btn btn-gold" onclick="locateNearest()">📍 Nearest Sakhi Centre (GPS)</button>
+            <a href="tel:181" class="action-btn btn-rose">📞 Call 181 Helpline</a>
           </div>
-          <h3>1. Instant Panic Shield (Esc)</h3>
-          <p>If someone enters the room, press <strong>Esc</strong> or <strong>Quick Hide</strong>. All audio stops, the screen turns into a working Calculator, and the tab title changes to <em>StudyNotes</em>.</p>
-        </article>
+        </div>
 
-        <article class="bento-card">
-          <div class="bento-icon icon-sage">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/></svg>
+        <!-- Voice-to-Zero-FIR Complaint Drafter -->
+        <div class="glass-card fir-card">
+          <div class="card-top">
+            <span class="badge-gold">AUTO ZERO-FIR DRAFTER</span>
+            <button id="copy-fir-btn" class="btn-wipe">Copy Draft</button>
           </div>
-          <h3>2. Verified Indian Law RAG</h3>
-          <p>Zero AI guessing. Grounded in a read-only SQLite database covering <strong>PWDVA 2005</strong>, <strong>Eve-Teasing (BNS 74–78)</strong>, <strong>POSH Act</strong>, <strong>Zero FIR</strong>, <strong>Kidnapping</strong>, &amp; <strong>Cyber 1930</strong>.</p>
-        </article>
-
-        <article class="bento-card">
-          <div class="bento-icon icon-amber">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          <textarea id="fir-preview" class="fir-textarea" readonly placeholder="Speak about any incident and Suno-Sakhi will auto-draft a formal Zero FIR complaint with exact BNS / PWDVA sections here..."></textarea>
+          <div class="fir-footer">
+            <button id="download-fir-btn" class="action-btn btn-dark-outline">⬇ Download .TXT (Then Wipe)</button>
           </div>
-          <h3>3. Repeat Slowly &amp; 30s Auto-Wipe</h3>
-          <p>Stressed users won't forget numbers: tap <strong>Repeat Slowly</strong> to hear again, or view the <strong>Safe Glance</strong> card which auto-erases in 30 seconds.</p>
-        </article>
+        </div>
 
-        <article class="bento-card">
-          <div class="bento-icon icon-terra">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-          </div>
-          <h3>4. Public Infrastructure Routing</h3>
-          <p>Connects directly to <strong>181 Women Helpline</strong>, <strong>112 Police</strong>, <strong>15100 NALSA Free Lawyer</strong>, and finds the nearest <strong>Sakhi One Stop Centre</strong> via GPS.</p>
-        </article>
-      </div>
-    </section>
-
-    <!-- Minimalist Emergency Footer -->
-    <footer class="bottom-bar">
-      <span class="footer-note">Zero-Sign-In • Read-Only SQLite Legal DB • 0 User Chat Logs</span>
-      <div class="footer-links">
-        <a href="tel:181" class="link-181">181 Women Helpline</a>
-        <a href="tel:15100" class="link-181">15100 Free Legal Aid</a>
-        <a href="tel:112" class="link-112">112 Police</a>
-      </div>
-    </footer>
+        <!-- Emergency Strip -->
+        <div class="emergency-row">
+          <a href="tel:181" class="em-btn em-181">181 Abhayam</a>
+          <a href="tel:15100" class="em-btn em-15100">15100 Lawyer</a>
+          <a href="tel:112" class="em-btn em-112">112 Police</a>
+        </div>
+      </aside>
+    </main>
   </div>
 
-  <!-- ================= FULL-SCREEN PANIC SHIELD (DISGUISE MODE) ================= -->
+  <!-- ================= FAKE CALL ESCORT OVERLAY ("MAA CALLING...") ================= -->
+  <div id="fake-call-modal" class="fakecall-overlay hidden">
+    <div class="fakecall-phone">
+      <div class="fakecall-top">
+        <span class="fakecall-label">Incoming Call...</span>
+        <h2 class="caller-name">Maa ❤️</h2>
+        <p id="call-timer" class="call-status">Mobile • +91 98XXX XXXXX</p>
+      </div>
+      <div class="fakecall-avatar">👩🏽</div>
+      <div class="fakecall-buttons">
+        <button id="decline-call-btn" class="call-circle decline">✕<span>End</span></button>
+        <button id="answer-call-btn" class="call-circle accept">📞<span>Answer</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= FULL-SCREEN PANIC SHIELD (CALCULATOR DISGUISE) ================= -->
   <div id="disguise-screen" class="disguise-screen hidden">
     <nav class="disguise-nav">
       <span>StudyNotes • Daily Math &amp; Budget</span>

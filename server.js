@@ -104,6 +104,39 @@ User said: "${query}"`;
     }
   }
 
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("en-IN", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric"
+  });
+  const timeStr = now.toLocaleTimeString("en-IN", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  const firDraft = `ZERO FIR / INCIDENT COMPLAINT DRAFT (PRE-CRISIS PREP)
+Date: ${dateStr} | Time: ${timeStr}
+Applicable Law: ${matched.badge}
+------------------------------------------------------------
+To,
+The Officer-in-Charge,
+Nearest Police Station (Zero FIR — Mandatory Registration)
+
+Subject: Complaint regarding ${matched.title}
+
+Respected Sir/Madam,
+I am reporting an incident occurring on ${dateStr}.
+Summary of Incident: "${query || matched.title}"
+
+Legal Rights Requested:
+1. Register this complaint as a Zero FIR regardless of jurisdiction.
+2. Record my statement strictly in the presence of a Female Police Officer.
+3. Provide a free copy of the registered FIR immediately.
+4. Reference: ${matched.badge} | Helpline: ${matched.helpline}
+------------------------------------------------------------
+Generated privately by Suno-Sakhi (Zero-Trace Session).`;
+
   res.json({
     id: matched.id,
     badge: matched.badge,
@@ -113,6 +146,7 @@ User said: "${query}"`;
     fallbackEnglish: matched.speech_en,
     helpline: matched.helpline,
     helplineLabel: matched.helpline_label,
+    firDraft,
     usedLiveLLM,
     modeNote: usedLiveLLM
       ? "SQLite RAG + Gemini"
