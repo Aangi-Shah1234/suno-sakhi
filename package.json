@@ -1,0 +1,12 @@
+{
+  "name": "suno-sakhi",
+  "version": "1.0.0",
+  "description": "Suno-Sakhi — Voice-first, zero-trace legal & safety companion for women in Bharat (Public Infrastructure & Civic Services).",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

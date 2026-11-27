@@ -1,0 +1,156 @@
+[
+  {
+    "id": "dv",
+    "badge": "Domestic Violence Act 2005 (PWDVA)",
+    "title": "Right to Stay & Protection Order",
+    "keywords": ["husband", "pati", "beat", "maar", "marpeet", "domestic", "violence", "home", "ghar", "evict", "nikal", "sasural", "in-laws", "abuse", "hit", "slap"],
+    "body": "Under PWDVA 2005 Section 17, you cannot be legally evicted from your matrimonial home. You are entitled to a Protection Order, Residence Order, and financial maintenance.",
+    "speech": {
+      "hi-IN": "आप घबराएँ नहीं। घरेलू हिंसा कानून 2005 की धारा 17 के तहत आपके पति या ससुराल वाले आपको घर से बाहर नहीं निकाल सकते। आप तुरंत मुफ्त सहायता के लिए 181 महिला हेल्पलाइन पर कॉल कर सकती हैं।",
+      "gu-IN": "તમે ગભરાશો નહીં. ઘરેલુ હિંસા અધિનિયમ 2005 ની કલમ 17 મુજબ તમારા પતિ કે સાસરિયા તમને ઘરમાંથી કાઢી શકતા નથી. તમે તાત્કાલિક મફત મદદ માટે 181 અભયમ હેલ્પલાઇન પર કોલ કરી શકો છો.",
+      "en-IN": "Do not worry. Under Section 17 of the Domestic Violence Act 2005, no one can legally throw you out of your matrimonial home. You are entitled to protection and maintenance. Call 181 for free help."
+    },
+    "helpline": "181",
+    "helplineLabel": "Call 181 Women Helpline"
+  },
+  {
+    "id": "custody_maintenance",
+    "badge": "PWDVA Sec 20 & 21 (Children & Maintenance)",
+    "title": "Child Custody & Financial Maintenance",
+    "keywords": ["child", "children", "kid", "bacha", "bachche", "chhokrao", "baby", "custody", "money", "maintenance", "kharcha", "paisa", "divorce", "support"],
+    "body": "Mothers generally receive primary custody of children under 5 years. Under PWDVA Sec 20 and BNSS Sec 144, you have the legal right to monthly financial maintenance for yourself and your children even without filing for divorce.",
+    "speech": {
+      "hi-IN": "कानून के तहत 5 साल से छोटे बच्चों की कस्टडी आमतौर पर माँ को मिलती है। साथ ही, बिना तलाक लिए भी आप अपने और बच्चों के लिए मासिक गुजारा भत्ता पाने की हकदार हैं।",
+      "gu-IN": "કાયદા મુજબ 5 વર્ષથી નાના બાળકોની કસ્ટડી સામાન્ય રીતે માતાને મળે છે. ઉપરાંત, છૂટાછેડા લીધા વિના પણ તમે તમારા અને બાળકો માટે માસિક ભરણપોષણ મેળવવાના હકદાર છો.",
+      "en-IN": "By law, mothers generally receive custody of children under 5 years old. You also have the legal right to monthly financial maintenance for yourself and your children even without filing for divorce."
+    },
+    "helpline": "15100",
+    "helplineLabel": "Call 15100 Free Legal Aid"
+  },
+  {
+    "id": "harassment",
+    "badge": "BNS Sec 74–78 (Eve-Teasing & Stalking)",
+    "title": "Protection Against Harassment & Stalking",
+    "keywords": ["harass", "eve", "teas", "stalk", "ched", "chedchad", "follow", "peeche", "street", "bus", "auto", "touch", "gandi", "nazar", "pareshaan"],
+    "body": "Eve-teasing, stalking (physical or online), and unwelcome contact are criminal offenses under BNS Sections 74–78. You can file a Zero FIR at any police station with a female officer.",
+    "speech": {
+      "hi-IN": "छेड़छाड़ या पीछा करना गंभीर अपराध है। आप किसी भी नजदीकी थाने में ज़ीरो एफआईआर दर्ज करा सकती हैं और महिला अधिकारी से बयान देने की मांग कर सकती हैं। तुरंत मदद के लिए 1091 या 112 पर कॉल करें।",
+      "gu-IN": "છેડતી કે પીછો કરવો એ ગંભીર ગુનો છે. તમે કોઈપણ નજીકના પોલીસ સ્ટેશનમાં ઝીરો એફઆઈઆર નોંધાવી શકો છો અને મહિલા અધિકારીની માંગ કરી શકો છો. તાત્કાલિક 1091 અથવા 112 પર કોલ કરો.",
+      "en-IN": "Harassment, eve-teasing, and stalking are serious criminal offenses under BNS Sections 74 to 78. You can file a Zero FIR at any police station with a female officer. Call 1091 or 112 immediately."
+    },
+    "helpline": "1091",
+    "helplineLabel": "Call 1091 Women Safety"
+  },
+  {
+    "id": "posh",
+    "badge": "POSH Act 2013 (Workplace)",
+    "title": "Workplace Harassment Rights",
+    "keywords": ["office", "boss", "workplace", "colleague", "posh", "job", "manager", "salary", "company", "kaam", "naukri"],
+    "body": "Every workplace with 10+ staff must have an Internal Complaints Committee (ICC). For smaller workplaces, complain to the District Local Committee within 3 months. Your identity stays strictly confidential.",
+    "speech": {
+      "hi-IN": "कार्यस्थल पर किसी भी तरह के उत्पीड़न के खिलाफ पॉश कानून आपकी रक्षा करता है। आप अपने ऑफिस की आंतरिक शिकायत समिति में लिखित शिकायत दे सकती हैं और आपकी पहचान पूरी तरह गोपनीय रखी जाएगी।",
+      "gu-IN": "કામકાજના સ્થળે કોઈપણ સતામણી સામે POSH કાયદો તમારું રક્ષણ કરે છે. તમે ઓફિસની આંતરિક ફરિયાદ સમિતિને લેખિત ફરિયાદ આપી શકો છો અને તમારી ઓળખ સંપૂર્ણ ગુપ્ત રહેશે.",
+      "en-IN": "Under the POSH Act 2013, you can file a confidential written complaint with your workplace Internal Complaints Committee, or the District Local Committee if your workplace has under 10 staff."
+    },
+    "helpline": "181",
+    "helplineLabel": "Call 181 for POSH Guidance"
+  },
+  {
+    "id": "kidnapping",
+    "badge": "BNS Sec 137–140 (Immediate Rescue)",
+    "title": "Kidnapping & Abduction Emergency",
+    "keywords": ["kidnap", "abduct", "missing", "apharan", "utha", "lock", "band", "trapped", "bandi", "force"],
+    "body": "Police CANNOT ask you to wait 24 hours to file a kidnapping or missing person FIR. Immediate police action and live location tracing are mandatory under Supreme Court guidelines.",
+    "speech": {
+      "hi-IN": "अपहरण या गुमशुदगी के मामले में पुलिस आपको 24 घंटे इंतजार करने के लिए नहीं कह सकती। तुरंत एफआईआर दर्ज कराना अनिवार्य है। अभी 112 पर कॉल करें।",
+      "gu-IN": "અપહરણ કે ગુમ થવાના કિસ્સામાં પોલીસ તમને 24 કલાક રાહ જોવાનું કહી શકે નહીં. તાત્કાલિક એફઆઈઆર નોંધવી ફરજિયાત છે. હમણાં જ 112 પર કોલ કરો.",
+      "en-IN": "For kidnapping or abduction threats, police cannot make you wait 24 hours to file an FIR. Immediate action is mandatory by law. Tap to call 112 Police right now."
+    },
+    "helpline": "112",
+    "helplineLabel": "Call 112 Police Emergency"
+  },
+  {
+    "id": "false_case",
+    "badge": "IT Act Sec 66E/67 & Legal Defense",
+    "title": "False Case, Blackmail & Cyber Threats",
+    "keywords": ["false", "blackmail", "jhoot", "cyber", "photo", "video", "threat", "extort", "dhamki", "viral", "online", "whatsapp"],
+    "body": "If someone threatens you with a false case, blackmail, or private photos, report immediately to National Cyber Crime Helpline 1930 and get a free NALSA defense lawyer via 15100.",
+    "speech": {
+      "hi-IN": "यदि कोई आपको झूठे केस, ब्लैकमेल या प्राइवेट फोटो की धमकी से डरा रहा है, तो घबराएँ नहीं। साइबर क्राइम हेल्पलाइन 1930 पर तुरंत शिकायत करें और मुफ्त सरकारी वकील के लिए 15100 पर कॉल करें।",
+      "gu-IN": "જો કોઈ તમને ખોટા કેસ, બ્લેકમેલ કે પ્રાઇવેટ ફોટોની ધમકીથી ડરાવી રહ્યું હોય, તો ગભરાશો નહીં. સાયબર ક્રાઈમ હેલ્પલાઈન 1930 પર ફરિયાદ કરો અને મફત વકીલ માટે 15100 પર કોલ કરો.",
+      "en-IN": "If someone is threatening you with a false case, blackmail, or private photos, do not panic. Report immediately to Cyber Crime Helpline 1930 and get a free defense lawyer via 15100."
+    },
+    "helpline": "1930",
+    "helplineLabel": "Call 1930 Cyber Crime"
+  },
+  {
+    "id": "dowry",
+    "badge": "Dowry Prohibition Act & BNS Sec 85",
+    "title": "Protection Against Dowry Harassment",
+    "keywords": ["dowry", "dahej", "karja", "demand", "gold", "jewelry", "jewellery", "gehna", "stridhan"],
+    "body": "Demanding dowry or harassing a woman for money or stridhan is a non-bailable criminal offense under BNS Section 85 (formerly IPC 498A). Your stridhan legally belongs only to you.",
+    "speech": {
+      "hi-IN": "दहेज की मांग करना या इसके लिए प्रताड़ित करना गैर-जमानती अपराध है। आपके स्त्रीधन और गहनों पर केवल आपका कानूनी अधिकार है। आप तुरंत 181 या नजदीकी महिला थाने में शिकायत दर्ज करा सकती हैं।",
+      "gu-IN": "દહેજની માંગણી કરવી કે તેના માટે ત્રાસ આપવો એ બિન-જામીનપાત્ર ગુનો છે. તમારા સ્ત્રીધન અને દાગીના પર ફક્ત તમારો જ કાનૂની અધિકાર છે. તમે 181 પર ફરિયાદ કરી શકો છો.",
+      "en-IN": "Demanding dowry or harassing you for money or jewelry is a non-bailable offense under BNS Section 85. Your stridhan legally belongs solely to you. Call 181 for immediate support."
+    },
+    "helpline": "181",
+    "helplineLabel": "Call 181 Women Helpline"
+  },
+  {
+    "id": "fir",
+    "badge": "Zero FIR & Police Rights (BNSS)",
+    "title": "How to File a Police Complaint Safely",
+    "keywords": ["fir", "complaint", "thana", "police station", "report", "shikayat", "statement", "bayan"],
+    "body": "You can file a Zero FIR at ANY police station regardless of where the incident happened. A woman has the legal right to have her statement recorded by a female officer and receive a free copy of the FIR.",
+    "speech": {
+      "hi-IN": "आप किसी भी पुलिस स्टेशन में ज़ीरो एफआईआर दर्ज करा सकती हैं। कानून के अनुसार महिला का बयान केवल महिला अधिकारी ही दर्ज करेगी और आपको एफआईआर की मुफ्त कॉपी पाने का पूरा अधिकार है।",
+      "gu-IN": "તમે કોઈપણ પોલીસ સ્ટેશનમાં ઝીરો એફઆઈઆર નોંધાવી શકો છો. કાયદા મુજબ મહિલાનું નિવેદન મહિલા અધિકારી દ્વારા જ લેવામાં આવશે અને તમને એફઆઈઆરની મફત કોપી મળશે.",
+      "en-IN": "You have the right to file a Zero FIR at any police station in India, regardless of location. Your statement must be recorded by a female officer, and you get a free copy of the FIR."
+    },
+    "helpline": "112",
+    "helplineLabel": "Call 112 Police Assistance"
+  },
+  {
+    "id": "legal",
+    "badge": "NALSA / DLSA Section 12",
+    "title": "100% Free Government Lawyer",
+    "keywords": ["lawyer", "vakil", "advocate", "free", "legal", "nalsa", "court", "case", "kanoon"],
+    "body": "Under Section 12 of the Legal Services Authorities Act, every woman in India is entitled to 100% free legal representation regardless of income.",
+    "speech": {
+      "hi-IN": "भारत में नालसा और जिला विधिक सेवा प्राधिकरण के तहत हर महिला को 100 प्रतिशत मुफ्त सरकारी वकील पाने का पूरा कानूनी अधिकार है। आपको एक भी रुपया नहीं देना होगा।",
+      "gu-IN": "ભારતમાં NALSA અને DLSA હેઠળ દરેક મહિલાને 100 ટકા મફત સરકારી વકીલ મેળવવાનો સંપૂર્ણ કાનૂની અધિકાર છે. તમારે એક પણ રૂપિયો ચૂકવવો પડશે નહીં.",
+      "en-IN": "Under NALSA and DLSA in India, every woman has the legal right to a 100 percent free government lawyer. You do not need to pay any money."
+    },
+    "helpline": "15100",
+    "helplineLabel": "Call 15100 Free Legal Aid"
+  },
+  {
+    "id": "shelter",
+    "badge": "Sakhi One Stop Centre",
+    "title": "Nearest Safe Shelter & Medical Aid",
+    "keywords": ["shelter", "centre", "center", "jagah", "sakhi", "stay", "rehna", "hospital", "medical", "food"],
+    "body": "700+ government Sakhi One Stop Centres provide free emergency shelter, food, medical care, and police desk assistance 24×7.",
+    "speech": {
+      "hi-IN": "आपके जिले में सरकारी सखी वन स्टॉप सेंटर उपलब्ध है, जहाँ आपको मुफ्त रहने की जगह, खाना, मेडिकल मदद और पुलिस सहायता मिलती है।",
+      "gu-IN": "તમારા જિલ્લામાં સરકારી સખી વન સ્ટોપ સેન્ટર ઉપલબ્ધ છે, જ્યાં તમને મફત રહેવાની જગ્યા, ભોજન, મેડિકલ મદદ અને પોલીસ સહાય મળે છે.",
+      "en-IN": "Your district has a government One Stop Sakhi Centre offering free safe shelter, food, medical aid, and police support."
+    },
+    "helpline": "181",
+    "helplineLabel": "Call 181 for Shelter"
+  },
+  {
+    "id": "sos",
+    "badge": "Silent Emergency Trigger",
+    "title": "Immediate Safety & 112 Routing",
+    "keywords": ["bachao", "sos", "emergency", "danger", "112", "madad", "help", "aa raha"],
+    "body": "Emergency distress detected. Use Quick Hide (Esc) if someone approaches, or connect directly to 112 Police.",
+    "speech": {
+      "hi-IN": "आपातकालीन संकेत मिल गया है। यदि कोई पास आ रहा है तो क्विक हाइड दबाएँ, या तुरंत 112 पुलिस पर कॉल करें।",
+      "gu-IN": "કટોકટીનો સંકેત મળી ગયો છે. જો કોઈ નજીક આવી રહ્યું હોય તો ક્વિક હાઇડ દબાવો, અથવા 112 પોલીસને કોલ કરો.",
+      "en-IN": "Emergency trigger detected. Press Quick Hide if someone is approaching, or tap to connect to 112 Police immediately."
+    },
+    "helpline": "112",
+    "helplineLabel": "Connect 112 Emergency"
+  }
+]

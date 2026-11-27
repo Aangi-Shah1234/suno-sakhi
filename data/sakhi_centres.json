@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Sakhi One Stop Centre — Civil Hospital Campus, Ahmedabad",
+    "city": "Ahmedabad, Gujarat",
+    "address": "Asarwa, Civil Hospital Campus, Ahmedabad 380016",
+    "phone": "181",
+    "lat": 23.0507,
+    "lng": 72.6025
+  },
+  {
+    "name": "Sakhi One Stop Centre — New Civil Hospital, Surat",
+    "city": "Surat, Gujarat",
+    "address": "Majura Gate, New Civil Hospital Campus, Surat 395001",
+    "phone": "181",
+    "lat": 21.1806,
+    "lng": 72.8211
+  },
+  {
+    "name": "Sakhi One Stop Centre — SSG Hospital, Vadodara",
+    "city": "Vadodara, Gujarat",
+    "address": "Jail Road, Raopura, Vadodara 390001",
+    "phone": "181",
+    "lat": 22.3018,
+    "lng": 73.1924
+  },
+  {
+    "name": "Sakhi One Stop Centre — Lok Nayak Hospital, New Delhi",
+    "city": "New Delhi",
+    "address": "Jawaharlal Nehru Marg, New Delhi 110002",
+    "phone": "181",
+    "lat": 28.6383,
+    "lng": 77.2392
+  },
+  {
+    "name": "Sakhi One Stop Centre — KEM Hospital Campus, Mumbai",
+    "city": "Mumbai, Maharashtra",
+    "address": "Acharya Donde Marg, Parel, Mumbai 400012",
+    "phone": "181",
+    "lat": 19.0022,
+    "lng": 72.8415
+  },
+  {
+    "name": "Sakhi One Stop Centre — Victoria Hospital, Bengaluru",
+    "city": "Bengaluru, Karnataka",
+    "address": "Fort Road, Kalasipalya, Bengaluru 560002",
+    "phone": "181",
+    "lat": 12.9634,
+    "lng": 77.5736
+  }
+]
