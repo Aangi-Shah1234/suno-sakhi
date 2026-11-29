@@ -32,10 +32,11 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; transition: font-size 0.25s ease; }
 
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  transition: font-size 0.25s ease;
   background-color: var(--bg);
   background-image:
     radial-gradient(ellipse 70% 45% at 50% -5%, rgba(244, 160, 176, 0.14) 0%, transparent 65%),
