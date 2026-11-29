@@ -9,7 +9,7 @@ Suno-Sakhi helps women across India understand their exact legal rights, prepare
 
 ## Why Suno-Sakhi Exists
 
-- **No Login, No Chat History:** Opens directly with zero registration. Conversations are never saved to any database or `localStorage`. Temporary follow-up context stays in server memory only (auto-expires in 15 minutes) and screen guidance wipes automatically after 30 seconds.
+- **No Login, No Chat History:** Opens directly with zero registration. Conversations are never saved to any database or `localStorage`. Temporary follow-up context stays in server memory only (auto-expires in 15 minutes) and screen guidance wipes automatically after 60 seconds.
 - **Verified Indian Law Answers:** Legal information comes from a closed local SQLite database grounded in Indian statutes (**BNS 2023**, **BNSS 2023**, **PWDVA 2005**, **POSH Act 2013**, **Dowry Prohibition Act 1961**, **Hindu Succession Act Sec 14**, **IT Act Sec 66E**, and **Legal Services Authorities Act Sec 12(c)**).
 - **Works Without API Keys:** Starts and runs completely offline for legal lookup, Zero-FIR drafting, shelter search, Fake Call, and safety tools. Adding a Gemini API key enables conversational phrasing and voice-note fallback.
 - **Comforting Female Voices Only:** Speaks answers clearly aloud in female voices across Gujarati (**Dhwani**), Hindi (**Swara**), and Indian English (**Neerja**), with strict female-only browser voice fallback and a `Repeat Slowly` button. Every spoken legal answer also displays the exact law details below on the screen.

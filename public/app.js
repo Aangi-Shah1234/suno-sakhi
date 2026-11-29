@@ -102,6 +102,7 @@ audioOnlyBtn.addEventListener("click", () => {
 clearCardBtn.addEventListener("click", wipeCards);
 
 function wipeCards() {
+  hasActiveGuidance = false;
   if (wipeInterval) clearInterval(wipeInterval);
   smartBadge.textContent = "Wiped Safely";
   smartTitle.textContent = "Session Cleared";
@@ -130,22 +131,41 @@ function wipeCards() {
 }
 
 const traceTimerBig = document.getElementById("trace-timer-big");
+let hasActiveGuidance = false;
+
+function isSpeakingNow() {
+  const audioPlaying = Boolean(currentAudioEl && !currentAudioEl.paused && !currentAudioEl.ended);
+  const synthSpeaking = Boolean("speechSynthesis" in window && window.speechSynthesis.speaking);
+  return audioPlaying || synthSpeaking;
+}
+
+function formatWipeClock(sec) {
+  const m = Math.floor(sec / 60);
+  const s = String(sec % 60).padStart(2, "0");
+  return `${m}:${s}`;
+}
 
 function startAutoWipeTimer() {
   if (wipeInterval) clearInterval(wipeInterval);
-  let sec = 30;
+  hasActiveGuidance = true;
+  let sec = 60;
   wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
-  if (traceTimerBig) traceTimerBig.textContent = `0:${String(sec).padStart(2, "0")}`;
+  if (traceTimerBig) traceTimerBig.textContent = formatWipeClock(sec);
   wipeInterval = setInterval(() => {
+    if (isSpeakingNow()) {
+      wipeTimerEl.textContent = `Speaking… (${sec}s)`;
+      return;
+    }
     sec--;
     if (sec <= 0) {
+      hasActiveGuidance = false;
       wipeCards();
       clearInterval(wipeInterval);
       wipeTimerEl.textContent = "Wiped";
       if (traceTimerBig) traceTimerBig.textContent = "0:00";
     } else {
       wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
-      if (traceTimerBig) traceTimerBig.textContent = `0:${String(sec).padStart(2, "0")}`;
+      if (traceTimerBig) traceTimerBig.textContent = formatWipeClock(sec);
     }
   }, 1000);
 }
@@ -192,8 +212,11 @@ function pickVoice(lang) {
   return voices[0] || null;
 }
 
-async function speakBrowserTTS(text, lang, rate, fallbackEnglish) {
-  if (!("speechSynthesis" in window)) return;
+async function speakBrowserTTS(text, lang, rate, fallbackEnglish, onSpeakStart = null) {
+  if (!("speechSynthesis" in window)) {
+    if (typeof onSpeakStart === "function") onSpeakStart();
+    return;
+  }
   try {
     window.speechSynthesis.resume();
   } catch {}
@@ -225,16 +248,25 @@ async function speakBrowserTTS(text, lang, rate, fallbackEnglish) {
   }
   u.rate = rate;
   u.pitch = 1.06;
-  u.onstart = () => speakingBar.classList.remove("hidden");
-  u.onend = () => speakingBar.classList.add("hidden");
-  u.onerror = () => speakingBar.classList.add("hidden");
+  u.onstart = () => {
+    speakingBar.classList.remove("hidden");
+    if (typeof onSpeakStart === "function") onSpeakStart();
+  };
+  u.onend = () => {
+    speakingBar.classList.add("hidden");
+    if (hasActiveGuidance) startAutoWipeTimer();
+  };
+  u.onerror = () => {
+    speakingBar.classList.add("hidden");
+    if (typeof onSpeakStart === "function") onSpeakStart();
+  };
   window.speechSynthesis.speak(u);
 }
 
 let ttsSeq = 0;
 let ttsAbortController = null;
 
-async function speak(text, lang, rate = null, fallbackEnglish = null) {
+async function speak(text, lang, rate = null, fallbackEnglish = null, onSpeakStart = null) {
   const effectiveRate = rate ?? (whisperMode ? 0.78 : 0.92);
   lastSpokenText = text;
   lastFallbackEnglish = fallbackEnglish || text;
@@ -264,12 +296,18 @@ async function speak(text, lang, rate = null, fallbackEnglish = null) {
         currentAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
         currentAudioEl.playbackRate = effectiveRate;
         currentAudioEl.onplay = () => {
-          if (seq === ttsSeq) speakingBar.classList.remove("hidden");
+          if (seq === ttsSeq) {
+            speakingBar.classList.remove("hidden");
+            if (typeof onSpeakStart === "function") onSpeakStart();
+          }
         };
-        currentAudioEl.onended = () => speakingBar.classList.add("hidden");
+        currentAudioEl.onended = () => {
+          speakingBar.classList.add("hidden");
+          if (hasActiveGuidance) startAutoWipeTimer();
+        };
         currentAudioEl.onerror = () => {
           speakingBar.classList.add("hidden");
-          if (seq === ttsSeq) speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish);
+          if (seq === ttsSeq) speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish, onSpeakStart);
         };
         await currentAudioEl.play();
         return;
@@ -281,7 +319,7 @@ async function speak(text, lang, rate = null, fallbackEnglish = null) {
   }
 
   if (seq !== ttsSeq) return;
-  speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish);
+  speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish, onSpeakStart);
 }
 
 function stopAllAudio() {
@@ -335,68 +373,83 @@ function triggerCodewordVisuals(secretPhrase) {
 }
 
 function applyAskResponse(data, isCodeword = false) {
-  statusSub.textContent = data.spokenText;
-  speak(data.spokenText, currentLang, 0.92, data.fallbackEnglish);
+  let revealed = false;
+  let revealTimer = null;
 
-  if (!audioOnlyMode) {
-    smartBadge.textContent = data.badge;
-    smartTitle.textContent = data.title;
-    smartBody.textContent = data.body;
-    if (smartLawPoints) {
-      smartLawPoints.innerHTML = "";
-      const pts = Array.isArray(data.lawPoints) ? data.lawPoints.slice(0, 3) : [];
-      if (pts.length) {
-        pts.forEach((p) => {
-          const li = document.createElement("li");
-          li.textContent = p;
-          smartLawPoints.appendChild(li);
-        });
-        smartLawPoints.classList.remove("hidden");
-      } else {
-        smartLawPoints.classList.add("hidden");
-      }
-    }
-    firPreview.value = data.firDraft || "";
-
-    if (data.action === "fir_draft") {
-      if (typeof window.switchAppStage === "function") window.switchAppStage("fir");
-      if (firCardBox) {
-        firCardBox.classList.add("pulse-highlight");
-        setTimeout(() => firCardBox.classList.remove("pulse-highlight"), 3500);
-      }
+  const revealUI = () => {
+    if (revealed) return;
+    revealed = true;
+    if (revealTimer) {
+      clearTimeout(revealTimer);
+      revealTimer = null;
     }
 
-    const shareMsg = encodeURIComponent(`Note: Helpline ${data.helpline || "181"}. Keep saved.`);
-    const gpsLabel = typeof window.t === "function" ? window.t("app_btn_gps") : "Nearest Sakhi Centre (GPS)";
-    smartActions.innerHTML = "";
+    statusSub.textContent = data.spokenText;
 
-    const gpsBtnEl = document.createElement("button");
-    gpsBtnEl.id = "gps-btn";
-    gpsBtnEl.type = "button";
-    gpsBtnEl.className = "action-btn btn-gold";
-    gpsBtnEl.textContent = gpsLabel;
-    gpsBtnEl.addEventListener("click", window.locateNearest);
+    if (!audioOnlyMode) {
+      smartBadge.textContent = data.badge;
+      smartTitle.textContent = data.title;
+      smartBody.textContent = data.body;
+      if (smartLawPoints) {
+        smartLawPoints.innerHTML = "";
+        const pts = Array.isArray(data.lawPoints) ? data.lawPoints.slice(0, 3) : [];
+        if (pts.length) {
+          pts.forEach((p) => {
+            const li = document.createElement("li");
+            li.textContent = p;
+            smartLawPoints.appendChild(li);
+          });
+          smartLawPoints.classList.remove("hidden");
+        } else {
+          smartLawPoints.classList.add("hidden");
+        }
+      }
+      firPreview.value = data.firDraft || "";
 
-    const callEl = document.createElement("a");
-    callEl.href = `tel:${encodeURIComponent(data.helpline || "181")}`;
-    callEl.className = `action-btn ${
-      data.id === "sos" || data.id === "kidnapping" || data.action === "crisis_override" || isCodeword
-        ? "btn-danger"
-        : "btn-rose"
-    }`;
-    callEl.textContent = isCodeword ? "Call 112 Police Emergency Now" : (data.helplineLabel || "Call 181 Helpline");
+      if (data.action === "fir_draft") {
+        if (typeof window.switchAppStage === "function") window.switchAppStage("fir");
+        if (firCardBox) {
+          firCardBox.classList.add("pulse-highlight");
+          setTimeout(() => firCardBox.classList.remove("pulse-highlight"), 3500);
+        }
+      }
 
-    const waEl = document.createElement("a");
-    waEl.href = `https://wa.me/?text=${shareMsg}`;
-    waEl.target = "_blank";
-    waEl.rel = "noopener";
-    waEl.className = "action-btn btn-dark-outline";
-    waEl.textContent = "Share Safely (Context-Free)";
+      const shareMsg = encodeURIComponent(`Note: Helpline ${data.helpline || "181"}. Keep saved.`);
+      const gpsLabel = typeof window.t === "function" ? window.t("app_btn_gps") : "Nearest Sakhi Centre (GPS)";
+      smartActions.innerHTML = "";
 
-    smartActions.append(gpsBtnEl, callEl, waEl);
-    smartCard.classList.remove("hidden");
-    startAutoWipeTimer();
-  }
+      const gpsBtnEl = document.createElement("button");
+      gpsBtnEl.id = "gps-btn";
+      gpsBtnEl.type = "button";
+      gpsBtnEl.className = "action-btn btn-gold";
+      gpsBtnEl.textContent = gpsLabel;
+      gpsBtnEl.addEventListener("click", window.locateNearest);
+
+      const callEl = document.createElement("a");
+      callEl.href = `tel:${encodeURIComponent(data.helpline || "181")}`;
+      callEl.className = `action-btn ${
+        data.id === "sos" || data.id === "kidnapping" || data.action === "crisis_override" || isCodeword
+          ? "btn-danger"
+          : "btn-rose"
+      }`;
+      callEl.textContent = isCodeword ? "Call 112 Police Emergency Now" : (data.helplineLabel || "Call 181 Helpline");
+
+      const waEl = document.createElement("a");
+      waEl.href = `https://wa.me/?text=${shareMsg}`;
+      waEl.target = "_blank";
+      waEl.rel = "noopener";
+      waEl.className = "action-btn btn-dark-outline";
+      waEl.textContent = "Share Safely (Context-Free)";
+
+      smartActions.append(gpsBtnEl, callEl, waEl);
+      smartCard.classList.remove("hidden");
+      startAutoWipeTimer();
+    }
+  };
+
+  statusSub.textContent = "Preparing voice & legal guidance...";
+  revealTimer = setTimeout(revealUI, 2500);
+  speak(data.spokenText, currentLang, 0.92, data.fallbackEnglish, revealUI);
 }
 
 async function askBackend(queryText) {
