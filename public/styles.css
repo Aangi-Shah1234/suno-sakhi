@@ -74,8 +74,8 @@ button { cursor: pointer; }
 }
 
 .nav-lotus-svg {
-  width: 30px;
-  height: 30px;
+  width: 34px;
+  height: 34px;
   filter: drop-shadow(0 0 10px var(--blush-glow));
   flex-shrink: 0;
 }
@@ -83,7 +83,7 @@ button { cursor: pointer; }
 .nav-brand-name {
   font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
-  font-size: 1.22rem;
+  font-size: 1.36rem;
   letter-spacing: -0.02em;
   color: var(--text);
 }
@@ -91,14 +91,14 @@ button { cursor: pointer; }
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
 }
 
 .nav-link {
-  padding: 6px 9px;
-  border-radius: 8px;
-  font-size: 0.88rem;
-  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
   color: var(--text-muted);
   transition: color 0.15s ease, background 0.15s ease;
   white-space: nowrap;
@@ -110,7 +110,7 @@ button { cursor: pointer; }
 .nav-right {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   flex-shrink: 0;
 }
 
@@ -121,17 +121,17 @@ button { cursor: pointer; }
   background: var(--surface-2);
   border: 1px solid var(--border-soft);
   border-radius: 999px;
-  padding: 2px;
-  gap: 2px;
+  padding: 3px;
+  gap: 3px;
 }
 
 .nav-lang-btn {
   border: none;
   background: transparent;
   color: var(--text-muted);
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  padding: 4px 9px;
+  padding: 6px 13px;
   border-radius: 999px;
   transition: all 0.15s ease;
 }
@@ -162,13 +162,13 @@ button { cursor: pointer; }
 .btn-panic {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 6px;
   background: rgba(239, 68, 68, 0.12);
   color: var(--danger-soft);
   border: 1px solid rgba(239, 68, 68, 0.35);
-  padding: 6px 10px;
+  padding: 8px 15px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.9rem;
   font-weight: 600;
   transition: all 0.15s ease;
   white-space: nowrap;
