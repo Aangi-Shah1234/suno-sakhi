@@ -2284,3 +2284,15 @@ button { cursor: pointer; }
 
   .mob-tab.active { color: var(--blush-soft); }
 }
+
+@media (max-width: 480px) {
+  .site-nav { padding: 8px 10px; gap: 6px; }
+  .sentinel-bar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; font-size: 0.76rem; }
+  .stage-inner-box { padding: 14px 10px; }
+  .stage-heading { font-size: 1.35rem; }
+  .orb { transform: scale(0.88); }
+  .voice-controls-row { flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .wispr-wrap { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
+  .wispr-wrap input { min-width: 0; width: 100%; font-size: 0.9rem; }
+  .btn, .pill-btn { padding: 8px 12px; font-size: 0.82rem; }
+}
