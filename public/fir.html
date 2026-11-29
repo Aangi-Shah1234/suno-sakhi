@@ -111,13 +111,26 @@
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SpeechRecognition) {
       const rec = new SpeechRecognition();
+      let firListening = false;
       rec.onresult = (e) => {
         const text = e.results[0][0].transcript;
         whatEl.value = whatEl.value ? `${whatEl.value} ${text}` : text;
       };
+      rec.onerror = () => { firListening = false; micBtn.textContent = "Speak Incident"; };
+      rec.onend = () => { firListening = false; micBtn.textContent = "Speak Incident"; };
       micBtn.addEventListener("click", () => {
+        if (firListening) {
+          try { rec.stop(); } catch {}
+          firListening = false;
+          micBtn.textContent = "Speak Incident";
+          return;
+        }
         rec.lang = typeof window.getAppLang === "function" ? window.getAppLang() : "hi-IN";
-        try { rec.start(); } catch {}
+        try {
+          rec.start();
+          firListening = true;
+          micBtn.textContent = "Listening...";
+        } catch {}
       });
     } else {
       micBtn.style.display = "none";
@@ -137,6 +150,11 @@
           })
         });
         const data = await res.json();
+        if (!res.ok) {
+          outputEl.value = data.message || "Unable to draft FIR right now.";
+          lawBadge.textContent = "Retry";
+          return;
+        }
         outputEl.value = data.draft || "";
         lawBadge.textContent = data.badge || "Zero FIR Ready";
       } catch {
@@ -144,22 +162,27 @@
       }
     });
 
+    let copyTimer = null;
     document.getElementById("copy-btn").addEventListener("click", () => {
       if (!outputEl.value) return;
-      navigator.clipboard.writeText(outputEl.value);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(outputEl.value).catch(() => {});
+      }
       const btn = document.getElementById("copy-btn");
-      const old = btn.textContent;
       btn.textContent = "Copied";
-      setTimeout(() => (btn.textContent = old), 1500);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => (btn.textContent = "Copy"), 1500);
     });
 
     document.getElementById("download-btn").addEventListener("click", () => {
       if (!outputEl.value) return;
       const blob = new Blob([outputEl.value], { type: "text/plain" });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      a.href = url;
       a.download = "Zero_FIR_Complaint_Draft.txt";
       a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     });
 
     function wipeAll() {

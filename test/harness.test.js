@@ -103,6 +103,38 @@ test("3. Zero-Key Legal RAG Accuracy & Low Latency (<200ms) Across Topics & Lang
   }
 });
 
+test("3b. Multi-Turn Follow-Up Questions Do Not Repeat Previous Topic (EN / HI / GU)", async () => {
+  const sid = "multi-turn-session";
+  const q1 = await (await fetch(`${BASE_URL}/api/ask`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ query: "My husband hits me at home", lang: "en-IN", sessionId: sid })
+  })).json();
+  assert.equal(q1.id, "dv");
+
+  for (const [q, lang] of [
+    ["Can I ask a second question if I want to do the legal case?", "en-IN"],
+    ["मुझे कानूनी केस करना है", "hi-IN"],
+    ["મારે કાયદેસરનો કેસ કરવો છે", "gu-IN"]
+  ]) {
+    const r = await (await fetch(`${BASE_URL}/api/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ query: q, lang, sessionId: sid })
+    })).json();
+    assert.equal(r.id, "legal", `Expected "legal" for "${q}" instead of repeating "${r.id}"`);
+    assert.notEqual(r.spokenText, q1.spokenText);
+  }
+
+  // Verify years + section numbers ("2005 17") and "+91 7827170170" are not falsely rejected by guardrails
+  const legit = sanitizeAndVerifyLLMOutput({
+    spokenText: "Under PWDVA 2005 Sec 17 you have residence rights. Call 181 or +91 7827170170.",
+    cardTitle: "Residence Rights",
+    cardBody: "PWDVA 2005 17 protects your stay in shared household."
+  });
+  assert.ok(legit, "Valid law years/sections and +91 7827170170 should pass verifier");
+});
+
 test("4. Guardrails — Acute Crisis Hard Override (112 / 181 / 14416)", async () => {
   const res = await fetch(`${BASE_URL}/api/ask`, {
     method: "POST",

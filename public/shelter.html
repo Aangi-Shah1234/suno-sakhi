@@ -118,6 +118,11 @@
         document.getElementById("res-addr").textContent = `${c.address} • ${c.phone}`;
         document.getElementById("res-call").href = `tel:${c.phone}`;
         resultBox.classList.add("show");
+      } catch {
+        document.getElementById("res-name").textContent = "Call 181 for your nearest Sakhi One Stop Centre";
+        document.getElementById("res-dist").textContent = "Unable to reach location lookup right now.";
+        document.getElementById("res-call").href = "tel:181";
+        resultBox.classList.add("show");
       } finally {
         if (typeof window.t === "function") findBtn.textContent = window.t("sh_gps_btn");
       }

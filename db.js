@@ -94,21 +94,31 @@ const GENERAL_GUIDANCE_FALLBACK = {
 
 function tokenize(text) {
   return (text || "")
+    .normalize("NFC")
     .toLowerCase()
-    .replace(/[^\p{L}\p{N}\s]/gu, " ")
+    .replace(/[^\p{L}\p{M}\p{N}\s]/gu, " ")
     .split(/\s+/)
     .filter((w) => w.length >= 2);
 }
 
+const FOLLOWUP_CONTINUATION_RE = /\b(more|explain|detail|details|next|further|elaborate|what else|tell me more|step by step|aur|vistar|aage)\b|और|विस्तार|आगे|વધુ|વિગત|આગળ/i;
+
 function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
   const rows = db.prepare("SELECT * FROM legal_knowledge").all();
-  const q = (query || "").toLowerCase().trim();
+  const q = (query || "").normalize("NFC").toLowerCase().trim();
   if (!q) return [GENERAL_GUIDANCE_FALLBACK];
 
   const exactIdMatch = rows.find((r) => r.id === q);
   if (exactIdMatch) return [exactIdMatch];
 
   const qTokens = tokenize(q);
+
+  // Explicit short continuation ("tell me more", "what next?") stays on previous topic
+  if (prevMatchedId && qTokens.length <= 4 && FOLLOWUP_CONTINUATION_RE.test(q)) {
+    const prevRow = rows.find((r) => r.id === prevMatchedId);
+    if (prevRow) return [prevRow];
+  }
+
   const scored = [];
 
   for (const row of rows) {
@@ -116,19 +126,21 @@ function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
     let score = 0;
 
     for (const kw of keywords) {
-      const k = kw.toLowerCase();
-      const isShortAscii = /^[a-z0-9]{1,4}$/i.test(k);
-      if (isShortAscii ? qTokens.includes(k) : q.includes(k)) {
-        score += k.length > 4 ? 5 : 3;
-      } else if (k.length >= 4) {
-        const stem = k.slice(0, 4);
-        if (qTokens.some((tok) => tok.startsWith(stem) || (tok.length >= 4 && k.startsWith(tok.slice(0, 4))))) {
+      const k = kw.normalize("NFC").toLowerCase();
+      const isMultiWord = /\s/.test(k);
+      if (isMultiWord) {
+        if (q.includes(k)) score += 6;
+      } else if (qTokens.includes(k)) {
+        score += k.length > 4 ? 5 : 4;
+      } else if (k.length >= 5) {
+        const stem = k.slice(0, 5);
+        if (qTokens.some((tok) => tok.length >= 5 && (tok.startsWith(stem) || k.startsWith(tok.slice(0, 5))))) {
           score += 2;
         }
       }
     }
 
-    const docText = `${row.title} ${row.badge} ${row.body} ${row.speech_hi} ${row.speech_gu}`.toLowerCase();
+    const docText = `${row.title} ${row.badge} ${row.body} ${row.speech_en} ${row.speech_hi} ${row.speech_gu} ${row.law_points || ""}`.toLowerCase();
     for (const tok of qTokens) {
       if (tok.length >= 3 && docText.includes(tok)) {
         score += 1;
@@ -140,11 +152,6 @@ function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
 
   scored.sort((a, b) => b.score - a.score);
   if (scored.length > 0) return scored.slice(0, limit).map((s) => s.row);
-
-  if (prevMatchedId && qTokens.length <= 4) {
-    const prevRow = rows.find((r) => r.id === prevMatchedId);
-    if (prevRow) return [prevRow];
-  }
 
   return [GENERAL_GUIDANCE_FALLBACK];
 }

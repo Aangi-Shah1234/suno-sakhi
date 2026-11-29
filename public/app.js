@@ -111,6 +111,17 @@ function wipeCards() {
     smartLawPoints.classList.add("hidden");
   }
   firPreview.value = "";
+  lastSpokenText = "";
+  lastFallbackEnglish = "";
+  if (repeatSlowBtn) repeatSlowBtn.classList.add("hidden");
+  const quickFirEl = document.getElementById("quick-fir-input");
+  if (quickFirEl) quickFirEl.value = "";
+  if (statusSub) {
+    statusSub.textContent =
+      typeof window.t === "function"
+        ? window.t("app_orb_sub")
+        : "No rush. Speak comfortably in English, Hindi, or Gujarati.";
+  }
   if (codewordBox) codewordBox.classList.remove("armed");
   if (smartCard) smartCard.classList.remove("sos-armed");
   if (codewordHint && typeof window.t === "function") {
@@ -220,6 +231,9 @@ async function speakBrowserTTS(text, lang, rate, fallbackEnglish) {
   window.speechSynthesis.speak(u);
 }
 
+let ttsSeq = 0;
+let ttsAbortController = null;
+
 async function speak(text, lang, rate = null, fallbackEnglish = null) {
   const effectiveRate = rate ?? (whisperMode ? 0.78 : 0.92);
   lastSpokenText = text;
@@ -227,35 +241,59 @@ async function speak(text, lang, rate = null, fallbackEnglish = null) {
   repeatSlowBtn.classList.remove("hidden");
   stopAllAudio();
 
+  const seq = ++ttsSeq;
+  ttsAbortController = new AbortController();
+  const tid = setTimeout(() => {
+    if (ttsAbortController) ttsAbortController.abort();
+  }, 9500);
+
   try {
-    const controller = new AbortController();
-    const tid = setTimeout(() => controller.abort(), 9500);
     const res = await fetch("/api/tts", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal: controller.signal,
+      signal: ttsAbortController.signal,
       body: JSON.stringify({ text, lang })
     });
     clearTimeout(tid);
-    const data = await res.json();
-    if (!data.fallback && data.audioBase64) {
-      const mime = data.mimeType || "audio/wav";
-      currentAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
-      currentAudioEl.playbackRate = effectiveRate;
-      currentAudioEl.onplay = () => speakingBar.classList.remove("hidden");
-      currentAudioEl.onended = () => speakingBar.classList.add("hidden");
-      await currentAudioEl.play();
-      return;
+    if (seq !== ttsSeq) return;
+    if (res.ok) {
+      const data = await res.json();
+      if (seq !== ttsSeq) return;
+      if (!data.fallback && data.audioBase64) {
+        const mime = data.mimeType || "audio/wav";
+        currentAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
+        currentAudioEl.playbackRate = effectiveRate;
+        currentAudioEl.onplay = () => {
+          if (seq === ttsSeq) speakingBar.classList.remove("hidden");
+        };
+        currentAudioEl.onended = () => speakingBar.classList.add("hidden");
+        currentAudioEl.onerror = () => {
+          speakingBar.classList.add("hidden");
+          if (seq === ttsSeq) speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish);
+        };
+        await currentAudioEl.play();
+        return;
+      }
     }
-  } catch {
-    // Fall back gracefully to strict female browser voice
+  } catch (err) {
+    clearTimeout(tid);
+    if (seq !== ttsSeq || (err && err.name === "AbortError" && seq !== ttsSeq)) return;
   }
 
+  if (seq !== ttsSeq) return;
   speakBrowserTTS(text, lang, effectiveRate, fallbackEnglish);
 }
 
 function stopAllAudio() {
+  ttsSeq += 1;
+  if (ttsAbortController) {
+    try { ttsAbortController.abort(); } catch {}
+    ttsAbortController = null;
+  }
   if (currentAudioEl) {
+    currentAudioEl.onplay = null;
+    currentAudioEl.onended = null;
+    currentAudioEl.onerror = null;
     currentAudioEl.pause();
     currentAudioEl = null;
   }
@@ -275,12 +313,14 @@ if ("speechSynthesis" in window) {
 
 // ================= 5. BACKEND QUERY + ZERO-FIR DRAFTER + CODE-WORD =================
 function matchesSecretCodeword(spoken, phrase) {
-  if (!phrase) return false;
-  const s = spoken.toLowerCase();
-  const p = phrase.toLowerCase().trim();
-  if (s.includes(p)) return true;
+  if (!phrase || !spoken) return false;
+  const s = spoken.normalize("NFC").toLowerCase();
+  const p = phrase.normalize("NFC").toLowerCase().trim();
+  const esc = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const hasWord = (w) => new RegExp(`(?:^|[\\s,.;!?])${esc(w)}(?:$|[\\s,.;!?])`, "i").test(s);
+  if (hasWord(p)) return true;
   const phraseWords = p.split(/\s+/).filter((w) => w.length >= 2);
-  return phraseWords.length > 0 && phraseWords.every((w) => s.includes(w));
+  return phraseWords.length > 0 && phraseWords.every((w) => hasWord(w));
 }
 
 function triggerCodewordVisuals(secretPhrase) {
@@ -326,13 +366,34 @@ function applyAskResponse(data, isCodeword = false) {
       }
     }
 
-    const shareMsg = encodeURIComponent(`Note: Helpline ${data.helpline}. Keep saved.`);
+    const shareMsg = encodeURIComponent(`Note: Helpline ${data.helpline || "181"}. Keep saved.`);
     const gpsLabel = typeof window.t === "function" ? window.t("app_btn_gps") : "Nearest Sakhi Centre (GPS)";
-    smartActions.innerHTML = `
-      <button id="gps-btn" type="button" class="action-btn btn-gold" onclick="locateNearest()">${gpsLabel}</button>
-      <a href="tel:${data.helpline}" class="action-btn ${data.id === "sos" || data.id === "kidnapping" || isCodeword ? "btn-danger" : "btn-rose"}">${isCodeword ? "Call 112 Police Emergency Now" : data.helplineLabel}</a>
-      <a href="https://wa.me/?text=${shareMsg}" target="_blank" rel="noopener" class="action-btn btn-dark-outline">Share Safely (Context-Free)</a>
-    `;
+    smartActions.innerHTML = "";
+
+    const gpsBtnEl = document.createElement("button");
+    gpsBtnEl.id = "gps-btn";
+    gpsBtnEl.type = "button";
+    gpsBtnEl.className = "action-btn btn-gold";
+    gpsBtnEl.textContent = gpsLabel;
+    gpsBtnEl.addEventListener("click", window.locateNearest);
+
+    const callEl = document.createElement("a");
+    callEl.href = `tel:${encodeURIComponent(data.helpline || "181")}`;
+    callEl.className = `action-btn ${
+      data.id === "sos" || data.id === "kidnapping" || data.action === "crisis_override" || isCodeword
+        ? "btn-danger"
+        : "btn-rose"
+    }`;
+    callEl.textContent = isCodeword ? "Call 112 Police Emergency Now" : (data.helplineLabel || "Call 181 Helpline");
+
+    const waEl = document.createElement("a");
+    waEl.href = `https://wa.me/?text=${shareMsg}`;
+    waEl.target = "_blank";
+    waEl.rel = "noopener";
+    waEl.className = "action-btn btn-dark-outline";
+    waEl.textContent = "Share Safely (Context-Free)";
+
+    smartActions.append(gpsBtnEl, callEl, waEl);
     smartCard.classList.remove("hidden");
     startAutoWipeTimer();
   }
@@ -356,26 +417,38 @@ async function askBackend(queryText) {
 }
 
 let activeAskController = null;
+let askSeq = 0;
 
 async function askBackendDirect(queryText, isCodeword = false) {
   if (activeAskController) activeAskController.abort();
-  activeAskController = new AbortController();
-  const tid = setTimeout(() => activeAskController && activeAskController.abort(), 6500);
+  const controller = new AbortController();
+  activeAskController = controller;
+  const seq = ++askSeq;
+  const tid = setTimeout(() => controller.abort(), 9500);
 
   statusSub.textContent = "Checking verified Indian law guidance...";
   try {
     const res = await fetch("/api/ask", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      signal: activeAskController.signal,
+      signal: controller.signal,
       body: JSON.stringify({ query: queryText, lang: currentLang, sessionId, isCodeword })
     });
     clearTimeout(tid);
     const data = await res.json();
+    if (seq !== askSeq) return;
+    if (!res.ok) {
+      statusSub.textContent = data.message || "Request temporarily busy — call 181 or 112 if urgent.";
+      return;
+    }
     applyAskResponse(data, isCodeword);
   } catch (err) {
     clearTimeout(tid);
-    if (err && err.name === "AbortError") return;
+    if (seq !== askSeq) return;
+    if (err && err.name === "AbortError") {
+      statusSub.textContent = "Response timed out — tap Send again or call 181 for immediate help.";
+      return;
+    }
     statusSub.textContent = "Server unreachable. Please ensure backend is running.";
   }
 }
@@ -391,10 +464,12 @@ copyFirBtn.addEventListener("click", () => {
 downloadFirBtn.addEventListener("click", () => {
   if (!firPreview.value) return;
   const blob = new Blob([firPreview.value], { type: "text/plain" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = "Zero_FIR_Draft.txt";
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 // GPS Nearest Centre
@@ -496,6 +571,13 @@ function stopDecibelMonitor() {
   if (dbPillText) dbPillText.textContent = "dB";
   dbReadout.textContent =
     typeof window.t === "function" ? window.t("app_sentinel_ready") : "Acoustic Sentinel: Ready";
+  if (acousticBadge) {
+    acousticBadge.textContent = whisperMode
+      ? "Whisper Mode"
+      : typeof window.t === "function"
+      ? window.t("app_acoustic_normal")
+      : "Normal Mode";
+  }
 }
 
 // ================= 7. VOICE RECOGNITION & WISPR FLOW =================
@@ -521,6 +603,7 @@ if (SpeechRecognition) {
     statusSub.textContent = `Hearing: "${transcript}"`;
     if (isFinal) {
       gotSpeechResult = true;
+      try { recognition.stop(); } catch {}
       stopMicUI();
       askBackend(transcript);
     }
@@ -528,6 +611,7 @@ if (SpeechRecognition) {
 
   recognition.onerror = (e) => {
     stopMicUI();
+    if (gotSpeechResult || e.error === "aborted") return;
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {
       statusSub.textContent = "Mic permission blocked — allow microphone access in browser or type/dictate via Wispr Flow below.";
     } else if (e.error === "network") {
@@ -555,22 +639,27 @@ if (SpeechRecognition) {
   };
 }
 
-// Multimodal Audio Backup (Gemini 3.5 Flash) when browser SpeechRecognition is blocked
+let isStartingFallbackRecorder = false;
+
+// Multimodal Audio Backup when browser SpeechRecognition is blocked
 async function startAudioFallbackRecording() {
+  if (isStartingFallbackRecorder || fallbackRecorder) return;
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === "undefined") {
     statusSub.textContent = "Microphone unavailable — type or dictate via Wispr Flow below.";
     wisprInput.focus();
     return;
   }
+  isStartingFallbackRecorder = true;
   try {
     const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    isStartingFallbackRecorder = false;
     activeMediaStream = stream;
     const chunks = [];
     const recorder = new MediaRecorder(stream);
     fallbackRecorder = recorder;
     startMicUI();
     startDecibelMonitor(stream);
-    statusSub.textContent = "Listening via Gemini Audio (up to 5s, tap Lotus again to send)...";
+    statusSub.textContent = "Listening via Audio Backup (up to 5s, tap Lotus again to send)...";
 
     recorder.ondataavailable = (ev) => {
       if (ev.data && ev.data.size > 0) chunks.push(ev.data);
@@ -585,15 +674,18 @@ async function startAudioFallbackRecording() {
         statusSub.textContent = "Audio too short — tap Lotus and speak clearly, or use Wispr Flow.";
         return;
       }
-      statusSub.textContent = "Understanding your voice with Gemini AI...";
+      statusSub.textContent = "Understanding your voice...";
       const reader = new FileReader();
       reader.onloadend = async () => {
         const base64 = String(reader.result || "").split(",")[1] || "";
+        if (activeAskController) activeAskController.abort();
+        const controller = new AbortController();
+        activeAskController = controller;
+        const seq = ++askSeq;
+        const tid = setTimeout(() => controller.abort(), 14000);
         try {
           const secretPhrase =
             codewordToggle.checked ? (codewordInput.value || "").trim().toLowerCase() : "";
-          const controller = new AbortController();
-          const tid = setTimeout(() => controller.abort(), 14000);
           const res = await fetch("/api/voice-ask", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
@@ -607,9 +699,12 @@ async function startAudioFallbackRecording() {
             })
           });
           clearTimeout(tid);
+          if (seq !== askSeq) return;
           const data = await res.json();
-          if (data.error === "key_not_set") {
-            statusSub.textContent = "Gemini API key not configured — use Wispr Flow below.";
+          if (!res.ok) {
+            statusSub.textContent = data.error === "key_not_set"
+              ? "Server audio transcription needs Gemini key — use Wispr Flow below."
+              : (data.message || "Voice request failed — use Wispr Flow below.");
             return;
           }
           if (data.noSpeech || !data.transcript) {
@@ -621,7 +716,9 @@ async function startAudioFallbackRecording() {
             if (typeof window.locateNearest === "function") window.locateNearest();
           }
           applyAskResponse(data, Boolean(data.isCodeword));
-        } catch {
+        } catch (err) {
+          clearTimeout(tid);
+          if (seq !== askSeq || (err && err.name === "AbortError")) return;
           statusSub.textContent = "Voice request timed out — try speaking clearly or use Wispr Flow below.";
         }
       };
@@ -635,6 +732,7 @@ async function startAudioFallbackRecording() {
       }
     }, 5500);
   } catch {
+    isStartingFallbackRecorder = false;
     stopMicUI();
     statusSub.textContent = "Mic permission blocked — allow microphone access or use Wispr Flow below.";
   }
@@ -683,7 +781,7 @@ micBtn.addEventListener("click", () => {
   gotSpeechResult = false;
   recognition.lang = currentLang;
 
-  // Start SpeechRecognition synchronously inside user click gesture BEFORE opening dB stream
+  // Avoid concurrent getUserMedia calls while SpeechRecognition holds mic access
   try {
     recognition.start();
     startMicUI();
@@ -692,29 +790,13 @@ micBtn.addEventListener("click", () => {
     statusSub.textContent = "Could not start microphone — check mic permissions or use Wispr Flow below.";
     return;
   }
-
-  if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-    navigator.mediaDevices
-      .getUserMedia({ audio: true })
-      .then((stream) => {
-        if (!isListening) {
-          stream.getTracks().forEach((t) => t.stop());
-          return;
-        }
-        activeMediaStream = stream;
-        startDecibelMonitor(stream);
-      })
-      .catch(() => {
-        // Keep recognition active even if visual dB stream fails
-      });
-  }
 });
 
 function handleWispr() {
   const val = wisprInput.value.trim();
   if (!val) return;
+  wisprInput.value = "";
   askBackend(val);
-  setTimeout(() => (wisprInput.value = ""), 1500);
 }
 
 wisprSendBtn.addEventListener("click", handleWispr);
@@ -928,12 +1010,6 @@ const stageGpsBtn = document.getElementById("stage-gps-btn");
 if (stageGpsBtn) stageGpsBtn.addEventListener("click", locateStageShelter);
 
 const stageShareBtn = document.getElementById("stage-share-btn");
-if (stageShareBtn) {
-  stageShareBtn.addEventListener("click", () => {
-    const openBtn = document.getElementById("open-share-modal-btn");
-    if (openBtn) openBtn.click();
-  });
-}
 
 // When clicking a topic button inside Legal Topics view, switch to Voice stage to show answer + play TTS
 stripBtns.forEach((btn) => {
@@ -950,33 +1026,46 @@ const ngoShareText = document.getElementById("ngo-share-text");
 const copyNgoShareBtn = document.getElementById("copy-ngo-share-btn");
 const waNgoShareLink = document.getElementById("wa-ngo-share-link");
 
-if (openShareModalBtn && shareModal) {
-  openShareModalBtn.addEventListener("click", () => {
-    const appUrl = window.location.origin;
-    const invite = `StudyNotes & Daily Utility (${appUrl}) — Free mobile tool with voice guidance & 181/112 emergency help. Zero login, zero history.`;
-    if (ngoShareText) ngoShareText.value = invite;
-    if (waNgoShareLink) waNgoShareLink.href = `https://wa.me/?text=${encodeURIComponent(invite)}`;
-    shareModal.classList.remove("hidden");
-  });
+function openShareModal() {
+  if (!shareModal) return;
+  const appUrl = window.location.origin;
+  const invite = `StudyNotes & Daily Utility (${appUrl}) — Free mobile tool with voice guidance & 181/112 emergency help. Zero login, zero history.`;
+  if (ngoShareText) ngoShareText.value = invite;
+  if (waNgoShareLink) waNgoShareLink.href = `https://wa.me/?text=${encodeURIComponent(invite)}`;
+  shareModal.classList.remove("hidden");
 }
+
+if (openShareModalBtn) openShareModalBtn.addEventListener("click", openShareModal);
+if (stageShareBtn) stageShareBtn.addEventListener("click", openShareModal);
 if (closeShareModalBtn && shareModal) {
   closeShareModalBtn.addEventListener("click", () => shareModal.classList.add("hidden"));
 }
 if (copyNgoShareBtn && ngoShareText) {
   copyNgoShareBtn.addEventListener("click", () => {
-    navigator.clipboard.writeText(ngoShareText.value);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(ngoShareText.value).catch(() => {});
+    }
     copyNgoShareBtn.textContent = "Copied";
     setTimeout(() => (copyNgoShareBtn.textContent = "Copy Invite"), 1500);
   });
 }
 
-// ================= 10. PANIC SHIELD (HOOKS INTO GLOBAL DISGUISE) =================
+// ================= 11. PANIC SHIELD (HOOKS INTO GLOBAL DISGUISE) =================
 window.onPanicToggle = function (show) {
   stopAllAudio();
+  if (activeAskController) {
+    try { activeAskController.abort(); } catch {}
+  }
+  if (callInterval) {
+    clearInterval(callInterval);
+    callInterval = null;
+  }
   if (fallbackRecorder && fallbackRecorder.state === "recording") {
     try { fallbackRecorder.stop(); } catch {}
   }
-  if (recognition && isListening) recognition.stop();
+  if (recognition && isListening) {
+    try { recognition.stop(); } catch {}
+  }
   stopMicUI();
   fakeCallModal.classList.add("hidden");
   if (shareModal) shareModal.classList.add("hidden");

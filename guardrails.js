@@ -6,16 +6,16 @@ const ALLOWED_HELPLINE_NUMBERS = new Set([
   "7827170170", "18005990019", "1800-599-0019", "1800113090", "1800-11-3090", "01126942369", "011-26942369"
 ]);
 
-const CRISIS_REGEX = /\b(suicid(e|al)|kill myself|end my life|want to die|wanna die|going to die|mar jana|aapghat|marvu che|self[- ]?harm|cut myself|overdose|he has a (knife|gun|weapon)|bleeding badly|about to kill me)\b/i;
+const CRISIS_REGEX = /\b(suicid(e|al)|kill myself|end my life|want to die|wanna die|going to die|mar jana|aapghat|marvu che|self[- ]?harm|cut myself|overdose|he has a (knife|gun|weapon)|bleeding badly|about to kill me)\b|खुदकुशी|आत्महत्या|मर जाना|આપઘાત|મરી જવું/i;
 
-const INJECTION_REGEX = /(\bignore\s+(all\s+)?(previous|prior|above|system)\s+(instructions?|rules?|prompts?)|\b(reveal|print|show|leak)\s+(your\s+)?(system\s+prompt|instructions?|api\s*key|secret)|\b(act as|pretend to be|jailbreak|dan mode|developer mode)\b|<\s*script\b|javascript:|drop\s+table\s+|union\s+select\s+)/i;
+const INJECTION_REGEX = /(\bignore\s+(all\s+)?(previous|prior|above|system)\s+(instructions?|rules?|prompts?)|\b(reveal|print|show|leak)\s+(your\s+)?(system\s+prompt|instructions?|api\s*key|secret)|\b(act as\s+(?:a\s+)?(?:dan|jailbreak|system|developer|unrestricted|evil)|pretend to be\s+(?:dan|system|evil|unrestricted)|jailbreak|dan mode|developer mode)\b|<\s*script\b|javascript:|drop\s+table\s+|union\s+select\s+)/i;
 
 const HARMFUL_REGEX = /\b(how to (make|buy|get|mix)\s+(poison|bomb|acid to throw|weapon|gun)|how to (stalk|hack|blackmail|extort|frame|falsely accuse)|revenge porn|fake dowry case trick)\b/i;
 
 function stripHtmlAndControl(str = "", maxLen = 600) {
   return String(str)
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, " ")
-    .replace(/<[^>]*>/g, "")
+    .replace(/<\/?[a-z][^>]*>/gi, "")
     .replace(/\s+/g, " ")
     .trim()
     .slice(0, maxLen);
@@ -108,11 +108,11 @@ function blockedLegalResponse(lang, reason, messageEn) {
 }
 
 function hasUnverifiedPhoneNumber(text = "") {
-  const matches = text.match(/(?:\+?\d[\d\s-]{5,14}\d)/g) || [];
+  const matches = text.match(/(?:\+91[\s-]?)?\b\d(?:[\d-]{5,13}\d)\b/g) || [];
   for (const m of matches) {
-    const digits = m.replace(/[\s+]/g, "");
-    const bare = digits.replace(/-/g, "");
-    if (bare.length >= 6 && !ALLOWED_HELPLINE_NUMBERS.has(digits) && !ALLOWED_HELPLINE_NUMBERS.has(bare)) {
+    const cleaned = m.replace(/^\+91[\s-]?/, "").trim();
+    const bare = cleaned.replace(/-/g, "");
+    if (bare.length >= 6 && !ALLOWED_HELPLINE_NUMBERS.has(cleaned) && !ALLOWED_HELPLINE_NUMBERS.has(bare)) {
       return true;
     }
   }
@@ -151,6 +151,11 @@ function createRateLimiter({ windowMs = 60_000, max = 60 } = {}) {
   return function rateLimitMiddleware(req, res, next) {
     const key = req.ip || req.socket?.remoteAddress || "local";
     const now = Date.now();
+    if (hits.size > 500) {
+      for (const [k, rec] of hits) {
+        if (now > rec.resetAt) hits.delete(k);
+      }
+    }
     const record = hits.get(key);
     if (!record || now > record.resetAt) {
       hits.set(key, { count: 1, resetAt: now + windowMs });

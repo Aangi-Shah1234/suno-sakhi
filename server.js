@@ -32,6 +32,7 @@ if (!process.env.SUNO_SAKHI_SKIP_DOTENV && fs.existsSync(envPath) && typeof proc
 const app = express();
 const PORT = process.env.PORT || 8080;
 
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "6mb" }));
 app.use(express.static(path.join(__dirname, "public")));
 
@@ -65,26 +66,35 @@ function getSessionHistory(sessionId) {
 
 function appendSessionHistory(sessionId, query, matchedId) {
   if (!sessionId) return;
+  const now = Date.now();
+  if (ephemeralSessions.size > 500) {
+    for (const [k, v] of ephemeralSessions) {
+      if (now > v.expiresAt) ephemeralSessions.delete(k);
+    }
+  }
   const history = getSessionHistory(sessionId);
   history.push({ query, matchedId });
   if (history.length > 6) history.shift();
   ephemeralSessions.set(sessionId, {
     history,
-    expiresAt: Date.now() + SESSION_TTL_MS
+    expiresAt: now + SESSION_TTL_MS
   });
 }
 
-async function callGemini(parts, { expectJson = false, temperature = 0.4, timeoutMs = 3500 } = {}) {
+async function callGemini(parts, { expectJson = false, temperature = 0.4, timeoutMs = 4500 } = {}) {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return null;
 
+  const deadline = Date.now() + timeoutMs;
   for (const model of GEMINI_TEXT_MODELS) {
+    const remaining = deadline - Date.now();
+    if (remaining < 600) break;
     try {
       const payload = {
         contents: [{ role: "user", parts }],
         generationConfig: {
           temperature,
-          maxOutputTokens: expectJson ? 380 : 450,
+          maxOutputTokens: expectJson ? 760 : 500,
           thinkingConfig: { thinkingBudget: 0 },
           ...(expectJson ? { responseMimeType: "application/json" } : {})
         }
@@ -95,7 +105,7 @@ async function callGemini(parts, { expectJson = false, temperature = 0.4, timeou
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(timeoutMs),
+          signal: AbortSignal.timeout(remaining),
           body: JSON.stringify(payload)
         }
       );
@@ -105,7 +115,7 @@ async function callGemini(parts, { expectJson = false, temperature = 0.4, timeou
       const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
       if (text) return { text: text.trim(), model };
     } catch {
-      // Try next fallback model or fall back to SQLite RAG
+      // Try next fallback model within remaining budget or fall back to SQLite RAG
     }
   }
   return null;
@@ -133,10 +143,13 @@ function pcmL16ToWavBase64(pcmBase64, sampleRate = 24000, channels = 1) {
 }
 
 function detectFirCommand(query) {
-  const qLower = (query || "").toLowerCase();
+  const qLower = (query || "").trim().toLowerCase();
+  if (/^(how|can|could|where|what|why|when|is|does|should|kya|kaise|क्या|कैसे|શું|કેવી રીતે)\b/i.test(qLower)) {
+    return false;
+  }
   return (
-    /\b(write|draft|file|make|create|prepare|generate|likh|likho)\b.*\b(fir|complaint|shikayat|report)\b/i.test(qLower) ||
-    /^(write|draft|file)\s+(an?\s+)?fir\b/i.test(qLower) ||
+    /^(write|draft|create|prepare|generate|likh|likho)\b.*\b(fir|complaint|shikayat)\b/i.test(qLower) ||
+    /\b(write|draft|prepare|generate)\s+(my|an?\s+)?(zero\s*)?fir\b/i.test(qLower) ||
     qLower.includes("एफआईआर लिख") ||
     qLower.includes("એફઆઈઆર લખ")
   );
@@ -144,11 +157,13 @@ function detectFirCommand(query) {
 
 function matchesSecretCodeword(spoken, phrase) {
   if (!phrase || !spoken) return false;
-  const s = spoken.toLowerCase();
-  const p = phrase.toLowerCase().trim();
-  if (s.includes(p)) return true;
+  const s = spoken.normalize("NFC").toLowerCase();
+  const p = phrase.normalize("NFC").toLowerCase().trim();
+  const escapeRx = (str) => str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const boundaryMatch = (w) => new RegExp(`(?:^|[\\s,.;!?])${escapeRx(w)}(?:$|[\\s,.;!?])`, "i").test(s);
+  if (boundaryMatch(p)) return true;
   const words = p.split(/\s+/).filter((w) => w.length >= 2);
-  return words.length > 0 && words.every((w) => s.includes(w));
+  return words.length > 0 && words.every((w) => boundaryMatch(w));
 }
 
 async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCodeword = false }) {
@@ -165,9 +180,12 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
   const history = getSessionHistory(sessionId);
   const prevId = history.length > 0 ? history[history.length - 1].matchedId : null;
 
-  const topMatches = isCodeword
+  let topMatches = isCodeword
     ? [searchLegalKnowledge("sos")]
     : searchTopLegalKnowledge(query, prevId, 3);
+  if (isFirCommand && topMatches[0]?.id === "fir" && prevId && prevId !== "fir") {
+    topMatches = searchTopLegalKnowledge(prevId, null, 2);
+  }
   const matched = topMatches[0];
 
   appendSessionHistory(sessionId, query, matched.id);
@@ -457,6 +475,7 @@ async function synthesizeEdgeFemaleVoice(text, lang = "en-IN", timeoutMs = 6500)
       }
       return Buffer.concat(chunks).toString("base64");
     })();
+    work.catch(() => {});
     const timeout = new Promise((_, reject) => {
       timer = setTimeout(() => reject(new Error("Edge TTS timeout")), timeoutMs);
     });

@@ -109,15 +109,29 @@
     const lmClose = document.getElementById("lm-close");
 
     let modalAudioEl = null;
+    let lmSeq = 0;
+    let lmTtsController = null;
 
     function stopModalSpeech() {
+      lmSeq += 1;
+      if (lmTtsController) {
+        try { lmTtsController.abort(); } catch {}
+        lmTtsController = null;
+      }
       if (modalAudioEl) {
+        modalAudioEl.onplay = null;
+        modalAudioEl.onended = null;
+        modalAudioEl.onerror = null;
         modalAudioEl.pause();
         modalAudioEl = null;
       }
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
       lmListenLabel.textContent = "Listen in Your Language";
     }
+
+    window.onPanicToggle = function (show) {
+      if (show) stopModalSpeech();
+    };
 
     function openLawModal(item) {
       activeModalItem = item;
@@ -154,10 +168,13 @@
 
     lmListenBtn.addEventListener("click", async () => {
       if (!activeModalItem) return;
-      if (modalAudioEl || ("speechSynthesis" in window && window.speechSynthesis.speaking)) {
+      if (modalAudioEl || lmTtsController || ("speechSynthesis" in window && window.speechSynthesis.speaking)) {
         stopModalSpeech();
         return;
       }
+      const seq = ++lmSeq;
+      lmTtsController = new AbortController();
+      const tid = setTimeout(() => lmTtsController && lmTtsController.abort(), 9500);
       const lang = typeof window.getAppLang === "function" ? window.getAppLang() : "en-IN";
       const line =
         lang === "hi-IN"
@@ -171,21 +188,32 @@
         const res = await fetch("/api/tts", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          signal: AbortSignal.timeout(9500),
+          signal: lmTtsController.signal,
           body: JSON.stringify({ text: line, lang })
         });
-        const data = await res.json();
-        if (!data.fallback && data.audioBase64) {
-          const mime = data.mimeType || "audio/wav";
-          modalAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
-          modalAudioEl.onplay = () => { lmListenLabel.textContent = "Stop Audio"; };
-          modalAudioEl.onended = () => { modalAudioEl = null; lmListenLabel.textContent = "Listen in Your Language"; };
-          await modalAudioEl.play();
-          return;
+        clearTimeout(tid);
+        lmTtsController = null;
+        if (seq !== lmSeq) return;
+        if (res.ok) {
+          const data = await res.json();
+          if (seq !== lmSeq) return;
+          if (!data.fallback && data.audioBase64) {
+            const mime = data.mimeType || "audio/wav";
+            modalAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
+            modalAudioEl.onplay = () => { lmListenLabel.textContent = "Stop Audio"; };
+            modalAudioEl.onended = () => { modalAudioEl = null; lmListenLabel.textContent = "Listen in Your Language"; };
+            modalAudioEl.onerror = () => { modalAudioEl = null; lmListenLabel.textContent = "Listen in Your Language"; };
+            await modalAudioEl.play();
+            return;
+          }
         }
       } catch {
-        // Fall back to strict female browser voice
+        clearTimeout(tid);
+        lmTtsController = null;
+        if (seq !== lmSeq) return;
       }
+
+      if (seq !== lmSeq) return;
 
       if (!("speechSynthesis" in window)) {
         lmListenLabel.textContent = "Listen in Your Language";

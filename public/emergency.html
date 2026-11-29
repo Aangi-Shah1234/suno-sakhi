@@ -99,18 +99,19 @@
     });
 
     document.getElementById("share-loc-btn").addEventListener("click", () => {
+      const openWa = (msg) => {
+        window.location.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
+      };
       if (!navigator.geolocation) {
-        window.open("https://wa.me/?text=" + encodeURIComponent("Please call me right now. Helpline 112 / 181."), "_blank");
+        openWa("Please call me right now. Helpline 112 / 181.");
         return;
       }
       navigator.geolocation.getCurrentPosition(
         (pos) => {
           const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
-          window.open(`https://wa.me/?text=${encodeURIComponent(`Please check on me. My location: ${mapsUrl}`)}`, "_blank");
+          openWa(`Please check on me. My location: ${mapsUrl}`);
         },
-        () => {
-          window.open("https://wa.me/?text=" + encodeURIComponent("Please call me right now."), "_blank");
-        },
+        () => openWa("Please call me right now. Helpline 112 / 181."),
         { timeout: 4000 }
       );
     });
