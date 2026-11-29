@@ -124,3 +124,9 @@ Verifies server boot with zero API keys, all 7 routes (`200 OK`), English/Hindi/
 - **1091** — Women Police Safety Helpline
 - **14490 / 7827170170** — National Commission for Women (NCW) Helpline & NRI Cell
 - **14416 / 1800-599-0019** — Tele-MANAS / Kiran Mental Health Support
+
+---
+
+## Legal Disclaimer
+
+Suno-Sakhi provides verified Indian legal information and emergency helpline resources for informational purposes only. It does not constitute formal legal advice or replace consultation with a qualified lawyer or Free Legal Aid counsel (**15100**). In an immediate emergency, call **112** or **181**.

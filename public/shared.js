@@ -115,6 +115,9 @@
           </button>
         </div>
       </nav>
+      <div class="legal-disclaimer-bar" role="note" aria-label="Legal Disclaimer">
+        Informational guidance only — Suno-Sakhi provides verified Indian legal information, not formal legal advice. For emergencies, call <strong>112</strong> or <strong>181</strong>.
+      </div>
     `;
 
     navMount.querySelectorAll("[data-lang-switch]").forEach((btn) => {

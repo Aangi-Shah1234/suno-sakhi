@@ -2297,3 +2297,17 @@ button { cursor: pointer; }
   .wispr-wrap input { min-width: 0; width: 100%; font-size: 0.9rem; }
   .btn, .pill-btn { padding: 8px 12px; font-size: 0.82rem; }
 }
+
+.legal-disclaimer-bar {
+  background: rgba(212, 168, 83, 0.08);
+  border-bottom: 1px solid var(--border-gold);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  line-height: 1.4;
+  padding: 6px 16px;
+  text-align: center;
+}
+
+.legal-disclaimer-bar strong {
+  color: var(--gold-soft);
+}
