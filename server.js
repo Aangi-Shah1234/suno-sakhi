@@ -1,12 +1,53 @@
 const express = require("express");
+const fs = require("fs");
 const path = require("path");
-const { searchLegalKnowledge, findNearestCentre, getStats } = require("./db");
+const { MsEdgeTTS, OUTPUT_FORMAT } = require("msedge-tts");
+const {
+  searchLegalKnowledge,
+  searchTopLegalKnowledge,
+  findNearestCentre,
+  getStats,
+  getAllLegalKnowledge,
+  getAllCentres
+} = require("./db");
+
+const {
+  stripHtmlAndControl,
+  checkInputGuardrail,
+  sanitizeAndVerifyLLMOutput,
+  sanitizeFirField,
+  createRateLimiter
+} = require("./guardrails");
+
+// Auto-load local .env if present unless explicitly disabled for zero-key harness tests
+const envPath = path.join(__dirname, ".env");
+if (!process.env.SUNO_SAKHI_SKIP_DOTENV && fs.existsSync(envPath) && typeof process.loadEnvFile === "function") {
+  try {
+    process.loadEnvFile(envPath);
+  } catch {
+    // Ignore malformed .env and rely on process.env
+  }
+}
 
 const app = express();
 const PORT = process.env.PORT || 8080;
 
-app.use(express.json({ limit: "1mb" }));
+app.use(express.json({ limit: "6mb" }));
 app.use(express.static(path.join(__dirname, "public")));
+
+const apiLimiter = createRateLimiter({ windowMs: 60_000, max: 120 });
+
+// Fastest verified models first (~1.0s); capped at 3.5s per call to avoid UI hangs
+const GEMINI_TEXT_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-3.5-flash"
+];
+const GEMINI_TTS_MODELS = [
+  "gemini-2.5-flash-preview-tts",
+  "gemini-3.1-flash-tts-preview"
+];
+const ttsCache = new Map();
+const MAX_TTS_CACHE = 64;
 
 // Ephemeral In-Memory Session Store ONLY (Zero DB persistence for user chats, 15-min TTL)
 const ephemeralSessions = new Map();
@@ -33,29 +74,101 @@ function appendSessionHistory(sessionId, query, matchedId) {
   });
 }
 
-// 1. System Status (Works 100% without secret keys)
-app.get("/api/status", (req, res) => {
-  const geminiConfigured = Boolean(process.env.GEMINI_API_KEY);
-  const sarvamConfigured = Boolean(process.env.SARVAM_API_KEY);
-  const stats = getStats();
-  res.json({
-    status: "ok",
-    mode: geminiConfigured ? "live_ai_rag" : "offline_verified_rag",
-    database: "SQLite (Read-Only Legal & Shelter DB • 0 User Logs)",
-    geminiConfigured,
-    sarvamConfigured,
-    zeroTrace: true,
-    kbEntries: stats.legalCount,
-    centresCount: stats.centreCount
-  });
-});
+async function callGemini(parts, { expectJson = false, temperature = 0.4, timeoutMs = 3500 } = {}) {
+  const apiKey = process.env.GEMINI_API_KEY;
+  if (!apiKey) return null;
 
-// 2. Ask Legal RAG Endpoint (SQLite Retrieval + Ephemeral RAM Memory + Optional Gemini)
-app.post("/api/ask", async (req, res) => {
-  const { query = "", lang = "hi-IN", sessionId = "" } = req.body || {};
+  for (const model of GEMINI_TEXT_MODELS) {
+    try {
+      const payload = {
+        contents: [{ role: "user", parts }],
+        generationConfig: {
+          temperature,
+          maxOutputTokens: expectJson ? 380 : 450,
+          thinkingConfig: { thinkingBudget: 0 },
+          ...(expectJson ? { responseMimeType: "application/json" } : {})
+        }
+      };
+
+      const apiRes = await fetch(
+        `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`,
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(timeoutMs),
+          body: JSON.stringify(payload)
+        }
+      );
+
+      if (!apiRes.ok) continue;
+      const data = await apiRes.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      if (text) return { text: text.trim(), model };
+    } catch {
+      // Try next fallback model or fall back to SQLite RAG
+    }
+  }
+  return null;
+}
+
+function pcmL16ToWavBase64(pcmBase64, sampleRate = 24000, channels = 1) {
+  const pcm = Buffer.from(pcmBase64, "base64");
+  const byteRate = sampleRate * channels * 2;
+  const blockAlign = channels * 2;
+  const wavHeader = Buffer.alloc(44);
+  wavHeader.write("RIFF", 0);
+  wavHeader.writeUInt32LE(36 + pcm.length, 4);
+  wavHeader.write("WAVE", 8);
+  wavHeader.write("fmt ", 12);
+  wavHeader.writeUInt32LE(16, 16);
+  wavHeader.writeUInt16LE(1, 20);
+  wavHeader.writeUInt16LE(channels, 22);
+  wavHeader.writeUInt32LE(sampleRate, 24);
+  wavHeader.writeUInt32LE(byteRate, 28);
+  wavHeader.writeUInt16LE(blockAlign, 32);
+  wavHeader.writeUInt16LE(16, 34);
+  wavHeader.write("data", 36);
+  wavHeader.writeUInt32LE(pcm.length, 40);
+  return Buffer.concat([wavHeader, pcm]).toString("base64");
+}
+
+function detectFirCommand(query) {
+  const qLower = (query || "").toLowerCase();
+  return (
+    /\b(write|draft|file|make|create|prepare|generate|likh|likho)\b.*\b(fir|complaint|shikayat|report)\b/i.test(qLower) ||
+    /^(write|draft|file)\s+(an?\s+)?fir\b/i.test(qLower) ||
+    qLower.includes("एफआईआर लिख") ||
+    qLower.includes("એફઆઈઆર લખ")
+  );
+}
+
+function matchesSecretCodeword(spoken, phrase) {
+  if (!phrase || !spoken) return false;
+  const s = spoken.toLowerCase();
+  const p = phrase.toLowerCase().trim();
+  if (s.includes(p)) return true;
+  const words = p.split(/\s+/).filter((w) => w.length >= 2);
+  return words.length > 0 && words.every((w) => s.includes(w));
+}
+
+async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCodeword = false }) {
+  // Deterministic input guardrails (crisis override + injection / harmful blocking)
+  if (!isCodeword) {
+    const guard = checkInputGuardrail(query, lang);
+    if (!guard.allowed) {
+      return { ...guard.response, firDraft: "" };
+    }
+    query = guard.cleanQuery;
+  }
+
+  const isFirCommand = !isCodeword && detectFirCommand(query);
   const history = getSessionHistory(sessionId);
   const prevId = history.length > 0 ? history[history.length - 1].matchedId : null;
-  const matched = searchLegalKnowledge(query, prevId);
+
+  const topMatches = isCodeword
+    ? [searchLegalKnowledge("sos")]
+    : searchTopLegalKnowledge(query, prevId, 3);
+  const matched = topMatches[0];
 
   appendSessionHistory(sessionId, query, matched.id);
 
@@ -65,42 +178,126 @@ app.post("/api/ask", async (req, res) => {
       : lang === "gu-IN"
       ? matched.speech_gu
       : matched.speech_en;
+  let cardTitle = matched.title;
+  let cardBody = matched.body;
+  let fallbackEnglish = matched.speech_en;
+  let action = null;
   let usedLiveLLM = false;
+  let activeModel = null;
 
-  if (process.env.GEMINI_API_KEY && query.trim().length > 2) {
-    try {
-      const langName =
-        lang === "hi-IN" ? "Hindi" : lang === "gu-IN" ? "Gujarati" : "Hinglish/English";
-      const prompt = `You are Suno-Sakhi, an empathetic, calm female legal companion for Indian women.
-STRICT RULE: Answer ONLY using the verified legal facts below. Never invent laws or helpline numbers.
-Keep your reply to 2-3 short, gentle spoken sentences in ${langName}.
+  const cleanQ = (query || "").trim();
+  if (!isCodeword && !isFirCommand) {
+    if (lang === "hi-IN") {
+      spokenText = `${matched.speech_hi} यह ${matched.badge} के अंतर्गत आता है, और इस कानून की पूरी जानकारी स्क्रीन पर नीचे दी गई है।`;
+      fallbackEnglish = `${matched.speech_en} This is covered under ${matched.badge}, and the law details are shown below on your screen.`;
+    } else if (lang === "gu-IN") {
+      spokenText = `${matched.speech_gu} આ ${matched.badge} હેઠળ આવે છે, અને આ કાયદાની સંપૂર્ણ વિગતો સ્ક્રીન પર નીચે આપેલી છે.`;
+      fallbackEnglish = `${matched.speech_en} This is covered under ${matched.badge}, and the law details are shown below on your screen.`;
+    } else {
+      spokenText = `${matched.speech_en} This falls under ${matched.badge}, and the exact law details are shown below on your screen.`;
+      fallbackEnglish = spokenText;
+    }
+    if (cleanQ.length > 4) {
+      const snippet = cleanQ.length > 75 ? cleanQ.slice(0, 72) + "..." : cleanQ;
+      cardBody = `For your situation ("${snippet}"): ${matched.body}`;
+    }
+  }
 
-Verified Law (${matched.badge}):
-${matched.body}
-Official Helpline: ${matched.helpline}
+  if (isCodeword) {
+    action = "codeword_sos";
+    cardTitle = "Secret Code-Word Triggered (112 Ready)";
+    cardBody =
+      "Secret code-word recognized. 112 Police emergency link and nearest Sakhi Centre GPS lookup have been activated silently.";
+    spokenText =
+      lang === "hi-IN"
+        ? "गुप्त कोड-वर्ड पहचाना गया है। 112 पुलिस सहायता और आपका नज़दीकी सखी GPS केंद्र तैयार है। स्क्रीन छुपाने के लिए कभी भी Esc दबाएं।"
+        : lang === "gu-IN"
+        ? "ગુપ્ત કોડ-વર્ડ ઓળખાયો છે. 112 પોલીસ સહાય અને નજીકનું સખી GPS કેન્દ્ર તૈયાર છે. સ્ક્રીન છુપાવવા માટે Esc દબાવો."
+        : "Secret code-word detected. Silent 112 Police routing and nearest Sakhi Centre GPS are now ready on your screen. Press Escape anytime to hide.";
+    fallbackEnglish =
+      "Secret code-word detected. Silent 112 Police routing and nearest Sakhi Centre GPS are now ready on your screen.";
+  } else if (isFirCommand) {
+    action = "fir_draft";
+    cardTitle = "Yes — Writing Your Zero-FIR Draft";
+    cardBody =
+      "Your formal Zero-FIR complaint draft has been written into the Zero-FIR Drafter on the right. Review details, copy, or download .TXT.";
+    spokenText =
+      lang === "hi-IN"
+        ? "हाँ, मैं अभी आपका ज़ीरो-FIR शिकायत ड्राफ्ट लिख रही हूँ। यह दाईं ओर तैयार है — आप इसे पढ़, कॉपी या डाउनलोड कर सकती हैं।"
+        : lang === "gu-IN"
+        ? "હા, હું અત્યારે તમારો ઝીરો-FIR ફરિયાદ ડ્રાફ્ટ લખી રહી છું. તે જમણી બાજુ તૈયાર છે — તમે તેને વાંચી, કોપી કે ડાઉનલોડ કરી શકો છો."
+        : "Yes, I am writing your Zero-FIR complaint draft now. It is ready in the Zero-FIR panel on the right for you to review, copy, or download.";
+    fallbackEnglish =
+      "Yes, I am writing your Zero-FIR complaint draft now. It is ready on the right panel to copy or download.";
+  }
 
-User said: "${query}"`;
+  // Upgrade reply with Live Gemini Multi-Topic RAG when GEMINI_API_KEY is configured
+  let customIncidentSummary = cleanQ || matched.title;
+  if (process.env.GEMINI_API_KEY && !isCodeword && cleanQ.length > 2) {
+    const langName =
+      lang === "hi-IN"
+        ? "natural, warm conversational Hindi (Devanagari script only)"
+        : lang === "gu-IN"
+        ? "natural, warm conversational Gujarati (Gujarati script only, no Hindi words)"
+        : "clear, empathetic Indian English";
 
-      const apiRes = await fetch(
-        `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${process.env.GEMINI_API_KEY}`,
-        {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }]
-          })
-        }
-      );
-      if (apiRes.ok) {
-        const data = await apiRes.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
-        if (text) {
-          spokenText = text.trim();
+    const contextProvisions = topMatches
+      .map(
+        (m, idx) =>
+          `[${idx + 1}] ${m.badge} — ${m.title}\nFacts: ${m.body}\nHelpline: ${m.helpline}`
+      )
+      .join("\n\n");
+
+    const recentHistoryText =
+      history.length > 1
+        ? `Previous questions in this RAM-only session: ${history
+            .slice(0, -1)
+            .map((h) => `"${h.query}"`)
+            .join(", ")}`
+        : "First message in session.";
+
+    const prompt = `You are Suno-Sakhi, a calm, empowering female legal & safety companion for women in India.
+STRICT GROUNDING RULE: Base your legal facts ONLY on the verified Indian law provisions provided below (and standard Indian women helplines 181, 112, 15100, 1930, 1091). Never fabricate section numbers or helplines.
+
+${recentHistoryText}
+
+Verified Legal Context from SQLite DB:
+${contextProvisions}
+
+User's current input: "${cleanQ}"
+Is this an explicit command to write an FIR?: ${isFirCommand ? "YES" : "NO"}
+
+Return strict JSON with these 4 string fields:
+1. "spokenText": 2 to 3 warm, crystal-clear spoken sentences in plain everyday ${langName} so any listener easily understands without heavy legal jargon. Explicitly state the exact Indian law/section protecting them (for example "${matched.badge}") and clearly add that the full law details are shown below on their screen. ${
+      isFirCommand
+        ? 'Start by confirming you are writing their Zero-FIR complaint draft right now.'
+        : ""
+    }
+2. "cardTitle": Short 4-7 word heading in English summarizing the legal advice.
+3. "cardBody": Clear 2-sentence actionable summary in English citing exact sections/helplines from the context above.
+4. "incidentSummary": A crisp 1-sentence formal factual summary (in English) suitable for a Zero-FIR complaint body based on the user's input.`;
+
+    const gemRes = await callGemini([{ text: prompt }], {
+      expectJson: true,
+      temperature: 0.3,
+      timeoutMs: 3500
+    });
+    if (gemRes) {
+      try {
+        const parsed = JSON.parse(gemRes.text);
+        const verified = sanitizeAndVerifyLLMOutput(parsed);
+        if (verified) {
+          spokenText = verified.spokenText;
+          if (verified.cardTitle) cardTitle = verified.cardTitle;
+          cardBody = verified.cardBody;
+          if (verified.incidentSummary) customIncidentSummary = verified.incidentSummary;
+          fallbackEnglish = verified.cardBody;
           usedLiveLLM = true;
+          activeModel = gemRes.model;
         }
+      } catch {
+        // Keep deterministic grounded response on malformed JSON or failed guardrail verification
       }
-    } catch {
-      // Fall back cleanly to SQLite verified response
     }
   }
 
@@ -115,80 +312,270 @@ User said: "${query}"`;
     minute: "2-digit"
   });
 
+  const applicableLaws = topMatches
+    .map((m) => m.badge)
+    .filter((v, i, a) => a.indexOf(v) === i)
+    .join(" | ");
+
   const firDraft = `ZERO FIR / INCIDENT COMPLAINT DRAFT (PRE-CRISIS PREP)
 Date: ${dateStr} | Time: ${timeStr}
-Applicable Law: ${matched.badge}
+Applicable Law(s): ${applicableLaws}
 ------------------------------------------------------------
 To,
 The Officer-in-Charge,
-Nearest Police Station (Zero FIR — Mandatory Registration)
+Nearest Police Station (Zero FIR — Mandatory Registration under BNSS)
 
 Subject: Complaint regarding ${matched.title}
 
 Respected Sir/Madam,
 I am reporting an incident occurring on ${dateStr}.
-Summary of Incident: "${query || matched.title}"
+Summary of Incident: ${customIncidentSummary}
 
 Legal Rights Requested:
-1. Register this complaint as a Zero FIR regardless of jurisdiction.
+1. Register this complaint immediately as a Zero FIR regardless of jurisdiction.
 2. Record my statement strictly in the presence of a Female Police Officer.
 3. Provide a free copy of the registered FIR immediately.
-4. Reference: ${matched.badge} | Helpline: ${matched.helpline}
+4. Reference: ${applicableLaws} | Helpline: ${matched.helpline}
 ------------------------------------------------------------
 Generated privately by Suno-Sakhi (Zero-Trace Session).`;
 
-  res.json({
+  let lawPoints = [];
+  try {
+    lawPoints = matched.law_points ? JSON.parse(matched.law_points) : [];
+  } catch {
+    lawPoints = [];
+  }
+
+  return {
     id: matched.id,
-    badge: matched.badge,
-    title: matched.title,
-    body: matched.body,
+    badge: isFirCommand
+      ? "Zero-FIR Draft Created"
+      : isCodeword
+      ? "SILENT SOS ARMED"
+      : matched.badge,
+    title: cardTitle,
+    body: cardBody,
+    lawPoints,
     spokenText,
-    fallbackEnglish: matched.speech_en,
+    fallbackEnglish,
+    action,
     helpline: matched.helpline,
     helplineLabel: matched.helpline_label,
     firDraft,
     usedLiveLLM,
     modeNote: usedLiveLLM
-      ? "SQLite RAG + Gemini"
+      ? `Online AI Active (${activeModel})`
       : "SQLite Verified RAG (No API key needed)"
+  };
+}
+
+// 1. System Status (Works 100% without secret keys)
+app.get("/api/status", (req, res) => {
+  const geminiConfigured = Boolean(process.env.GEMINI_API_KEY);
+  const sarvamConfigured = Boolean(process.env.SARVAM_API_KEY);
+  const stats = getStats();
+  res.json({
+    status: "ok",
+    mode: geminiConfigured ? "live_ai_rag" : "offline_verified_rag",
+    database: "SQLite (Read-Only Legal & Shelter DB • 0 User Logs)",
+    geminiConfigured,
+    sarvamConfigured,
+    ttsReady: geminiConfigured || sarvamConfigured,
+    zeroTrace: true,
+    kbEntries: stats.legalCount,
+    centresCount: stats.centreCount
   });
 });
 
-// 3. Optional Sarvam AI TTS Endpoint (Graceful fallback if key not set)
-app.post("/api/tts", async (req, res) => {
-  const { text = "", lang = "hi-IN" } = req.body || {};
-  if (!process.env.SARVAM_API_KEY) {
-    return res.json({
-      fallback: true,
-      message: "SARVAM_API_KEY not set — using browser speech synthesis"
+// 2. Ask Legal RAG Endpoint (SQLite Multi-Entry Retrieval + Gemini Fast Lite + Guardrails)
+app.post("/api/ask", apiLimiter, async (req, res) => {
+  const { query = "", lang = "en-IN", sessionId = "", isCodeword = false } = req.body || {};
+  const result = await runAskPipeline({ query, lang, sessionId, isCodeword });
+  res.json(result);
+});
+
+// 2b. Multimodal Audio Voice Endpoint (Backup when browser SpeechRecognition is unavailable)
+app.post("/api/voice-ask", apiLimiter, async (req, res) => {
+  const {
+    audioBase64 = "",
+    mimeType = "audio/webm",
+    lang = "en-IN",
+    sessionId = "",
+    secretPhrase = ""
+  } = req.body || {};
+
+  if (!process.env.GEMINI_API_KEY) {
+    return res.status(503).json({
+      error: "key_not_set",
+      message: "GEMINI_API_KEY not configured for server audio transcription."
     });
+  }
+  if (!audioBase64 || typeof audioBase64 !== "string") {
+    return res.status(400).json({ error: "missing_audio" });
   }
 
-  try {
-    const sarvamLang = lang === "gu-IN" ? "gu-IN" : lang === "hi-IN" ? "hi-IN" : "en-IN";
-    const apiRes = await fetch("https://api.sarvam.ai/text-to-speech", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "api-subscription-key": process.env.SARVAM_API_KEY
+  const allowedMimes = new Set(["audio/webm", "audio/ogg", "audio/mp4", "audio/wav", "audio/mpeg"]);
+  const rawMime = String(mimeType).split(";")[0].trim().toLowerCase();
+  const cleanMime = allowedMimes.has(rawMime) ? rawMime : "audio/webm";
+  const transRes = await callGemini(
+    [
+      {
+        text: `Transcribe this spoken user audio accurately into plain text (keep English in Latin script, Hindi in Devanagari, Gujarati in Gujarati script). Return ONLY the exact transcribed words with no quotes or commentary. Preferred language hint: ${lang}.`
       },
-      body: JSON.stringify({
-        inputs: [text.slice(0, 450)],
-        target_language_code: sarvamLang,
-        speaker: "meera",
-        model: "bulbul:v1"
-      })
-    });
-    if (!apiRes.ok) {
-      return res.json({ fallback: true });
-    }
-    const data = await apiRes.json();
-    const audioBase64 = data?.audios?.[0];
-    if (!audioBase64) return res.json({ fallback: true });
-    res.json({ fallback: false, audioBase64 });
-  } catch {
-    res.json({ fallback: true });
+      { inlineData: { mimeType: cleanMime, data: audioBase64 } }
+    ],
+    { expectJson: false, temperature: 0.1, timeoutMs: 5000 }
+  );
+
+  const transcript = stripHtmlAndControl(transRes?.text || "", 400);
+  if (!transcript) {
+    return res.json({ transcript: "", noSpeech: true });
   }
+
+  const isCodeword = Boolean(secretPhrase && matchesSecretCodeword(transcript, secretPhrase));
+  const result = await runAskPipeline({ query: transcript, lang, sessionId, isCodeword });
+  res.json({ transcript, isCodeword, ...result });
+});
+
+const EDGE_FEMALE_VOICES = {
+  "gu-IN": "gu-IN-DhwaniNeural",
+  "hi-IN": "hi-IN-SwaraNeural",
+  "en-IN": "en-IN-NeerjaNeural"
+};
+
+async function synthesizeEdgeFemaleVoice(text, lang = "en-IN", timeoutMs = 6500) {
+  const voice = EDGE_FEMALE_VOICES[lang] || EDGE_FEMALE_VOICES["en-IN"];
+  const tts = new MsEdgeTTS();
+  let timer = null;
+  try {
+    const work = (async () => {
+      await tts.setMetadata(voice, OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3);
+      const { audioStream } = await tts.toStream(text);
+      const chunks = [];
+      for await (const chunk of audioStream) {
+        chunks.push(chunk);
+      }
+      return Buffer.concat(chunks).toString("base64");
+    })();
+    const timeout = new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error("Edge TTS timeout")), timeoutMs);
+    });
+    const audioBase64 = await Promise.race([work, timeout]);
+    return audioBase64 ? { audioBase64, voice } : null;
+  } finally {
+    if (timer) clearTimeout(timer);
+    try {
+      tts.close();
+    } catch {}
+  }
+}
+
+// 3. Natural Female Voice TTS Endpoint (RAM Cache -> Sarvam -> Microsoft Edge Neural Female -> Gemini Aoede -> Browser Female)
+app.post("/api/tts", apiLimiter, async (req, res) => {
+  const { text = "", lang = "en-IN" } = req.body || {};
+  const cleanText = stripHtmlAndControl(text, 450);
+  if (!cleanText) return res.json({ fallback: true });
+
+  const cacheKey = `${lang}:${cleanText}`;
+  if (ttsCache.has(cacheKey)) {
+    return res.json(ttsCache.get(cacheKey));
+  }
+
+  const rememberTts = (payload) => {
+    if (ttsCache.size >= MAX_TTS_CACHE) {
+      const oldestKey = ttsCache.keys().next().value;
+      ttsCache.delete(oldestKey);
+    }
+    ttsCache.set(cacheKey, payload);
+    return res.json(payload);
+  };
+
+  if (process.env.SARVAM_API_KEY) {
+    try {
+      const sarvamLang = lang === "gu-IN" ? "gu-IN" : lang === "hi-IN" ? "hi-IN" : "en-IN";
+      const apiRes = await fetch("https://api.sarvam.ai/text-to-speech", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "api-subscription-key": process.env.SARVAM_API_KEY
+        },
+        signal: AbortSignal.timeout(3000),
+        body: JSON.stringify({
+          inputs: [cleanText],
+          target_language_code: sarvamLang,
+          speaker: "meera",
+          model: "bulbul:v1"
+        })
+      });
+      if (apiRes.ok) {
+        const data = await apiRes.json();
+        const audioBase64 = data?.audios?.[0];
+        if (audioBase64) {
+          return rememberTts({ fallback: false, audioBase64, mimeType: "audio/wav", provider: "sarvam" });
+        }
+      }
+    } catch {
+      // Fall through to Microsoft Neural Female TTS
+    }
+  }
+
+  // Primary free, unlimited female neural voices for Gujarati (Dhwani), Hindi (Swara), English (Neerja)
+  if (!process.env.SUNO_SAKHI_DISABLE_EDGE_TTS) {
+    try {
+      const edgeRes = await synthesizeEdgeFemaleVoice(cleanText, lang, 6500);
+      if (edgeRes?.audioBase64) {
+        return rememberTts({
+          fallback: false,
+          audioBase64: edgeRes.audioBase64,
+          mimeType: "audio/mpeg",
+          provider: `msedge-tts:${edgeRes.voice}`
+        });
+      }
+    } catch {
+      // Fall through gracefully to Gemini Aoede or browser female speechSynthesis
+    }
+  }
+
+  if (process.env.GEMINI_API_KEY) {
+    for (const ttsModel of GEMINI_TTS_MODELS) {
+      try {
+        const apiRes = await fetch(
+          `https://generativelanguage.googleapis.com/v1beta/models/${ttsModel}:generateContent?key=${encodeURIComponent(process.env.GEMINI_API_KEY)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            signal: AbortSignal.timeout(9500),
+            body: JSON.stringify({
+              contents: [{ role: "user", parts: [{ text: cleanText }] }],
+              generationConfig: {
+                responseModalities: ["AUDIO"],
+                speechConfig: {
+                  voiceConfig: {
+                    prebuiltVoiceConfig: { voiceName: "Aoede" }
+                  }
+                }
+              }
+            })
+          }
+        );
+        if (!apiRes.ok) continue;
+        const data = await apiRes.json();
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        const inline = parts.find((p) => p?.inlineData?.data)?.inlineData;
+        if (inline?.data) {
+          const wavBase64 = pcmL16ToWavBase64(inline.data, 24000, 1);
+          return rememberTts({ fallback: false, audioBase64: wavBase64, mimeType: "audio/wav", provider: `gemini-tts:${ttsModel}` });
+        }
+      } catch {
+        // Try next Gemini TTS model or fall back to browser female synthesis
+      }
+    }
+  }
+
+  res.json({
+    fallback: true,
+    message: "TTS API key not configured — using browser speech synthesis"
+  });
 });
 
 // 4. Nearest Sakhi Centre via SQLite + Haversine GPS
@@ -198,11 +585,94 @@ app.get("/api/nearest-centre", (req, res) => {
   res.json(findNearestCentre(lat, lng));
 });
 
-// 5. Explicit Session Wipe Endpoint
+// 5. All Legal Knowledge Entries (for Legal Library page)
+app.get("/api/legal-kb", (req, res) => {
+  res.json({ items: getAllLegalKnowledge() });
+});
+
+// 6. All Sakhi Centres (for Shelter Finder page)
+app.get("/api/centres", (req, res) => {
+  res.json({ centres: getAllCentres() });
+});
+
+// 7. Dedicated Zero-FIR Draft Generator (for FIR Drafter page)
+app.post("/api/fir-draft", apiLimiter, async (req, res) => {
+  const name = sanitizeFirField(req.body?.name, "[Complainant Name]", 120);
+  const when = sanitizeFirField(req.body?.when, "", 80);
+  const where = sanitizeFirField(req.body?.where, "[Location of Incident]", 180);
+  const who = sanitizeFirField(req.body?.who, "[Accused Name / Relationship]", 180);
+  const what = sanitizeFirField(req.body?.what, "", 800);
+  const category = sanitizeFirField(req.body?.category, "", 100);
+
+  const topMatches = searchTopLegalKnowledge(`${category} ${what}`, null, 2);
+  const matched = topMatches[0];
+  const now = new Date();
+  const dateStr =
+    when ||
+    now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+  const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
+
+  let incidentBlock = what || matched.body;
+  if (process.env.GEMINI_API_KEY && what.length > 8) {
+    const gemRes = await callGemini(
+      [
+        {
+          text: `Rewrite the following statement into a clear, formal, respectful 3-4 sentence Indian police Zero-FIR incident paragraph in English without adding any fake facts. Applicable Law: ${matched.badge}. Statement: "${what}"`
+        }
+      ],
+      { expectJson: false, temperature: 0.25, timeoutMs: 3200 }
+    );
+    if (gemRes?.text) incidentBlock = stripHtmlAndControl(gemRes.text, 900) || incidentBlock;
+  }
+
+  const draft = `ZERO FIR / FORMAL INCIDENT COMPLAINT
+Date of Report: ${now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" })} | Time: ${timeStr}
+Applicable Law: ${matched.badge}
+------------------------------------------------------------
+To,
+The Officer-in-Charge,
+Nearest Police Station (Zero FIR — Mandatory Registration under BNSS)
+
+Subject: Formal Complaint regarding ${matched.title}
+
+Respected Sir/Madam,
+
+I, ${name}, wish to report an incident that occurred on ${dateStr} at ${where}.
+
+Person(s) Involved: ${who}
+
+Details of the Incident:
+${incidentBlock}
+
+Legal Rights & Immediate Relief Requested:
+1. Register this complaint immediately as a Zero FIR regardless of territorial jurisdiction.
+2. Record my statement strictly in the presence of a Female Police Officer.
+3. Provide a free copy of the registered FIR immediately as mandated by law.
+4. Reference Provision: ${matched.badge}
+5. Official Support Helpline: ${matched.helpline} (${matched.helpline_label})
+------------------------------------------------------------
+Generated privately by Suno-Sakhi (Zero-Trace Session — No data stored on server).`;
+
+  res.json({
+    draft,
+    badge: matched.badge,
+    title: matched.title,
+    helpline: matched.helpline
+  });
+});
+
+// 8. Explicit Session Wipe Endpoint
 app.post("/api/wipe-session", (req, res) => {
   const { sessionId } = req.body || {};
   if (sessionId) ephemeralSessions.delete(sessionId);
   res.json({ wiped: true });
+});
+
+// Clean multi-page routes (both /page and /page.html work)
+["app", "library", "guide", "fir", "shelter", "emergency"].forEach((page) => {
+  app.get(`/${page}`, (req, res) => {
+    res.sendFile(path.join(__dirname, "public", `${page}.html`));
+  });
 });
 
 app.listen(PORT, () => {

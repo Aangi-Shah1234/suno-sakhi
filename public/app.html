@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice Assistant — Suno-Sakhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="shared-nav"></div>
+
+  <main id="main-app" class="app-stage-shell">
+    <div class="app-stage-grid">
+      <!-- LEFT SIDEBAR (Grouped Navigation: Speak / Safety tools / Legal help) -->
+      <aside class="fx-panel fx-side" aria-label="Suno-Sakhi Controls">
+        <div class="left-brand-box" style="justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <div id="left-lotus-mount"></div>
+            <div style="min-width:0;">
+              <div class="left-brand-title">Suno-Sakhi</div>
+            </div>
+          </div>
+          <button id="audio-only-btn" type="button" class="pill-btn" style="padding:5px 9px; font-size:0.72rem;" title="Hide screen cards for complete privacy">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span id="audio-only-label" data-i18n="app_audio_off">Audio-Only</span>
+          </button>
+        </div>
+
+        <div class="fx-side-nav" role="tablist" aria-orientation="vertical">
+          <h3 class="fx-group" data-i18n="fx_grp_speak">Speak</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" data-stage="voice" aria-selected="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <span data-i18n="fx_tab_voice">Voice assistant</span>
+            </button>
+            <button type="button" class="fx-tab" data-stage="whisper" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg>
+              <span data-i18n="fx_tab_whisper">Whisper mode</span>
+            </button>
+          </div>
+
+          <h3 class="fx-group" data-i18n="fx_grp_safety">Safety tools</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" data-stage="fake" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span data-i18n="fx_tab_fake">Fake Call (Maa)</span>
+            </button>
+            <button type="button" class="fx-tab" data-stage="code" aria-selected="false">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>
+              <span data-i18n="fx_tab_code">Secret code-word SOS</span>
+            </button>
+            <button type="button" class="fx-tab" data-stage="trace" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+              <span data-i18n="fx_tab_trace">Zero-Trace and Quick Hide</span>
+            </button>
+          </div>
+
+          <h3 class="fx-group" data-i18n="fx_grp_legal">Legal help</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" data-stage="topics" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/></svg>
+              <span data-i18n="fx_tab_topics">Legal topics</span>
+            </button>
+            <button type="button" class="fx-tab" data-stage="fir" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg>
+              <span data-i18n="fx_tab_fir">Zero FIR drafter</span>
+            </button>
+            <button type="button" class="fx-tab" data-stage="shelter" aria-selected="false">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span data-i18n="fx_tab_shelter">Find shelter</span>
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- RIGHT MAIN INTERACTIVE STAGE -->
+      <section class="app-stage-main" aria-live="polite">
+        <!-- Acoustic Sentinel Top Bar (always visible when on Speak views) -->
+        <div class="sentinel-bar">
+          <div class="sentinel-left">
+            <span class="sentinel-dot"></span>
+            <span id="db-readout" data-i18n="app_sentinel_ready">Acoustic Sentinel: Ready</span>
+          </div>
+          <div id="mini-wave" class="mini-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span id="acoustic-badge" class="acoustic-badge" data-i18n="app_acoustic_normal">Normal Mode</span>
+        </div>
+
+        <!-- VIEW 1 & 2: VOICE ASSISTANT / WHISPER MODE -->
+        <div id="view-voice" class="stage-view active">
+          <div class="stage-inner-box">
+            <div id="whisper-banner" class="whisper-mode-strip hidden">
+              <div id="whisper-seg" class="fx-seg" role="group" aria-label="Voice sensitivity mode">
+                <button type="button" id="seg-normal">Normal Mode</button>
+                <button type="button" id="seg-whisper" class="on">Whisper Mode</button>
+              </div>
+              <span class="whisper-mode-note">Soft-voice 45 dB sensitivity &bull; Calm 0.78x playback</span>
+            </div>
+
+            <div id="voice-orb" class="orb">
+              <div class="orb-glow"></div>
+              <div class="orb-ring r1"></div>
+              <div class="orb-ring r2"></div>
+              <div class="orb-ring r3"></div>
+              <button id="mic-btn" type="button" class="orb-core" aria-label="Tap to Speak">
+                <span id="center-lotus-mount"></span>
+              </button>
+            </div>
+
+            <h1 id="status-heading" class="stage-heading" data-i18n="app_orb_heading">You are safe here</h1>
+            <p id="status-sub" class="stage-sub" data-i18n="app_orb_sub">No rush. Speak comfortably in English, Hindi, or Gujarati.</p>
+
+            <div class="db-pill-bar">
+              <div class="db-meter-wrap"><div id="db-fill" class="db-fill"></div></div>
+              <span class="db-pill-label" id="db-pill-text">dB</span>
+            </div>
+
+            <div class="voice-controls-row">
+              <div id="speaking-bar" class="speaking-bar hidden">
+                <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
+                <span data-i18n="app_speaking">Speaking...</span>
+                <button id="stop-audio-btn" type="button" class="btn-stop" data-i18n="app_stop">Stop</button>
+              </div>
+              <button id="repeat-slow-btn" type="button" class="btn-repeat hidden" data-i18n="app_repeat">Repeat Slowly</button>
+            </div>
+          </div>
+
+          <!-- Wispr Flow Dictation Bar -->
+          <div class="wispr-wrap">
+            <span class="wispr-tag">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M8 6v12M4 10v4M16 6v12M20 10v4"/></svg>
+              Wispr Flow
+            </span>
+            <input id="wispr-input" type="text" data-i18n-ph="app_wispr_ph" placeholder="Type or dictate safely via Wispr Flow..." autocomplete="off" />
+            <button id="wispr-send-btn" type="button" class="btn-send" aria-label="Ask">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+          </div>
+
+          <!-- Live Answer Guidance Box -->
+          <div id="smart-card" class="live-answer-box">
+            <div class="card-top">
+              <span id="smart-badge" class="badge-rose" data-i18n="app_card_badge">Pre-Crisis Guidance</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <span id="wipe-timer" style="font-size:0.78rem; color:var(--emerald);" data-i18n="app_card_wipe_timer">Auto-wipes in 30s</span>
+                <button id="clear-card-btn" type="button" class="btn-wipe" data-i18n="app_card_wipe_btn">Wipe ×</button>
+              </div>
+            </div>
+            <h2 id="smart-title" class="card-title" data-i18n="app_card_title">Speak or select a topic</h2>
+            <p id="smart-body" class="card-body" data-i18n="app_card_body">
+              Ask anything in English, Hindi, or Gujarati. Answers are grounded in our verified Indian Law SQLite database with zero chat history stored.
+            </p>
+            <ul id="smart-law-points" class="lib-points-list hidden" style="margin-top:4px;"></ul>
+            <div id="smart-actions" style="display:flex; gap:8px; flex-wrap:wrap; margin-top:4px;">
+              <button id="gps-btn" type="button" class="btn btn-gold btn-sm" onclick="locateNearest()">
+                <span data-i18n="app_btn_gps">Nearest Sakhi Centre (GPS)</span>
+              </button>
+              <a href="/guide" class="btn btn-outline btn-sm" data-i18n="cta_btn_guide">What To Do Guide</a>
+              <button id="open-share-modal-btn" type="button" class="btn btn-outline btn-sm" data-i18n="app_btn_share_ngo">Share Safe Link</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 3: FAKE CALL (MAA) -->
+        <div id="view-fake" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-blush" data-i18n="fx_grp_safety">Safety tools</span>
+              <h2 data-i18n="fx_tab_fake">Fake Call (Maa)</h2>
+            </div>
+            <button id="fake-call-btn" type="button" class="btn btn-blush">Trigger Incoming Call Now</button>
+          </div>
+          <p class="stage-subdesc">Get an incoming call from “Maa” with spoken guidance in your language whenever you need a believable reason to leave the room or end a conversation safely.</p>
+          <div class="stage-inner-box">
+            <div class="fx-phone">
+              <div class="fx-av">M</div>
+              <p>Incoming call</p>
+              <strong>Maa</strong>
+              <div class="fx-pb">
+                <span class="fx-dot" style="background:var(--danger);color:#fff;">End</span>
+                <span class="fx-dot" style="background:var(--emerald);">Talk</span>
+              </div>
+            </div>
+            <button id="fake-call-btn-2" type="button" class="btn btn-blush btn-lg">Ring Fake Call Overlay</button>
+          </div>
+        </div>
+
+        <!-- VIEW 4: SECRET CODE-WORD SOS -->
+        <div id="view-code" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-gold" data-i18n="fx_grp_safety">Safety tools</span>
+              <h2 data-i18n="fx_tab_code">Secret code-word SOS</h2>
+            </div>
+            <label style="display:flex; align-items:center; gap:8px; font-size:0.88rem; font-weight:600;">
+              <input id="codeword-toggle" type="checkbox" checked /> Active
+            </label>
+          </div>
+          <p class="stage-subdesc">Choose a harmless phrase like “order pizza”. When you speak or type it, Sakhi silently arms 112 Police routing and locks onto your nearest Sakhi Centre via GPS.</p>
+          <div class="stage-inner-box">
+            <div id="codeword-box" class="codeword-box" style="width:min(420px, 100%); padding:16px;">
+              <label for="codeword-input" style="font-size:0.84rem; font-weight:600; color:var(--text-muted);">Your Secret Code-Word:</label>
+              <input id="codeword-input" type="text" value="order pizza" placeholder="e.g. order pizza" style="font-size:1.05rem; padding:10px 12px;" />
+              <span id="codeword-hint" class="codeword-hint" data-i18n="app_codeword_hint">Say this phrase to silently prep 112 GPS</span>
+            </div>
+            <div class="fx-steps">
+              <span>1. Say “order pizza”</span>
+              <span>2. GPS locks on</span>
+              <span>3. 112 ready silently</span>
+            </div>
+            <button id="test-codeword-btn" type="button" class="btn btn-danger">Test Secret Code-Word Trigger</button>
+          </div>
+        </div>
+
+        <!-- VIEW 5: ZERO-TRACE AND QUICK HIDE -->
+        <div id="view-trace" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-green" data-i18n="fx_grp_safety">Safety tools</span>
+              <h2 data-i18n="fx_tab_trace">Zero-Trace and Quick Hide</h2>
+            </div>
+          </div>
+          <p class="stage-subdesc">No chat history or user account is ever stored. Guidance auto-wipes in 30 seconds, and Quick Hide (Esc) instantly turns the whole screen into a StudyNotes Calculator.</p>
+          <div class="stage-inner-box">
+            <div class="fx-timer" id="trace-timer-big">0:30</div>
+            <p class="fx-sub">Auto-wipes session data when timer ends</p>
+            <div class="fx-row">
+              <button id="trace-wipe-btn" type="button" class="btn btn-outline">Wipe Everything Now</button>
+              <button id="trace-hide-btn" type="button" class="btn btn-danger">Quick Hide Now (Calculator)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 6: LEGAL TOPICS -->
+        <div id="view-topics" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-blush" data-i18n="fx_grp_legal">Legal help</span>
+              <h2 data-i18n="fx_tab_topics">Legal topics</h2>
+            </div>
+            <a href="/library" class="btn btn-outline btn-sm">Open Full Legal Library →</a>
+          </div>
+          <p class="stage-subdesc">Tap any topic below to hear and read exact Indian legal protections (BNS, BNSS, PWDVA 2005, POSH Act, NALSA) immediately.</p>
+          <div class="stage-inner-box" style="align-items:stretch; justify-content:flex-start;">
+            <div class="fx-chips" id="stage-topics-grid">
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="dv" data-i18n="t_dv">Domestic Violence</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="dowry" data-i18n="t_dowry">Dowry (BNS 85)</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="stridhan" data-i18n="t_stridhan">Stridhan / Gold</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="harassment" data-i18n="t_harassment">Stalking &amp; Abuse</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="posh" data-i18n="t_posh">POSH Workplace</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="maintenance" data-i18n="t_maintenance">Maintenance</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="nri_abuse" data-i18n="t_nri">NRI Abuse</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="acid_attack" data-i18n="t_acid">Acid Attack</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="false_case" data-i18n="t_false_case">Cyber Crime 1930</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="legal" data-i18n="t_legal">Free Lawyer 15100</button>
+              <button type="button" class="btn btn-glass btn-sm strip-btn" data-query="shelter" data-i18n="t_shelter">Sakhi Shelter</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 7: ZERO FIR DRAFTER -->
+        <div id="view-fir" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-gold" data-i18n="app_fir_badge">AUTO ZERO-FIR DRAFTER</span>
+              <h2 data-i18n="fx_tab_fir">Zero FIR drafter</h2>
+            </div>
+            <a href="/fir" class="btn btn-outline btn-sm">Open Detailed Form Page →</a>
+          </div>
+          <p class="stage-subdesc">Speak or type your situation, or click Generate Draft. Sakhi prepares a formal Zero FIR complaint with exact BNS / PWDVA sections ready to copy or download.</p>
+          <div id="fir-card-box" class="fir-card" style="flex:1;">
+            <div style="display:flex; gap:8px;">
+              <input id="quick-fir-input" type="text" class="form-input" style="flex:1;" placeholder="Describe incident (e.g. My husband hit me and took my gold)..." />
+              <button id="quick-fir-gen-btn" type="button" class="btn btn-blush btn-sm">Write FIR Draft</button>
+            </div>
+            <textarea id="fir-preview" class="fir-textarea" style="min-height:220px; font-size:0.8rem;" readonly data-i18n-ph="app_fir_ph" placeholder="Speak about any incident or click 'Write FIR Draft' to auto-draft a formal Zero FIR complaint here..."></textarea>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button id="copy-fir-btn" type="button" class="btn btn-gold btn-sm" data-i18n="app_fir_copy">Copy Draft</button>
+              <button id="download-fir-btn" type="button" class="btn btn-outline btn-sm" data-i18n="app_fir_dl">Download .TXT</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW 8: FIND SHELTER -->
+        <div id="view-shelter" class="stage-view">
+          <div class="stage-head-row">
+            <div>
+              <span class="badge badge-green" data-i18n="fx_grp_legal">Legal help</span>
+              <h2 data-i18n="fx_tab_shelter">Find shelter</h2>
+            </div>
+            <a href="/shelter" class="btn btn-outline btn-sm">All 18 Cities Directory →</a>
+          </div>
+          <p class="stage-subdesc">Uses your GPS once (never stored) to locate the nearest government Sakhi One-Stop Centre with 24×7 free shelter, medical care, and legal aid.</p>
+          <div class="stage-inner-box">
+            <div class="fx-map"><i></i><u></u></div>
+            <div id="stage-shelter-result" style="font-size:0.95rem; font-weight:600; color:var(--emerald); text-align:center;"></div>
+            <div class="fx-row">
+              <button id="stage-gps-btn" type="button" class="btn btn-gold">Nearest Sakhi Centre (GPS)</button>
+              <button id="stage-share-btn" type="button" class="btn btn-outline">Share Safe Link</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 3 BIG HELPLINE CARDS BELOW STAGE (exact layout from reference screenshot) -->
+    <nav class="help-banner-row" aria-label="Helplines">
+      <a class="help-card h1" href="tel:181"><strong>181</strong><span data-i18n="em_181_t">Abhayam, women's helpline</span></a>
+      <a class="help-card h2" href="tel:15100"><strong>15100</strong><span data-i18n="em_15100_t">Free legal aid lawyer</span></a>
+      <a class="help-card h3" href="tel:112"><strong>112</strong><span data-i18n="em_112_t">Police emergency</span></a>
+    </nav>
+  </main>
+
+  <!-- Fake Call Escort Overlay -->
+  <div id="fake-call-modal" class="fakecall-overlay hidden">
+    <div class="fakecall-phone">
+      <div class="fakecall-top">
+        <span class="fakecall-label">Incoming Call...</span>
+        <h2 class="caller-name">Maa</h2>
+        <p id="call-timer" class="call-status">Mobile • +91 98XXX XXXXX</p>
+      </div>
+      <div class="fakecall-avatar">
+        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </div>
+      <div id="fake-call-caption" class="fakecall-caption hidden" aria-live="polite"></div>
+      <div class="fakecall-buttons">
+        <button id="decline-call-btn" type="button" class="call-circle decline">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          <span>End</span>
+        </button>
+        <button id="answer-call-btn" type="button" class="call-circle accept">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+          <span>Answer</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- NGO / Community Safe Distribution Modal -->
+  <div id="share-modal" class="fakecall-overlay hidden">
+    <div class="glass-card" style="width:min(420px, 92vw); display:flex; flex-direction:column; gap:12px;">
+      <div class="card-top">
+        <span class="badge badge-green">Community &amp; NGO Rollout</span>
+        <button id="close-share-modal-btn" type="button" class="btn-wipe">Close ×</button>
+      </div>
+      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:1.1rem;" data-i18n="share_modal_title">Share Safely via WhatsApp / NGO</h2>
+      <p style="font-size:0.84rem; color:var(--text-muted);" data-i18n="share_modal_desc">
+        Designed for ASHA workers, Sakhi Centres, and NGOs to share a zero-login, zero-trace link safely.
+      </p>
+      <textarea id="ngo-share-text" class="fir-textarea" readonly style="min-height:74px;"></textarea>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+        <button id="copy-ngo-share-btn" type="button" class="btn btn-gold btn-sm">Copy Invite</button>
+        <a id="wa-ngo-share-link" href="#" target="_blank" rel="noopener" class="btn btn-blush btn-sm">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    if (typeof window.LOTUS_SVG === "function") {
+      document.getElementById("left-lotus-mount").innerHTML = window.LOTUS_SVG("nav-lotus-svg", "leftlotus");
+    }
+    if (typeof window.LOTUS_MANDALA_SVG === "function") {
+      document.getElementById("center-lotus-mount").innerHTML = window.LOTUS_MANDALA_SVG("lotus-orb-svg", "centermandala");
+    }
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>

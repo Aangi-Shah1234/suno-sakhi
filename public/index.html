@@ -3,298 +3,348 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Suno-Sakhi — Voice-First AI Safety Workstation</title>
+  <title>Suno-Sakhi — Voice-First AI Legal Safety</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <!-- ================= MAIN 3-COLUMN WORKSTATION (AURA ROSE & MIDNIGHT) ================= -->
-  <div id="main-app" class="workstation-shell">
-    <!-- Top Bar -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-orb-mini"></div>
-        <div>
-          <span class="brand-title">Suno-Sakhi</span>
-          <span class="brand-sub">Powered by Wispr Flow • Public Civic Infrastructure</span>
-        </div>
-      </div>
+  <div id="shared-nav"></div>
 
-      <div class="topbar-right">
-        <div class="status-pill" title="Read-only SQLite Legal DB. Zero user chat logs stored.">
-          <span class="dot-live"></span>
-          <span id="rag-mode-label">SQLite Verified RAG • Zero-Trace</span>
-        </div>
-
-        <button id="audio-only-btn" class="pill-btn" title="Hide screen cards for complete privacy">
-          <span id="audio-only-label">Audio-Only: Off</span>
-        </button>
-
-        <button id="panic-btn" class="btn-panic" title="Instant Disguise (Press Esc)">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-          </svg>
-          <span>Quick Hide (Esc)</span>
-        </button>
-      </div>
-    </header>
-
-    <!-- ===== ONBOARDING: What is Suno-Sakhi? (dismissible) ===== -->
-    <div id="onboarding-banner" class="onboarding-banner">
-      <div class="onboard-head">
-        <span class="onboard-title">🌸 Suno-Sakhi — आपकी AI कानूनी सहेली</span>
-        <button class="onboard-dismiss" id="dismiss-onboard" title="Dismiss">✕</button>
-      </div>
-
-      <div class="feature-grid">
-        <div class="feature-chip">
-          <span class="fc-icon">🎙️</span>
-          <div class="fc-text">
-            <strong>Voice-First, No Typing</strong>
-            Hindi, Gujarati, या Hinglish में बोलिए — कोई account नहीं चाहिए
-          </div>
-        </div>
-        <div class="feature-chip">
-          <span class="fc-icon">🛡️</span>
-          <div class="fc-text">
-            <strong>Zero-Trace Privacy</strong>
-            कोई chat history save नहीं होती। बात खत्म → सब wipe
-          </div>
-        </div>
-        <div class="feature-chip">
-          <span class="fc-icon">📋</span>
-          <div class="fc-text">
-            <strong>Auto FIR Drafter</strong>
-            बोलिए, और Suno-Sakhi legal complaint auto-draft करती है
-          </div>
-        </div>
-        <div class="feature-chip">
-          <span class="fc-icon">📞</span>
-          <div class="fc-text">
-            <strong>Fake Call Escort</strong>
-            "Maa Calling" का नाटक करके unsafe जगह से निकलिए
-          </div>
-        </div>
-        <div class="feature-chip">
-          <span class="fc-icon">🔑</span>
-          <div class="fc-text">
-            <strong>Secret Code-Word SOS</strong>
-            अपना secret phrase बोलिए → 112 GPS silently ready
-          </div>
-        </div>
-        <div class="feature-chip">
-          <span class="fc-icon">🧮</span>
-          <div class="fc-text">
-            <strong>Panic Shield (Esc)</strong>
-            एक press में app calculator बन जाती है — कोई देख नहीं सकता
-          </div>
-        </div>
-      </div>
-
-      <p class="onboard-why">
-        <strong>ChatGPT / Gemini से अलग क्यों?</strong> वो सब login माँगते हैं, history रखते हैं।
-        Suno-Sakhi का एक नियम है: <strong>कोई data नहीं, कोई निशान नहीं।</strong>
-        सिर्फ verified Indian law, सिर्फ आपके लिए।
-      </p>
+  <!-- 1. HERO WITH GEOMETRIC LOTUS -->
+  <section class="hero">
+    <div class="hero-lotus-wrap">
+      <div class="hero-lotus-halo"></div>
+      <div class="hero-lotus-ring"></div>
+      <div class="hero-lotus-ring r2"></div>
+      <div id="hero-lotus-mount"></div>
     </div>
 
-    <!-- 3-Column Workstation Grid -->
-    <main class="grid-3col">
-      <!-- LEFT COLUMN: Language, Stealth Tools & Quick Legal Topics -->
-      <aside class="panel left-panel">
-        <div class="panel-block">
-          <span class="block-label">VOICE LANGUAGE</span>
-          <div class="lang-stack">
-            <button class="lang-btn active" data-lang="hi-IN">हिंदी (Hindi)</button>
-            <button class="lang-btn" data-lang="gu-IN">ગુજરાતી (Gujarati)</button>
-            <button class="lang-btn" data-lang="en-IN">Hinglish / EN</button>
-          </div>
+    <h1 class="hero-title">
+      <span class="text-gradient">Suno-Sakhi</span><br />
+      <span data-i18n="hero_title_sub">Your Legal Companion</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero_sub">
+      Voice-first AI legal &amp; safety support for every Indian woman. Speak in Hindi, Gujarati, or English — no login, no chat history, no trace left on your phone.
+    </p>
+
+    <div class="hero-ctas">
+      <a href="/app" class="btn btn-blush btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        <span data-i18n="hero_cta_speak">Start Speaking</span>
+      </a>
+      <a href="/library" class="btn btn-outline-blush btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span data-i18n="hero_cta_rights">Know Your Rights</span>
+      </a>
+      <a href="/emergency" class="btn btn-danger btn-lg">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        <span data-i18n="hero_cta_sos">Emergency SOS</span>
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <span class="trust-item"><span class="trust-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="trust_1">No Login Required</span></span>
+      <span class="trust-item"><span class="trust-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="trust_2">Zero Chat History</span></span>
+      <span class="trust-item"><span class="trust-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="trust_3">Verified Indian Law</span></span>
+      <span class="trust-item"><span class="trust-check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></span><span data-i18n="trust_4">Works on Any Phone</span></span>
+    </div>
+  </section>
+
+  <!-- 2. WHY SUNO-SAKHI -->
+  <section class="section">
+    <span class="section-label" data-i18n="why_label">WHY SUNO-SAKHI?</span>
+    <h2 class="section-title" data-i18n="why_title">Why not just ask ChatGPT or Gemini?</h2>
+    <p class="section-sub" data-i18n="why_sub">
+      In a crisis at home, typing on a logged-in app leaves a searchable history. Suno-Sakhi is built specifically for physical safety.
+    </p>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="icon-box">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
         </div>
-
-        <div class="panel-block">
-          <span class="block-label">STEALTH PROTECTION TOOLS</span>
-          <button id="fake-call-btn" class="tool-btn coral-outline">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-            <span>Fake Call Escort (Maa)</span>
-          </button>
-
-          <div class="codeword-box">
-            <div class="codeword-head">
-              <span>🔑 Secret Code-Word SOS</span>
-              <input id="codeword-toggle" type="checkbox" checked aria-label="Enable Secret Code-Word" />
-            </div>
-            <input id="codeword-input" type="text" value="order pizza" placeholder="e.g. order pizza" />
-            <span class="codeword-hint">Say this phrase to silently prep 112 GPS</span>
-          </div>
+        <h3 data-i18n="why_1_t">The Real Problem</h3>
+        <p data-i18n="why_1_d">Women facing domestic violence or stalking often share a phone or are monitored. General AI apps require accounts and store history.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-box gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
         </div>
-
-        <div class="panel-block">
-          <span class="block-label">COMMON LEGAL TOPICS</span>
-          <div class="topic-list">
-            <button class="strip-btn" data-query="dv">Domestic Violence (PWDVA)</button>
-            <button class="strip-btn" data-query="harassment">Eve-Teasing / Stalking</button>
-            <button class="strip-btn" data-query="posh">Workplace Harassment (POSH)</button>
-            <button class="strip-btn" data-query="false_case">False Case / Cyber 1930</button>
-            <button class="strip-btn" data-query="dowry">Dowry Harassment (BNS 85)</button>
-            <button class="strip-btn" data-query="stridhan">Stridhan / Gold Rights</button>
-            <button class="strip-btn" data-query="maintenance">Maintenance (No Divorce)</button>
-            <button class="strip-btn" data-query="nri_abuse">NRI Husband Abuse</button>
-            <button class="strip-btn" data-query="acid_attack">Acid Attack (BNS 124)</button>
-            <button class="strip-btn" data-query="legal">Free Govt Lawyer (15100)</button>
-            <button class="strip-btn" data-query="shelter">Nearest Sakhi Shelter</button>
-          </div>
+        <h3 data-i18n="why_2_t">Voice-First &amp; Stealth</h3>
+        <p data-i18n="why_2_d">Whisper in your own language with zero typing. Screen cards auto-wipe in 30 seconds leaving zero trace.</p>
+      </div>
+      <div class="why-card">
+        <div class="icon-box green">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
         </div>
-      </aside>
+        <h3 data-i18n="why_3_t">Verified Law &amp; Disguise</h3>
+        <p data-i18n="why_3_d">Grounded in our read-only SQLite Indian Law database. Press Esc anytime to turn the screen into a working calculator.</p>
+      </div>
+    </div>
+  </section>
 
-      <!-- CENTER COLUMN: Luminous Voice Orb + Acoustic Whisper/Stress Sentinel -->
-      <section class="panel center-panel">
-        <div class="sentinel-bar">
-          <div class="sentinel-left">
-            <span class="sentinel-dot"></span>
-            <span id="db-readout">Acoustic Sentinel: Ready</span>
-          </div>
-          <span id="acoustic-badge" class="acoustic-badge">Normal Mode</span>
-        </div>
+  <!-- 3. INTERACTIVE FEATURE EXPLORER (EXACT LAYOUT IN LOTUS COLORS) -->
+  <section class="section section-sm">
+    <span class="badge badge-blush" data-i18n="feat_label">Everything Sakhi can do</span>
+    <h2 class="section-title" style="margin-top: 12px;" data-i18n="feat_title">Built for the moments when you can't say it out loud.</h2>
+    <p class="section-sub" data-i18n="feat_sub">Pick any feature to see how it works inside the app. Nothing is saved, and every legal answer comes from the verified Indian law database.</p>
 
-        <div class="orb-stage">
-          <div id="voice-orb" class="orb">
-            <div class="orb-glow"></div>
-            <div class="orb-ring r1"></div>
-            <div class="orb-ring r2"></div>
-            <button id="mic-btn" class="orb-core" aria-label="Tap to Speak">
-              <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
-                <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
-                <line x1="12" x2="12" y1="19" y2="22"/>
-              </svg>
+    <div class="fx-shell">
+      <aside class="fx-panel fx-side" aria-label="Features">
+        <div role="tablist" aria-orientation="vertical" id="fx-tabs">
+          <h3 class="fx-group" data-i18n="fx_grp_speak">Speak</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" role="tab" data-k="voice" aria-selected="true">
+              <svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+              <span data-i18n="fx_tab_voice">Voice assistant</span>
+            </button>
+            <button type="button" class="fx-tab" role="tab" data-k="whisper">
+              <svg viewBox="0 0 24 24"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 11v2"/></svg>
+              <span data-i18n="fx_tab_whisper">Whisper mode</span>
             </button>
           </div>
 
-          <h1 id="status-heading" class="stage-heading">आप यहाँ सुरक्षित हैं</h1>
-          <p id="status-sub" class="stage-sub">कोई जल्दी नहीं है। आराम से बताइए।</p>
-
-          <!-- Live Decibel Bar -->
-          <div class="db-meter-wrap">
-            <div id="db-fill" class="db-fill"></div>
+          <h3 class="fx-group" data-i18n="fx_grp_safety">Safety tools</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" role="tab" data-k="fake">
+              <svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+              <span data-i18n="fx_tab_fake">Fake Call (Maa)</span>
+            </button>
+            <button type="button" class="fx-tab" role="tab" data-k="code">
+              <svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/></svg>
+              <span data-i18n="fx_tab_code">Secret code-word SOS</span>
+            </button>
+            <button type="button" class="fx-tab" role="tab" data-k="trace">
+              <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>
+              <span data-i18n="fx_tab_trace">Zero-Trace and Quick Hide</span>
+            </button>
           </div>
 
-          <div class="voice-controls-row">
-            <div id="speaking-bar" class="speaking-bar hidden">
-              <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
-              <span>Speaking...</span>
-              <button id="stop-audio-btn" class="btn-stop">Stop</button>
-            </div>
-            <button id="repeat-slow-btn" class="btn-repeat hidden">🔁 Repeat Slowly</button>
+          <h3 class="fx-group" data-i18n="fx_grp_legal">Legal help</h3>
+          <div class="fx-list">
+            <button type="button" class="fx-tab" role="tab" data-k="topics">
+              <svg viewBox="0 0 24 24"><path d="M5 4h10a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4z"/><path d="M9 9h6M9 13h6"/></svg>
+              <span data-i18n="fx_tab_topics">Legal topics</span>
+            </button>
+            <button type="button" class="fx-tab" role="tab" data-k="fir">
+              <svg viewBox="0 0 24 24"><path d="M7 3h8l4 4v14H7z"/><path d="M10 12h6M10 16h6"/></svg>
+              <span data-i18n="fx_tab_fir">Zero FIR drafter</span>
+            </button>
+            <button type="button" class="fx-tab" role="tab" data-k="shelter">
+              <svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <span data-i18n="fx_tab_shelter">Find shelter</span>
+            </button>
           </div>
-        </div>
-
-        <!-- Wispr Flow Dictation Bar -->
-        <div class="wispr-wrap">
-          <span class="wispr-tag">Wispr Flow</span>
-          <input
-            id="wispr-input"
-            type="text"
-            placeholder="Click &amp; dictate via Wispr Flow (auto-wipes in 1.5s)..."
-            autocomplete="off"
-          />
-          <button id="wispr-send-btn" class="btn-send" aria-label="Ask">→</button>
-        </div>
-      </section>
-
-      <!-- RIGHT COLUMN: Safe Glance Card, Auto Zero-FIR Drafter & GPS -->
-      <aside class="panel right-panel">
-        <!-- Safe Glance Card -->
-        <div id="smart-card" class="glass-card">
-          <div class="card-top">
-            <span id="smart-badge" class="badge-rose">Pre-Crisis Guidance</span>
-            <span id="wipe-timer" class="wipe-timer">Auto-wipes in 30s</span>
-            <button id="clear-card-btn" class="btn-wipe">Wipe ×</button>
-          </div>
-          <h2 id="smart-title" class="card-title">Speak or select a topic</h2>
-          <p id="smart-body" class="card-body">
-            Ask anything in Hindi, Gujarati, or Hinglish. Answers come strictly from our verified Indian Law SQLite database—zero chat history is ever saved.
-          </p>
-          <div id="smart-actions" class="card-actions">
-            <button id="gps-btn" class="action-btn btn-gold" onclick="locateNearest()">📍 Nearest Sakhi Centre (GPS)</button>
-            <a href="tel:181" class="action-btn btn-rose">📞 Call 181 Helpline</a>
-          </div>
-        </div>
-
-        <!-- Voice-to-Zero-FIR Complaint Drafter -->
-        <div class="glass-card fir-card">
-          <div class="card-top">
-            <span class="badge-gold">AUTO ZERO-FIR DRAFTER</span>
-            <button id="copy-fir-btn" class="btn-wipe">Copy Draft</button>
-          </div>
-          <textarea id="fir-preview" class="fir-textarea" readonly placeholder="Speak about any incident and Suno-Sakhi will auto-draft a formal Zero FIR complaint with exact BNS / PWDVA sections here..."></textarea>
-          <div class="fir-footer">
-            <button id="download-fir-btn" class="action-btn btn-dark-outline">⬇ Download .TXT (Then Wipe)</button>
-          </div>
-        </div>
-
-        <!-- Emergency Strip -->
-        <div class="emergency-row">
-          <a href="tel:181" class="em-btn em-181">181 Abhayam</a>
-          <a href="tel:15100" class="em-btn em-15100">15100 Lawyer</a>
-          <a href="tel:112" class="em-btn em-112">112 Police</a>
         </div>
       </aside>
-    </main>
-  </div>
 
-  <!-- ================= FAKE CALL ESCORT OVERLAY ("MAA CALLING...") ================= -->
-  <div id="fake-call-modal" class="fakecall-overlay hidden">
-    <div class="fakecall-phone">
-      <div class="fakecall-top">
-        <span class="fakecall-label">Incoming Call...</span>
-        <h2 class="caller-name">Maa ❤️</h2>
-        <p id="call-timer" class="call-status">Mobile • +91 98XXX XXXXX</p>
+      <section class="fx-panel fx-stage" id="fx-stage" role="tabpanel" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <!-- 4. HOW IT WORKS -->
+  <section class="section">
+    <span class="section-label" data-i18n="how_label">HOW IT WORKS</span>
+    <h2 class="section-title" data-i18n="how_title">Three calm steps — zero trace left behind</h2>
+
+    <div class="how-steps">
+      <div class="how-step">
+        <div class="how-num">1</div>
+        <h3 data-i18n="how_1_t">Speak or Tap</h3>
+        <p data-i18n="how_1_d">Open Suno-Sakhi with no login. Speak in Hindi, Gujarati, or English — or pick a situation from the Legal Library.</p>
       </div>
-      <div class="fakecall-avatar">👩🏽</div>
-      <div class="fakecall-buttons">
-        <button id="decline-call-btn" class="call-circle decline">✕<span>End</span></button>
-        <button id="answer-call-btn" class="call-circle accept">📞<span>Answer</span></button>
+      <div class="how-step">
+        <div class="how-num">2</div>
+        <h3 data-i18n="how_2_t">Sakhi Guides You</h3>
+        <p data-i18n="how_2_d">Get exact, verified Indian legal rights (PWDVA, BNS, POSH, NALSA) spoken calmly and summarized on screen.</p>
+      </div>
+      <div class="how-step">
+        <div class="how-num">3</div>
+        <h3 data-i18n="how_3_t">Take Action &amp; Wipe</h3>
+        <p data-i18n="how_3_d">Draft a Zero-FIR, locate a Sakhi Shelter, or dial 181/112. Everything auto-wipes in 30s or instantly via Esc.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- ================= FULL-SCREEN PANIC SHIELD (CALCULATOR DISGUISE) ================= -->
-  <div id="disguise-screen" class="disguise-screen hidden">
-    <nav class="disguise-nav">
-      <span>StudyNotes • Daily Math &amp; Budget</span>
-      <button id="unhide-btn" class="disguise-dot" title="Return">•</button>
-    </nav>
-    <div class="disguise-body">
-      <div class="calc-card">
-        <div id="calc-display" class="calc-display">0</div>
-        <div class="calc-grid">
-          <button class="c-btn fn" data-val="C">C</button>
-          <button class="c-btn fn" data-val="±">±</button>
-          <button class="c-btn fn" data-val="%">%</button>
-          <button class="c-btn op" data-val="/">÷</button>
-          <button class="c-btn" data-val="7">7</button>
-          <button class="c-btn" data-val="8">8</button>
-          <button class="c-btn" data-val="9">9</button>
-          <button class="c-btn op" data-val="*">×</button>
-          <button class="c-btn" data-val="4">4</button>
-          <button class="c-btn" data-val="5">5</button>
-          <button class="c-btn" data-val="6">6</button>
-          <button class="c-btn op" data-val="-">−</button>
-          <button class="c-btn" data-val="1">1</button>
-          <button class="c-btn" data-val="2">2</button>
-          <button class="c-btn" data-val="3">3</button>
-          <button class="c-btn op" data-val="+">+</button>
-          <button class="c-btn zero" data-val="0">0</button>
-          <button class="c-btn" data-val=".">.</button>
-          <button class="c-btn op" data-val="=">=</button>
-        </div>
-        <p class="calc-tip">Press Esc or tap top-right dot (•) to return</p>
+  <!-- 5. TRUST CTA BANNER -->
+  <section class="section section-sm">
+    <div class="trust-banner">
+      <div>
+        <span class="badge badge-green" data-i18n="cta_badge">Zero-Trace Architecture</span>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin-top: 10px;" data-i18n="cta_title">
+          Your safety starts with your privacy.
+        </h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 4px;" data-i18n="cta_sub">
+          No cookies, no user accounts, no database chat logs.
+        </p>
+      </div>
+      <div class="trust-badges">
+        <a href="/app" class="btn btn-blush" data-i18n="cta_btn_app">Open Voice Assistant</a>
+        <a href="/guide" class="btn btn-outline-blush" data-i18n="cta_btn_guide">What To Do Guide</a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <script src="app.js"></script>
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const heroMount = document.getElementById("hero-lotus-mount");
+    if (heroMount && typeof window.LOTUS_SVG === "function") {
+      heroMount.innerHTML = window.LOTUS_SVG("hero-lotus-svg", "herolotus");
+    }
+
+    (function () {
+      const bars = () => {
+        const h = [14, 28, 44, 22, 52, 34, 18, 46, 30, 12, 40, 24, 50, 20, 36];
+        return `<div class="fx-bars" aria-hidden="true">${h.map((x) => `<b style="height:${x}px"></b>`).join("")}</div>`;
+      };
+
+      const F = {
+        voice: {
+          grp: { "en-IN": "Speak", "hi-IN": "बोलें", "gu-IN": "બોલો" },
+          t: { "en-IN": "Voice assistant", "hi-IN": "वॉइस असिस्टेंट", "gu-IN": "વૉઇસ આસિસ્ટન્ટ" },
+          d: {
+            "en-IN": "Tap the lotus and talk in Hindi, Gujarati or English. Sakhi understands you with Gemini 3.5 Flash and answers by voice. If you can’t speak, type or dictate in the message bar.",
+            "hi-IN": "कमल के आइकन पर टैप करें और हिंदी, गुजराती या अंग्रेजी में बात करें। सुनो-सखी Gemini 3.5 Flash से आपकी बात समझकर आवाज़ में जवाब देती है।",
+            "gu-IN": "કમળ પર ટેપ કરીને હિન્દી, ગુજરાતી કે અંગ્રેજીમાં વાત કરો. સુનો-સખી Gemini 3.5 Flash વડે સમજીને અવાજમાં જવાબ આપે છે."
+          },
+          cta: { label: "Open Voice App →", href: "/app" },
+          f: ["<b>3</b> languages", "<b>Audio-only</b> mode", "<b>Wispr Flow</b> dictation"],
+          h: `<div class="fx-orb"><i></i><i></i><i></i><div class="fx-mic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div></div><p class="fx-say">You are safe here</p><p class="fx-sub">Understanding your voice…</p><div class="fx-db"><span></span></div>`
+        },
+        whisper: {
+          grp: { "en-IN": "Speak", "hi-IN": "बोलें", "gu-IN": "બોલો" },
+          t: { "en-IN": "Whisper mode", "hi-IN": "फुसफुसाहट मोड", "gu-IN": "ધીમો અવાજ મોડ" },
+          d: {
+            "en-IN": "Speak softly when someone is nearby. Acoustic Sentinel picks up low voices, and Repeat Slowly replays any answer at a gentler pace.",
+            "hi-IN": "जब कोई पास हो तो धीरे से बोलें। ध्वनि प्रहरी धीमी आवाज़ भी सुन लेता है और 'धीरे दोहराएं' किसी भी जवाब को शांत गति में दोबारा सुनाता है।",
+            "gu-IN": "કોઈ નજીક હોય ત્યારે ધીમેથી બોલો. ધ્વનિ પ્રહરી ધીમો અવાજ પણ ઓળખે છે અને 'ધીમેથી દોહરાવો' વડે જવાબ ફરી સાંભળી શકાય છે."
+          },
+          cta: { label: "Try Acoustic Sentinel →", href: "/app" },
+          f: ["<b>Acoustic Sentinel</b> listens", "<b>Repeat Slowly</b> on any answer"],
+          h: `<div class="fx-seg"><span>Normal Mode</span><span class="on">Whisper Mode</span></div>${bars()}<p class="fx-sub">Acoustic Sentinel: Ready</p>`
+        },
+        fake: {
+          grp: { "en-IN": "Safety tools", "hi-IN": "सुरक्षा उपकरण", "gu-IN": "સુરક્ષા સાધનો" },
+          t: { "en-IN": "Fake Call (Maa)", "hi-IN": "नकली कॉल (माँ)", "gu-IN": "નકલી કોલ (મા)" },
+          d: {
+            "en-IN": "Get an incoming call from “Maa” whenever you need a believable reason to leave the room or end a conversation.",
+            "hi-IN": "जब भी आपको कमरे से बाहर निकलने या बातचीत खत्म करने का सुरक्षित बहाना चाहिए, एक टैप में “माँ” की असली दिखने वाली कॉल शुरू करें।",
+            "gu-IN": "જ્યારે પણ રૂમની બહાર નીકળવાનું કે વાત પૂરી કરવાનું સુરક્ષિત કારણ જોઈએ, ત્યારે એક ટેપમાં “મા” નો કોલ શરૂ કરો."
+          },
+          cta: { label: "Trigger Fake Call →", href: "/app" },
+          f: ["<b>One tap</b> to start", "Works in <b>Hindi, Gujarati & EN</b>"],
+          h: `<div class="fx-phone"><div class="fx-av">M</div><p>Incoming call</p><strong>Maa</strong><div class="fx-pb"><span class="fx-dot" style="background:var(--danger);color:#fff">End</span><span class="fx-dot" style="background:var(--emerald)">Talk</span></div></div>`
+        },
+        code: {
+          grp: { "en-IN": "Safety tools", "hi-IN": "सुरक्षा उपकरण", "gu-IN": "સુરક્ષા સાધનો" },
+          t: { "en-IN": "Secret code-word SOS", "hi-IN": "गुप्त कोड-वर्ड SOS", "gu-IN": "ગુપ્ત કોડ-વર્ડ SOS" },
+          d: {
+            "en-IN": "Choose a harmless phrase like “order pizza”. When you say it, Sakhi quietly gets a call to 112 ready with your GPS location. Nobody nearby will notice.",
+            "hi-IN": "“order pizza” जैसा कोई सामान्य वाक्य चुनें। इसे बोलते ही सुनो-सखी चुपचाप आपकी GPS लोकेशन के साथ 112 सहायता तैयार कर देती है।",
+            "gu-IN": "“order pizza” જેવું સામાન્ય વાક્ય પસંદ કરો. તેને બોલતાં જ તમારી GPS લોકેશન સાથે 112 મદદ શાંતિથી તૈયાર થઈ જાય છે."
+          },
+          cta: { label: "Set Code-Word →", href: "/app" },
+          f: ["<b>You choose</b> the phrase", "<b>GPS</b> prepped silently"],
+          h: `<div class="fx-field">order pizza</div><div class="fx-steps"><span>Say the phrase</span><span>GPS locks on</span><span>112 is ready to call</span></div>`
+        },
+        trace: {
+          grp: { "en-IN": "Safety tools", "hi-IN": "सुरक्षा उपकरण", "gu-IN": "સુરક્ષા સાધનો" },
+          t: { "en-IN": "Zero-Trace and Quick Hide", "hi-IN": "ज़ीरो-ट्रेस और तुरंत छुपाएं", "gu-IN": "ઝીરો-ટ્રેસ અને ક્વિક હાઈડ" },
+          d: {
+            "en-IN": "No chat history is ever saved. The session wipes itself after 30 seconds, and Quick Hide (Esc) covers the screen into a StudyNotes calculator the moment someone walks in.",
+            "hi-IN": "कोई चैट इतिहास सहेजा नहीं जाता। 30 सेकंड में स्क्रीन अपने आप साफ हो जाती है, और Esc दबाते ही यह StudyNotes कैलकुलेटर बन जाती है।",
+            "gu-IN": "કોઈ ચેટ હિસ્ટ્રી ક્યારેય સાચવવામાં આવતી નથી. 30 સેકન્ડમાં બધું સાફ થાય છે અને Esc દબાવતાં સ્ક્રીન કેલ્ક્યુલેટર બની જાય છે."
+          },
+          cta: { label: "Emergency & Panic Shield →", href: "/emergency" },
+          f: ["<b>Auto-wipe</b> in 30s", "<b>Quick Hide (Esc)</b> everywhere"],
+          h: `<div class="fx-timer">0:30</div><p class="fx-sub">Auto-wipes when the timer ends</p><div class="fx-row"><span class="fx-cta">Wipe now</span><span class="fx-cta">Quick Hide</span></div>`
+        },
+        topics: {
+          grp: { "en-IN": "Legal help", "hi-IN": "कानूनी सहायता", "gu-IN": "કાયદાકીય મદદ" },
+          t: { "en-IN": "Legal topics", "hi-IN": "कानूनी विषय", "gu-IN": "કાયદાકીય વિષયો" },
+          d: {
+            "en-IN": "Pick a topic or just describe what is happening. Answers cite the exact section that applies (BNS, BNSS, PWDVA, POSH), in your language.",
+            "hi-IN": "कोई विषय चुनें या अपनी स्थिति बताएं। हर उत्तर आपकी भाषा में सटीक भारतीय कानून की धाराओं के साथ मिलता है।",
+            "gu-IN": "કોઈ વિષય પસંદ કરો અથવા તમારી વાત કહો. જવાબો તમારી ભાષામાં સચોટ ભારતીય કાયદાકીય કલમો સાથે મળે છે."
+          },
+          cta: { label: "Browse All 15 Topics →", href: "/library" },
+          f: ["<b>15</b> topics", "Verified <b>Indian law</b> database"],
+          h: `<div class="fx-chips"><span>Domestic Violence</span><span>Dowry (BNS 85)</span><span>Stridhan / Gold</span><span>Stalking &amp; Abuse</span><span>POSH Workplace</span><span>Maintenance</span><span>NRI Abuse</span><span>Acid Attack</span><span>Cyber Crime</span><span>Free Lawyer 15100</span><span>Sakhi Shelter</span></div>`
+        },
+        fir: {
+          grp: { "en-IN": "Legal help", "hi-IN": "कानूनी सहायता", "gu-IN": "કાયદાકીય મદદ" },
+          t: { "en-IN": "Zero FIR drafter", "hi-IN": "ज़ीरो FIR ड्राफ्टर", "gu-IN": "ઝીરો FIR ડ્રાફ્ટર" },
+          d: {
+            "en-IN": "Describe the incident out loud or say “Write an FIR”. Sakhi drafts a formal Zero FIR complaint with exact BNS and PWDVA sections, ready to copy or download.",
+            "hi-IN": "घटना बोलें या “Write an FIR” कहें। सुनो-सखी सटीक BNS और PWDVA धाराओं के साथ औपचारिक शिकायत तैयार कर देती है।",
+            "gu-IN": "ઘટના જણાવો અથવા “Write an FIR” કહો. સુનો-સખી BNS અને PWDVA કલમો સાથે ફરિયાદ ડ્રાફ્ટ તરત તૈયાર કરી આપે છે."
+          },
+          cta: { label: "Open FIR Drafter →", href: "/fir" },
+          f: ["<b>BNS</b> and <b>PWDVA</b> sections", "Copy or <b>.TXT</b> download"],
+          h: `<div class="fx-draft"><b>To the Station House Officer,</b><br>I wish to file a Zero FIR regarding…<br>Sections: BNS / PWDVA…</div><div class="fx-row"><span class="fx-cta">Copy Draft</span><span class="fx-cta">Download .TXT</span></div>`
+        },
+        shelter: {
+          grp: { "en-IN": "Legal help", "hi-IN": "कानूनी सहायता", "gu-IN": "કાયદાકીય મદદ" },
+          t: { "en-IN": "Find shelter", "hi-IN": "आश्रय खोजें", "gu-IN": "આશ્રય શોધો" },
+          d: {
+            "en-IN": "Uses your GPS to find the nearest government Sakhi One-Stop Centre across 18 Indian cities, showing distance, address, and helpline.",
+            "hi-IN": "GPS से भारत के 18 प्रमुख शहरों में आपके सबसे नज़दीकी सरकारी सखी वन स्टॉप सेंटर की दूरी और पता तुरंत खोजता है।",
+            "gu-IN": "GPS વડે ભારતના 18 મુખ્ય શહેરોમાંથી તમારી સૌથી નજીકનું સખી વન સ્ટોપ સેન્ટર તરત શોધી આપે છે."
+          },
+          cta: { label: "Find Nearest Shelter →", href: "/shelter" },
+          f: ["<b>GPS</b> based", "<b>18</b> cities &amp; Share Safe Link"],
+          h: `<div class="fx-map"><i></i><u></u></div><div class="fx-row"><span class="fx-cta gold">Nearest Sakhi Centre (GPS)</span><span class="fx-cta">Share Safe Link</span></div>`
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll(".fx-tab"));
+      const stage = document.getElementById("fx-stage");
+      let activeKey = "voice";
+
+      function show(k) {
+        activeKey = k;
+        const f = F[k];
+        if (!f || !stage) return;
+        const lang = typeof window.getAppLang === "function" ? window.getAppLang() : "en-IN";
+        tabs.forEach((b) => {
+          const on = b.dataset.k === k;
+          b.setAttribute("aria-selected", on);
+          b.tabIndex = on ? 0 : -1;
+        });
+        stage.innerHTML = `
+          <div>
+            <span class="badge badge-blush">${f.grp[lang] || f.grp["en-IN"]}</span>
+            <h3 class="fx-title">${f.t[lang] || f.t["en-IN"]}</h3>
+            <p class="fx-desc">${f.d[lang] || f.d["en-IN"]}</p>
+          </div>
+          <div class="fx-demo">${f.h}</div>
+          <div class="fx-facts">
+            <div class="fx-facts-left">${f.f.map((x) => `<span class="fx-fact">${x}</span>`).join("")}</div>
+            <a href="${f.cta.href}" class="btn btn-blush btn-sm">${f.cta.label}</a>
+          </div>
+        `;
+      }
+
+      tabs.forEach((b, i) => {
+        b.addEventListener("click", () => show(b.dataset.k));
+        b.addEventListener("keydown", (e) => {
+          const n = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
+          if (n) {
+            e.preventDefault();
+            const t = tabs[(i + n + tabs.length) % tabs.length];
+            t.focus();
+            show(t.dataset.k);
+          }
+        });
+      });
+
+      window.addEventListener("ss-lang-changed", () => show(activeKey));
+      show("voice");
+    })();
+  </script>
 </body>
 </html>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Legal Library — Suno-Sakhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="shared-nav"></div>
+
+  <header class="library-header">
+    <span class="badge badge-blush" data-i18n="lib_badge">Verified Indian Law SQLite Database</span>
+    <h1 class="section-title" style="margin-top: 14px;" data-i18n="lib_title">Know Your Legal Rights</h1>
+    <p class="section-sub" style="margin: 0 auto;" data-i18n="lib_sub">
+      Exact Indian statutory rights under BNS 2023, BNSS 2023, PWDVA 2005, POSH Act 2013, and NALSA. Click any card for real sections, timelines, and helplines.
+    </p>
+
+    <div class="library-search-wrap">
+      <span class="search-icon">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      </span>
+      <input
+        id="lib-search"
+        type="text"
+        class="library-search"
+        data-i18n-ph="lib_search_ph"
+        placeholder="Search your situation (e.g. dowry, stridhan, office, FIR, lawyer)..."
+      />
+    </div>
+  </header>
+
+  <div class="lib-filters">
+    <button type="button" class="lib-filter active" data-cat="all" data-i18n="lib_all">All Topics</button>
+    <button type="button" class="lib-filter" data-cat="family" data-i18n="lib_family">Family &amp; Home</button>
+    <button type="button" class="lib-filter" data-cat="workplace" data-i18n="lib_workplace">Workplace</button>
+    <button type="button" class="lib-filter" data-cat="emergency" data-i18n="lib_emergency">Emergency &amp; Police</button>
+    <button type="button" class="lib-filter" data-cat="cyber" data-i18n="lib_cyber">Cyber &amp; Blackmail</button>
+    <button type="button" class="lib-filter" data-cat="financial" data-i18n="lib_financial">Financial &amp; Legal Aid</button>
+  </div>
+
+  <main id="lib-grid" class="lib-grid"></main>
+
+  <!-- Clean Legal Provision Detail Modal (Zero Card Stretching & Zero Duplicated Text) -->
+  <div id="lib-modal" class="fakecall-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="lm-title">
+    <div class="lib-modal-card">
+      <div class="lib-card-head">
+        <span id="lm-badge" class="badge badge-gold"></span>
+        <button id="lm-close" type="button" class="btn-wipe" style="font-size:0.86rem; padding:4px 8px;">Close ×</button>
+      </div>
+      <h2 id="lm-title" class="lib-modal-title"></h2>
+      <span class="lib-modal-kicker">What Indian Law Actually States (Verified Statutes)</span>
+      <ul id="lm-points" class="lib-points-list"></ul>
+      <div class="lib-modal-actions">
+        <button id="lm-listen-btn" type="button" class="btn btn-outline btn-sm">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+          <span id="lm-listen-label">Listen in Your Language</span>
+        </button>
+        <a id="lm-call-link" href="#" class="btn btn-blush btn-sm"></a>
+        <a href="/fir" class="btn btn-gold btn-sm">Draft Zero-FIR</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const svgIcons = {
+      home: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>`,
+      briefcase: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`,
+      shield: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+      scale: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14h4l-2-7z"/><path d="M17 14h4l-2-7z"/></svg>`,
+      globe: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10"/></svg>`
+    };
+
+    const categoryMap = {
+      dv: { cat: "family", icon: "home" },
+      custody_maintenance: { cat: "family", icon: "home" },
+      dowry: { cat: "family", icon: "scale" },
+      stridhan: { cat: "financial", icon: "scale" },
+      maintenance: { cat: "financial", icon: "scale" },
+      nri_abuse: { cat: "family", icon: "globe" },
+      posh: { cat: "workplace", icon: "briefcase" },
+      harassment: { cat: "emergency", icon: "shield" },
+      kidnapping: { cat: "emergency", icon: "shield" },
+      acid_attack: { cat: "emergency", icon: "shield" },
+      false_case: { cat: "cyber", icon: "shield" },
+      fir: { cat: "emergency", icon: "scale" },
+      legal: { cat: "financial", icon: "scale" },
+      shelter: { cat: "emergency", icon: "home" },
+      sos: { cat: "emergency", icon: "shield" }
+    };
+
+    let allItems = [];
+    let activeCat = "all";
+    let activeModalItem = null;
+
+    const modalEl = document.getElementById("lib-modal");
+    const lmBadge = document.getElementById("lm-badge");
+    const lmTitle = document.getElementById("lm-title");
+    const lmPoints = document.getElementById("lm-points");
+    const lmCallLink = document.getElementById("lm-call-link");
+    const lmListenBtn = document.getElementById("lm-listen-btn");
+    const lmListenLabel = document.getElementById("lm-listen-label");
+    const lmClose = document.getElementById("lm-close");
+
+    let modalAudioEl = null;
+
+    function stopModalSpeech() {
+      if (modalAudioEl) {
+        modalAudioEl.pause();
+        modalAudioEl = null;
+      }
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      lmListenLabel.textContent = "Listen in Your Language";
+    }
+
+    function openLawModal(item) {
+      activeModalItem = item;
+      stopModalSpeech();
+      lmBadge.textContent = item.badge;
+      lmTitle.textContent = item.title;
+
+      const pts = Array.isArray(item.law_points) && item.law_points.length
+        ? item.law_points
+        : [item.body];
+
+      lmPoints.innerHTML = "";
+      pts.forEach((p) => {
+        const li = document.createElement("li");
+        li.textContent = p;
+        lmPoints.appendChild(li);
+      });
+
+      lmCallLink.href = `tel:${item.helpline}`;
+      lmCallLink.textContent = `${item.helpline_label} (${item.helpline})`;
+      modalEl.classList.remove("hidden");
+    }
+
+    function closeLawModal() {
+      stopModalSpeech();
+      modalEl.classList.add("hidden");
+      activeModalItem = null;
+    }
+
+    lmClose.addEventListener("click", closeLawModal);
+    modalEl.addEventListener("click", (e) => {
+      if (e.target === modalEl) closeLawModal();
+    });
+
+    lmListenBtn.addEventListener("click", async () => {
+      if (!activeModalItem) return;
+      if (modalAudioEl || ("speechSynthesis" in window && window.speechSynthesis.speaking)) {
+        stopModalSpeech();
+        return;
+      }
+      const lang = typeof window.getAppLang === "function" ? window.getAppLang() : "en-IN";
+      const line =
+        lang === "hi-IN"
+          ? activeModalItem.speech_hi
+          : lang === "gu-IN"
+          ? activeModalItem.speech_gu
+          : activeModalItem.speech_en;
+
+      lmListenLabel.textContent = "Loading Voice...";
+      try {
+        const res = await fetch("/api/tts", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: AbortSignal.timeout(9500),
+          body: JSON.stringify({ text: line, lang })
+        });
+        const data = await res.json();
+        if (!data.fallback && data.audioBase64) {
+          const mime = data.mimeType || "audio/wav";
+          modalAudioEl = new Audio(`data:${mime};base64,${data.audioBase64}`);
+          modalAudioEl.onplay = () => { lmListenLabel.textContent = "Stop Audio"; };
+          modalAudioEl.onended = () => { modalAudioEl = null; lmListenLabel.textContent = "Listen in Your Language"; };
+          await modalAudioEl.play();
+          return;
+        }
+      } catch {
+        // Fall back to strict female browser voice
+      }
+
+      if (!("speechSynthesis" in window)) {
+        lmListenLabel.textContent = "Listen in Your Language";
+        return;
+      }
+      if (typeof window.waitForSpeechVoices === "function") {
+        await window.waitForSpeechVoices(350);
+      }
+      const nativeCheck =
+        typeof window.pickFemaleVoice === "function"
+          ? window.pickFemaleVoice(lang, false)
+          : { voice: null, matchesTargetLang: false };
+      const useNative = Boolean(nativeCheck.matchesTargetLang && nativeCheck.voice);
+      const spokenLine = useNative ? line : (activeModalItem.speech_en || line);
+      const picked =
+        useNative
+          ? nativeCheck.voice
+          : typeof window.pickFemaleVoice === "function"
+          ? window.pickFemaleVoice("en-IN", true).voice
+          : null;
+
+      const u = new SpeechSynthesisUtterance(spokenLine);
+      window.__libUtterance = u;
+      if (picked) {
+        u.voice = picked;
+        u.lang = picked.lang;
+      } else {
+        u.lang = useNative ? lang : "en-IN";
+      }
+      u.rate = 0.94;
+      u.pitch = 1.06;
+      u.onstart = () => { lmListenLabel.textContent = "Stop Audio"; };
+      u.onend = () => { lmListenLabel.textContent = "Listen in Your Language"; };
+      u.onerror = () => { lmListenLabel.textContent = "Listen in Your Language"; };
+      window.speechSynthesis.speak(u);
+    });
+
+    async function loadLibrary() {
+      try {
+        const res = await fetch("/api/legal-kb");
+        const data = await res.json();
+        allItems = data.items || [];
+        renderCards();
+      } catch {
+        document.getElementById("lib-grid").innerHTML =
+          '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted);">Unable to load legal library.</p>';
+      }
+    }
+
+    function renderCards() {
+      const q = document.getElementById("lib-search").value.trim().toLowerCase();
+      const grid = document.getElementById("lib-grid");
+      const lang = typeof window.getAppLang === "function" ? window.getAppLang() : "en-IN";
+      const knowMore = typeof window.t === "function" ? window.t("lib_more") : "Know More";
+
+      const filtered = allItems.filter((item) => {
+        const meta = categoryMap[item.id] || { cat: "emergency", icon: "scale" };
+        const catMatch = activeCat === "all" || meta.cat === activeCat;
+        const textMatch =
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.badge.toLowerCase().includes(q) ||
+          item.body.toLowerCase().includes(q) ||
+          (item.law_points || []).some((p) => p.toLowerCase().includes(q)) ||
+          (item.keywords || []).some((k) => k.toLowerCase().includes(q));
+        return catMatch && textMatch;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML =
+          '<p style="grid-column:1/-1; text-align:center; color:var(--text-muted); padding:40px 0;">No matching topics found.</p>';
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const meta = categoryMap[item.id] || { cat: "emergency", icon: "scale" };
+          const summary =
+            lang === "hi-IN" ? item.speech_hi : lang === "gu-IN" ? item.speech_gu : item.body;
+          return `
+            <article class="lib-card" data-id="${item.id}" tabindex="0" role="button" aria-label="${item.title}">
+              <div class="lib-card-head">
+                <div class="icon-box">${svgIcons[meta.icon]}</div>
+                <span class="badge badge-gold lib-statute-badge" title="${item.badge}">${item.badge}</span>
+              </div>
+              <h3>${item.title}</h3>
+              <p>${summary}</p>
+              <div class="lib-card-footer">
+                <a href="tel:${item.helpline}" class="badge badge-green lib-helpline-link" title="${item.helpline_label}">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  <span>Helpline ${item.helpline}</span>
+                </a>
+                <button type="button" class="lib-expand-btn">${knowMore} &rarr;</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".lib-helpline-link").forEach((link) => {
+        link.addEventListener("click", (e) => e.stopPropagation());
+      });
+
+      grid.querySelectorAll(".lib-card").forEach((card) => {
+        const openHandler = () => {
+          const item = allItems.find((x) => x.id === card.dataset.id);
+          if (item) openLawModal(item);
+        };
+        card.addEventListener("click", openHandler);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            openHandler();
+          }
+        });
+      });
+    }
+
+    document.getElementById("lib-search").addEventListener("input", renderCards);
+    document.querySelectorAll(".lib-filter").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lib-filter").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderCards();
+      });
+    });
+
+    window.addEventListener("ss-lang-changed", renderCards);
+    loadLibrary();
+  </script>
+</body>
+</html>

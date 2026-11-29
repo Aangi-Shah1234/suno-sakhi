@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zero-FIR Drafter — Suno-Sakhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="shared-nav"></div>
+
+  <main class="fir-page">
+    <header class="fir-page-header">
+      <span class="badge badge-gold" data-i18n="fir_badge">Zero-Trace Legal Complaint Generator</span>
+      <h1 class="section-title" style="margin-top: 14px;" data-i18n="fir_title">Auto Zero-FIR Drafter</h1>
+      <p class="section-sub" style="margin: 0 auto;" data-i18n="fir_sub">
+        Fill or speak the details below. Suno-Sakhi maps your incident to the right Indian law (BNS / PWDVA / POSH) and drafts a formal Zero-FIR complaint — nothing is saved on our server.
+      </p>
+    </header>
+
+    <section class="glass-card">
+      <div class="fir-form-grid">
+        <div class="form-group">
+          <label class="form-label" for="fir-name" data-i18n="fir_name_l">Your Name (Optional)</label>
+          <input id="fir-name" type="text" class="form-input" data-i18n-ph="fir_name_ph" placeholder="Leave blank for anonymous draft" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fir-when" data-i18n="fir_when_l">When did it happen?</label>
+          <input id="fir-when" type="text" class="form-input" data-i18n-ph="fir_when_ph" placeholder="e.g. Today, 27 Nov around 10 AM" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fir-where" data-i18n="fir_where_l">Where did it happen?</label>
+          <input id="fir-where" type="text" class="form-input" data-i18n-ph="fir_where_ph" placeholder="e.g. Matrimonial home / Office / Bus stop" />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label" for="fir-who" data-i18n="fir_who_l">Who was involved?</label>
+          <input id="fir-who" type="text" class="form-input" data-i18n-ph="fir_who_ph" placeholder="e.g. Husband / Manager / Unknown person" />
+        </div>
+
+        <div class="form-group form-full">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+            <label class="form-label" for="fir-what" data-i18n="fir_what_l">What happened? (Type or Dictate)</label>
+            <button id="fir-mic-btn" type="button" class="btn btn-outline-blush btn-sm">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+              <span data-i18n="fir_mic">Speak Details</span>
+            </button>
+          </div>
+          <textarea
+            id="fir-what"
+            class="form-textarea"
+            data-i18n-ph="fir_what_ph"
+            placeholder="Describe the incident in Hindi, Gujarati, or English..."
+          ></textarea>
+        </div>
+      </div>
+
+      <button id="generate-fir-btn" type="button" class="btn btn-blush btn-lg btn-full" data-i18n="fir_gen">
+        Generate Formal Zero-FIR Draft
+      </button>
+    </section>
+
+    <section class="fir-preview-section">
+      <div class="fir-preview-header">
+        <div>
+          <span class="badge badge-gold" id="fir-law-badge" data-i18n="fir_prev_badge">Ready to Draft</span>
+          <h2 class="fir-preview-title" data-i18n="fir_prev_title">Formal Complaint Preview</h2>
+        </div>
+      </div>
+
+      <textarea
+        id="fir-output"
+        class="fir-output"
+        readonly
+        data-i18n-ph="fir_prev_ph"
+        placeholder="Your formatted Zero-FIR complaint with exact BNS / PWDVA sections will appear here..."
+      ></textarea>
+
+      <div class="fir-action-row">
+        <button id="copy-btn" type="button" class="btn btn-gold" data-i18n="app_fir_copy">Copy Draft</button>
+        <button id="download-btn" type="button" class="btn btn-blush" data-i18n="app_fir_dl">Download .TXT</button>
+        <a id="wa-share-btn" href="https://wa.me/?text=Note%3A%20Helpline%20181%20%2F%20112.%20Keep%20saved." target="_blank" rel="noopener" class="btn btn-glass" data-i18n="fir_share">
+          Share Safely (Context-Free)
+        </a>
+      </div>
+
+      <button id="wipe-all-btn" type="button" class="fir-wipe" data-i18n="fir_wipe">
+        Wipe Everything Now (Zero Trace)
+      </button>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const nameEl = document.getElementById("fir-name");
+    const whenEl = document.getElementById("fir-when");
+    const whereEl = document.getElementById("fir-where");
+    const whoEl = document.getElementById("fir-who");
+    const whatEl = document.getElementById("fir-what");
+    const outputEl = document.getElementById("fir-output");
+    const lawBadge = document.getElementById("fir-law-badge");
+    const micBtn = document.getElementById("fir-mic-btn");
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const rec = new SpeechRecognition();
+      rec.onresult = (e) => {
+        const text = e.results[0][0].transcript;
+        whatEl.value = whatEl.value ? `${whatEl.value} ${text}` : text;
+      };
+      micBtn.addEventListener("click", () => {
+        rec.lang = typeof window.getAppLang === "function" ? window.getAppLang() : "hi-IN";
+        try { rec.start(); } catch {}
+      });
+    } else {
+      micBtn.style.display = "none";
+    }
+
+    document.getElementById("generate-fir-btn").addEventListener("click", async () => {
+      try {
+        const res = await fetch("/api/fir-draft", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            name: nameEl.value,
+            when: whenEl.value,
+            where: whereEl.value,
+            who: whoEl.value,
+            what: whatEl.value
+          })
+        });
+        const data = await res.json();
+        outputEl.value = data.draft || "";
+        lawBadge.textContent = data.badge || "Zero FIR Ready";
+      } catch {
+        outputEl.value = "Unable to connect to server.";
+      }
+    });
+
+    document.getElementById("copy-btn").addEventListener("click", () => {
+      if (!outputEl.value) return;
+      navigator.clipboard.writeText(outputEl.value);
+      const btn = document.getElementById("copy-btn");
+      const old = btn.textContent;
+      btn.textContent = "Copied";
+      setTimeout(() => (btn.textContent = old), 1500);
+    });
+
+    document.getElementById("download-btn").addEventListener("click", () => {
+      if (!outputEl.value) return;
+      const blob = new Blob([outputEl.value], { type: "text/plain" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "Zero_FIR_Complaint_Draft.txt";
+      a.click();
+    });
+
+    function wipeAll() {
+      nameEl.value = "";
+      whenEl.value = "";
+      whereEl.value = "";
+      whoEl.value = "";
+      whatEl.value = "";
+      outputEl.value = "";
+      lawBadge.textContent = typeof window.t === "function" ? window.t("fir_prev_badge") : "Wiped Safely";
+    }
+
+    document.getElementById("wipe-all-btn").addEventListener("click", wipeAll);
+    window.onPanicToggle = (hidden) => { if (hidden) wipeAll(); };
+  </script>
+</body>
+</html>

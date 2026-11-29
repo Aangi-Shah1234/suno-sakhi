@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emergency SOS — Suno-Sakhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="shared-nav"></div>
+
+  <main class="emergency-page">
+    <header class="emergency-header">
+      <span class="badge badge-red" data-i18n="em_badge">24×7 Immediate Emergency</span>
+      <h1 style="margin-top: 14px;" data-i18n="em_title">You Are Not Alone</h1>
+      <p data-i18n="em_sub">Tap any helpline below to call immediately, or hide this screen in one tap.</p>
+    </header>
+
+    <section class="emergency-calls">
+      <a href="tel:181" class="emergency-call-btn ecb-green">
+        <span class="ecb-num">181</span>
+        <div class="ecb-info">
+          <span class="ecb-name" data-i18n="em_181_t">Abhayam Women Helpline</span>
+          <span class="ecb-desc" data-i18n="em_181_d">24×7 rescue van, counseling, &amp; Sakhi shelter support</span>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72"/></svg>
+      </a>
+
+      <a href="tel:112" class="emergency-call-btn ecb-red">
+        <span class="ecb-num">112</span>
+        <div class="ecb-info">
+          <span class="ecb-name" data-i18n="em_112_t">National Police Emergency</span>
+          <span class="ecb-desc" data-i18n="em_112_d">Immediate police dispatch &amp; live location response</span>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+      </a>
+
+      <a href="tel:15100" class="emergency-call-btn ecb-gold">
+        <span class="ecb-num">15100</span>
+        <div class="ecb-info">
+          <span class="ecb-name" data-i18n="em_15100_t">NALSA Free Govt Lawyer</span>
+          <span class="ecb-desc" data-i18n="em_15100_d">100% free legal representation for every woman in India</span>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v18"/><path d="M5 7h14"/><path d="M3 14h4l-2-7z"/><path d="M17 14h4l-2-7z"/></svg>
+      </a>
+
+      <a href="tel:1930" class="emergency-call-btn ecb-blush">
+        <span class="ecb-num">1930</span>
+        <div class="ecb-info">
+          <span class="ecb-name" data-i18n="em_1930_t">Cyber Crime &amp; Blackmail Helpline</span>
+          <span class="ecb-desc" data-i18n="em_1930_d">Report private photo threats, extortion &amp; online abuse</span>
+        </div>
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      </a>
+    </section>
+
+    <section class="emergency-actions">
+      <button id="share-loc-btn" type="button" class="emergency-action">
+        <div class="icon-box green"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <span class="ea-title" data-i18n="em_loc_t">Share My Location</span>
+        <span class="ea-sub" data-i18n="em_loc_d">Send GPS link via WhatsApp</span>
+      </button>
+
+      <a href="/shelter" class="emergency-action">
+        <div class="icon-box gold"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+        <span class="ea-title" data-i18n="em_sh_t">I Need a Shelter</span>
+        <span class="ea-sub" data-i18n="em_sh_d">Find nearest Sakhi Centre</span>
+      </a>
+
+      <a href="/fir" class="emergency-action">
+        <div class="icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+        <span class="ea-title" data-i18n="em_fir_t">Draft a Complaint</span>
+        <span class="ea-sub" data-i18n="em_fir_d">Auto Zero-FIR Generator</span>
+      </a>
+
+      <a href="/app" class="emergency-action">
+        <div class="icon-box"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg></div>
+        <span class="ea-title" data-i18n="em_app_t">Ask Suno-Sakhi</span>
+        <span class="ea-sub" data-i18n="em_app_d">Know your rights right now</span>
+      </a>
+    </section>
+
+    <button id="sos-panic-btn" type="button" class="panic-strip" data-i18n="em_panic">
+      Panic Shield: Hide This Screen Now (Turns into Calculator)
+    </button>
+  </main>
+
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    document.getElementById("sos-panic-btn").addEventListener("click", () => {
+      if (typeof window.toggleGlobalDisguise === "function") {
+        window.toggleGlobalDisguise(true);
+      }
+    });
+
+    document.getElementById("share-loc-btn").addEventListener("click", () => {
+      if (!navigator.geolocation) {
+        window.open("https://wa.me/?text=" + encodeURIComponent("Please call me right now. Helpline 112 / 181."), "_blank");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const mapsUrl = `https://maps.google.com/?q=${pos.coords.latitude},${pos.coords.longitude}`;
+          window.open(`https://wa.me/?text=${encodeURIComponent(`Please check on me. My location: ${mapsUrl}`)}`, "_blank");
+        },
+        () => {
+          window.open("https://wa.me/?text=" + encodeURIComponent("Please call me right now."), "_blank");
+        },
+        { timeout: 4000 }
+      );
+    });
+  </script>
+</body>
+</html>

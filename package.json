@@ -4,9 +4,11 @@
   "description": "Suno-Sakhi — Voice-first, zero-trace legal & safety companion for women in Bharat (Public Infrastructure & Civic Services).",
   "main": "server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "test": "node --test test/harness.test.js"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "express": "^4.21.2",
+    "msedge-tts": "^2.1.1"
   }
 }

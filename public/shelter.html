@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Find Sakhi Shelter — Suno-Sakhi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="shared-nav"></div>
+
+  <main class="shelter-page">
+    <header class="shelter-header">
+      <span class="badge badge-green" data-i18n="sh_badge">Government One Stop Sakhi Centres</span>
+      <h1 class="section-title" style="margin-top: 14px;" data-i18n="sh_title">Find Safe Shelter Near You</h1>
+      <p class="section-sub" style="margin: 0 auto;" data-i18n="sh_sub">
+        700+ government Sakhi One Stop Centres across India provide free 24×7 emergency shelter, food, medical aid, and police support.
+      </p>
+    </header>
+
+    <section class="shelter-gps-card">
+      <div class="icon-box green" style="margin: 0 auto;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+      </div>
+      <h2 class="shelter-gps-title" data-i18n="sh_gps_title">Locate Nearest Sakhi Centre via GPS</h2>
+      <p class="shelter-gps-sub" data-i18n="sh_gps_sub">
+        Your GPS coordinates are used once to calculate distance and are never stored.
+      </p>
+      <button id="find-gps-btn" type="button" class="btn btn-gold btn-lg" data-i18n="sh_gps_btn">
+        Find Nearest Centre Now
+      </button>
+
+      <div id="shelter-result" class="shelter-result">
+        <div class="icon-box gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="shelter-result-info">
+          <div id="res-name" class="shelter-result-name"></div>
+          <div id="res-dist" class="shelter-result-dist"></div>
+          <div id="res-addr" class="shelter-result-addr"></div>
+          <div style="margin-top: 12px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <a id="res-call" href="tel:181" class="btn btn-blush btn-sm">Call Centre</a>
+            <a href="tel:181" class="btn btn-outline btn-sm">181 Helpline</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <span class="section-label" data-i18n="sh_dir_label">VERIFIED CENTRES DIRECTORY</span>
+      <h2 class="section-title" style="font-size: 1.45rem;" data-i18n="sh_dir_title">Sakhi Centres Across Major Cities</h2>
+      <div id="shelters-grid" class="shelters-grid"></div>
+    </section>
+
+    <section class="what-is-sakhi">
+      <div>
+        <span class="badge badge-blush" data-i18n="sh_about_badge">About Sakhi OSC</span>
+        <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; margin: 12px 0 8px;" data-i18n="sh_about_title">
+          What is a Sakhi One Stop Centre?
+        </h3>
+        <p style="font-size: 0.86rem; color: var(--text-muted); line-height: 1.65;" data-i18n="sh_about_desc">
+          Funded by the Ministry of Women &amp; Child Development (Nirbhaya Fund), every Sakhi Centre brings emergency shelter, medical aid, police assistance, and legal counseling under one roof — 100% free of cost.
+        </p>
+      </div>
+      <div class="sakhi-services">
+        <div class="sakhi-service">Free Safe Shelter (5+ days)</div>
+        <div class="sakhi-service">Free Food &amp; Clothing</div>
+        <div class="sakhi-service">Medical &amp; Trauma Care</div>
+        <div class="sakhi-service">Police &amp; FIR Desk</div>
+        <div class="sakhi-service">Free Legal Counseling</div>
+        <div class="sakhi-service">24×7 Helpline (181)</div>
+      </div>
+    </section>
+  </main>
+
+  <div id="shared-footer"></div>
+  <script src="i18n.js"></script>
+  <script src="shared.js"></script>
+  <script>
+    const findBtn = document.getElementById("find-gps-btn");
+    const resultBox = document.getElementById("shelter-result");
+
+    async function loadCentres() {
+      try {
+        const res = await fetch("/api/centres");
+        const data = await res.json();
+        const centres = data.centres || [];
+        document.getElementById("shelters-grid").innerHTML = centres
+          .map(
+            (c) => `
+            <div class="shelter-card">
+              <div class="shelter-city">${c.city}</div>
+              <div class="shelter-name">${c.name}</div>
+              <div class="shelter-addr">${c.address}</div>
+              <a href="tel:${c.phone}" class="shelter-phone">${c.phone}</a>
+            </div>
+          `
+          )
+          .join("");
+      } catch {
+        document.getElementById("shelters-grid").innerHTML =
+          '<p style="color:var(--text-muted);">Unable to load centres directory.</p>';
+      }
+    }
+
+    async function fetchNearest(lat, lng) {
+      try {
+        const url = lat != null ? `/api/nearest-centre?lat=${lat}&lng=${lng}` : "/api/nearest-centre";
+        const res = await fetch(url);
+        const data = await res.json();
+        const c = data.centre;
+        document.getElementById("res-name").textContent = `${c.name} (${c.city})`;
+        document.getElementById("res-dist").textContent =
+          data.distanceKm != null ? `${data.distanceKm} km from your current location` : "Primary Sakhi Centre";
+        document.getElementById("res-addr").textContent = `${c.address} • ${c.phone}`;
+        document.getElementById("res-call").href = `tel:${c.phone}`;
+        resultBox.classList.add("show");
+      } finally {
+        if (typeof window.t === "function") findBtn.textContent = window.t("sh_gps_btn");
+      }
+    }
+
+    findBtn.addEventListener("click", () => {
+      findBtn.textContent = "Locating...";
+      if (!navigator.geolocation) {
+        fetchNearest(null, null);
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => fetchNearest(pos.coords.latitude, pos.coords.longitude),
+        () => fetchNearest(null, null),
+        { timeout: 4000 }
+      );
+    });
+
+    loadCentres();
+  </script>
+</body>
+</html>

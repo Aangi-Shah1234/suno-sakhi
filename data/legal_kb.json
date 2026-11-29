@@ -1,210 +1,299 @@
 [
   {
     "id": "dv",
-    "badge": "Domestic Violence Act 2005 (PWDVA)",
+    "badge": "PWDVA 2005 Sec 17–22",
     "title": "Right to Stay & Protection Order",
-    "keywords": ["husband", "pati", "beat", "maar", "marpeet", "domestic", "violence", "home", "ghar", "evict", "nikal", "sasural", "in-laws", "abuse", "hit", "slap"],
-    "body": "Under PWDVA 2005 Section 17, you cannot be legally evicted from your matrimonial home. You are entitled to a Protection Order, Residence Order, and financial maintenance.",
+    "keywords": ["husband", "pati", "beat", "maar", "marpeet", "domestic", "violence", "home", "ghar", "evict", "nikal", "sasural", "in-laws", "abuse", "hit", "slap", "पति", "मारपीट", "घरेलू हिंसा", "घर से निकाल", "સસરા", "ઘરેલુ હિંસા", "મારપીટ", "પતિ"],
+    "body": "Under Section 17 of the Protection of Women from Domestic Violence Act, 2005 (PWDVA), every woman in a domestic relationship has a legal right to reside in the shared household, whether or not the property is in her name, and cannot be evicted except by due legal procedure.",
+    "law_points": [
+      "PWDVA Sec 17: Right to reside in the shared household regardless of title or ownership.",
+      "PWDVA Sec 18 (Protection Order): Magistrate can bar the abuser from committing violence, contacting you, or entering your workplace.",
+      "PWDVA Sec 19 & 20: Court can restrain eviction or order alternate rent/accommodation plus monetary maintenance for medical/living losses.",
+      "File a Domestic Incident Report (DIR) free through a Protection Officer, Police, Sakhi Centre (181), or directly before a Magistrate under Sec 12."
+    ],
     "speech": {
-      "hi-IN": "आप घबराएँ नहीं। घरेलू हिंसा कानून 2005 की धारा 17 के तहत आपके पति या ससुराल वाले आपको घर से बाहर नहीं निकाल सकते। आप तुरंत मुफ्त सहायता के लिए 181 महिला हेल्पलाइन पर कॉल कर सकती हैं।",
-      "gu-IN": "તમે ગભરાશો નહીં. ઘરેલુ હિંસા અધિનિયમ 2005 ની કલમ 17 મુજબ તમારા પતિ કે સાસરિયા તમને ઘરમાંથી કાઢી શકતા નથી. તમે તાત્કાલિક મફત મદદ માટે 181 અભયમ હેલ્પલાઇન પર કોલ કરી શકો છો.",
-      "en-IN": "Do not worry. Under Section 17 of the Domestic Violence Act 2005, no one can legally throw you out of your matrimonial home. You are entitled to protection and maintenance. Call 181 for free help."
+      "hi-IN": "घरेलू हिंसा अधिनियम 2005 की धारा 17 के तहत साझा घर में रहने का आपका कानूनी अधिकार है, भले ही घर आपके नाम न हो। सुरक्षा और निवास आदेश के लिए 181 पर कॉल करें।",
+      "gu-IN": "ઘરેલુ હિંસા કાયદા 2005 ની કલમ 17 મુજબ સહિયારા ઘરમાં રહેવાનો તમારો કાનૂની અધિકાર છે, ભલે મકાન તમારા નામે ન હોય. સુરક્ષા અને રહેઠાણના આદેશ માટે 181 પર કોલ કરો.",
+      "en-IN": "Under Section 17 of the Domestic Violence Act 2005, you have the legal right to reside in your shared household regardless of ownership, and to seek Protection and Residence Orders under Sections 18 and 19. Call 181 for free help."
     },
     "helpline": "181",
     "helplineLabel": "Call 181 Women Helpline"
   },
   {
     "id": "custody_maintenance",
-    "badge": "PWDVA Sec 20 & 21 (Children & Maintenance)",
+    "badge": "HMGA Sec 6(a) & PWDVA Sec 21",
     "title": "Child Custody & Financial Maintenance",
-    "keywords": ["child", "children", "kid", "bacha", "bachche", "chhokrao", "baby", "custody", "money", "maintenance", "kharcha", "paisa", "divorce", "support"],
-    "body": "Mothers generally receive primary custody of children under 5 years. Under PWDVA Sec 20 and BNSS Sec 144, you have the legal right to monthly financial maintenance for yourself and your children even without filing for divorce.",
+    "keywords": ["child", "children", "kid", "bacha", "bachche", "chhokrao", "baby", "custody", "divorce", "बच्चा", "बच्चे", "कस्टडी", "तलाक", "બાળક", "કસ્ટડી", "છૂટાછેડા"],
+    "body": "Under Section 6(a) proviso of the Hindu Minority & Guardianship Act 1956, custody of a child below 5 years ordinarily rests with the mother. Under PWDVA Sec 20–21 and BNSS Sec 144, you can claim temporary child custody and maintenance without filing for divorce.",
+    "law_points": [
+      "Hindu Minority & Guardianship Act 1956, Sec 6(a) Proviso: Custody of a minor under 5 years of age shall ordinarily be with the mother.",
+      "Supreme Court rule (all personal laws): Welfare and best interest of the child is the paramount legal consideration, not merely who earns more.",
+      "PWDVA Sec 21: Magistrate can grant immediate temporary custody during domestic violence proceedings.",
+      "BNSS Sec 144 & PWDVA Sec 20: Claim monthly maintenance for yourself and children without needing to file a divorce petition."
+    ],
     "speech": {
-      "hi-IN": "कानून के तहत 5 साल से छोटे बच्चों की कस्टडी आमतौर पर माँ को मिलती है। साथ ही, बिना तलाक लिए भी आप अपने और बच्चों के लिए मासिक गुजारा भत्ता पाने की हकदार हैं।",
-      "gu-IN": "કાયદા મુજબ 5 વર્ષથી નાના બાળકોની કસ્ટડી સામાન્ય રીતે માતાને મળે છે. ઉપરાંત, છૂટાછેડા લીધા વિના પણ તમે તમારા અને બાળકો માટે માસિક ભરણપોષણ મેળવવાના હકદાર છો.",
-      "en-IN": "By law, mothers generally receive custody of children under 5 years old. You also have the legal right to monthly financial maintenance for yourself and your children even without filing for divorce."
+      "hi-IN": "हिंदू अल्पवयस्कता और संरक्षकता अधिनियम की धारा 6(a) के अनुसार 5 वर्ष से छोटे बच्चे की कस्टडी सामान्यतः माँ को मिलती है। आप तलाक के बिना भी BNSS धारा 144 में गुजारा भत्ता मांग सकती हैं।",
+      "gu-IN": "હિંદુ સગીર અને વાલીપણા કાયદાની કલમ 6(a) મુજબ 5 વર્ષથી નાનાં બાળકની કસ્ટડી સામાન્ય રીતે માતાને મળે છે. છૂટાછેડા વગર પણ તમે BNSS કલમ 144 હેઠળ ભરણપોષણ માંગી શકો છો.",
+      "en-IN": "Under the Section 6(a) proviso of the Hindu Minority and Guardianship Act, custody of a child under 5 ordinarily stays with the mother. You can also seek temporary custody under PWDVA Section 21 and maintenance under BNSS Section 144 without filing for divorce."
     },
     "helpline": "15100",
     "helplineLabel": "Call 15100 Free Legal Aid"
   },
   {
     "id": "harassment",
-    "badge": "BNS Sec 74–78 (Eve-Teasing & Stalking)",
-    "title": "Protection Against Harassment & Stalking",
-    "keywords": ["harass", "eve", "teas", "stalk", "ched", "chedchad", "follow", "peeche", "street", "bus", "auto", "touch", "gandi", "nazar", "pareshaan"],
-    "body": "Eve-teasing, stalking (physical or online), and unwelcome contact are criminal offenses under BNS Sections 74–78. You can file a Zero FIR at any police station with a female officer.",
+    "badge": "BNS Sec 74, 75, 78 & 79",
+    "title": "Stalking, Molestation & Street Harassment",
+    "keywords": ["harass", "eve", "teas", "stalk", "ched", "chedchad", "follow", "peeche", "street", "bus", "auto", "touch", "gandi", "nazar", "pareshaan", "छेड़छाड़", "पीछा", "परेशान", "છેડતી", "પીછો", "પરેશાન"],
+    "body": "Unwelcome physical contact (BNS Sec 74), sexual harassment (BNS Sec 75), stalking in person or online (BNS Sec 78), and insulting words or gestures (BNS Sec 79) are cognizable criminal offences. File an FIR at any police station.",
+    "law_points": [
+      "BNS Sec 74 (replaces IPC 354): Assault or criminal force to outrage a woman's modesty — 1 to 5 years imprisonment + fine.",
+      "BNS Sec 75 (replaces IPC 354A): Unwelcome physical contact, sexual advances, or sexually coloured remarks — up to 3 years imprisonment.",
+      "BNS Sec 78 (replaces IPC 354D): Physical following or digital/electronic monitoring despite clear disinterest — up to 3 years (first offence) / 5 years (repeat).",
+      "BNS Sec 79 (replaces IPC 509): Word, gesture, or act intended to insult modesty — simple imprisonment up to 3 years + fine."
+    ],
     "speech": {
-      "hi-IN": "छेड़छाड़ या पीछा करना गंभीर अपराध है। आप किसी भी नजदीकी थाने में ज़ीरो एफआईआर दर्ज करा सकती हैं और महिला अधिकारी से बयान देने की मांग कर सकती हैं। तुरंत मदद के लिए 1091 या 112 पर कॉल करें।",
-      "gu-IN": "છેડતી કે પીછો કરવો એ ગંભીર ગુનો છે. તમે કોઈપણ નજીકના પોલીસ સ્ટેશનમાં ઝીરો એફઆઈઆર નોંધાવી શકો છો અને મહિલા અધિકારીની માંગ કરી શકો છો. તાત્કાલિક 1091 અથવા 112 પર કોલ કરો.",
-      "en-IN": "Harassment, eve-teasing, and stalking are serious criminal offenses under BNS Sections 74 to 78. You can file a Zero FIR at any police station with a female officer. Call 1091 or 112 immediately."
+      "hi-IN": "BNS धारा 74 में छेड़छाड़, धारा 75 में यौन उत्पीड़न और धारा 78 में शारीरिक या ऑनलाइन पीछा करना दंडनीय अपराध है। किसी भी थाने में ज़ीरो FIR दर्ज कराएँ या 1091 व 112 पर कॉल करें।",
+      "gu-IN": "BNS કલમ 74 હેઠળ છેડતી, કલમ 75 હેઠળ જાતીય સતામણી અને કલમ 78 હેઠળ પીછો કરવો ગંભીર ગુનો છે. કોઈપણ પોલીસ સ્ટેશનમાં ઝીરો FIR નોંધાવો અથવા 1091 કે 112 પર કોલ કરો.",
+      "en-IN": "Under BNS Section 74 (assault on modesty), Section 75 (sexual harassment), Section 78 (physical or cyber stalking), and Section 79, these are cognizable crimes. File a Zero FIR at any police station or call 1091 or 112."
     },
     "helpline": "1091",
     "helplineLabel": "Call 1091 Women Safety"
   },
   {
     "id": "posh",
-    "badge": "POSH Act 2013 (Workplace)",
-    "title": "Workplace Harassment Rights",
-    "keywords": ["office", "boss", "workplace", "colleague", "posh", "job", "manager", "salary", "company", "kaam", "naukri"],
-    "body": "Every workplace with 10+ staff must have an Internal Complaints Committee (ICC). For smaller workplaces, complain to the District Local Committee within 3 months. Your identity stays strictly confidential.",
+    "badge": "POSH Act 2013 Sec 4, 6 & 9",
+    "title": "Workplace Sexual Harassment Rights",
+    "keywords": ["office", "boss", "workplace", "colleague", "posh", "job", "manager", "salary", "company", "kaam", "naukri", "ऑफिस", "कार्यस्थल", "बॉस", "नौकरी", "ઓફિસ", "નોકરી", "કામકાજ"],
+    "body": "Under the POSH Act 2013, every workplace with 10+ workers must form an Internal Committee (Sec 4). Under Sec 9(1), a written complaint must be filed within 3 months of the last incident (extendable by up to 3 more months on written reasons).",
+    "law_points": [
+      "Sec 4 & 6 POSH Act: Employers with 10+ staff must set up an Internal Committee (IC); smaller workplaces (<10 staff) or complaints against an employer go to the District Local Committee (LC).",
+      "Sec 9(1) Limitation Rule: Submit written complaint within 3 months from the incident (or last incident in a series). Committee may extend by max 3 months only with written reasons.",
+      "Sec 11 & 13: Inquiry must conclude within 90 days; employer must act on recommendations within 60 days.",
+      "Sec 16 Confidentiality: Identity, address, and inquiry contents are strictly barred from publication; violation attracts statutory penalty."
+    ],
     "speech": {
-      "hi-IN": "कार्यस्थल पर किसी भी तरह के उत्पीड़न के खिलाफ पॉश कानून आपकी रक्षा करता है। आप अपने ऑफिस की आंतरिक शिकायत समिति में लिखित शिकायत दे सकती हैं और आपकी पहचान पूरी तरह गोपनीय रखी जाएगी।",
-      "gu-IN": "કામકાજના સ્થળે કોઈપણ સતામણી સામે POSH કાયદો તમારું રક્ષણ કરે છે. તમે ઓફિસની આંતરિક ફરિયાદ સમિતિને લેખિત ફરિયાદ આપી શકો છો અને તમારી ઓળખ સંપૂર્ણ ગુપ્ત રહેશે.",
-      "en-IN": "Under the POSH Act 2013, you can file a confidential written complaint with your workplace Internal Complaints Committee, or the District Local Committee if your workplace has under 10 staff."
+      "hi-IN": "POSH कानून 2013 की धारा 4 के तहत 10 से अधिक कर्मचारियों वाले हर दफ्तर में आंतरिक शिकायत समिति अनिवार्य है। धारा 9 के अनुसार अंतिम घटना के 3 महीने के भीतर लिखित शिकायत दें; पहचान गोपनीय रहेगी।",
+      "gu-IN": "POSH કાયદા 2013 ની કલમ 4 મુજબ 10 થી વધુ સ્ટાફ ધરાવતી દરેક ઓફિસમાં આંતરિક સમિતિ ફરજિયાત છે. કલમ 9 હેઠળ છેલ્લા બનાવના 3 મહિનામાં લેખિત ફરિયાદ કરો; તમારી ઓળખ ગુપ્ત રહેશે.",
+      "en-IN": "Under Section 4 of the POSH Act 2013, workplaces with 10 or more staff must maintain an Internal Committee; smaller teams report to the District Local Committee. Under Section 9, file a written complaint within 3 months of the last incident; Section 16 mandates strict confidentiality."
     },
     "helpline": "181",
     "helplineLabel": "Call 181 for POSH Guidance"
   },
   {
     "id": "kidnapping",
-    "badge": "BNS Sec 137–140 (Immediate Rescue)",
-    "title": "Kidnapping & Abduction Emergency",
-    "keywords": ["kidnap", "abduct", "missing", "apharan", "utha", "lock", "band", "trapped", "bandi", "force"],
-    "body": "Police CANNOT ask you to wait 24 hours to file a kidnapping or missing person FIR. Immediate police action and live location tracing are mandatory under Supreme Court guidelines.",
+    "badge": "BNS Sec 137 & 140 • BNSS Sec 173",
+    "title": "Kidnapping, Abduction & Wrongful Confinement",
+    "keywords": ["kidnap", "abduct", "missing", "apharan", "utha", "lock", "band", "trapped", "bandi", "force", "अपहरण", "बंद", "अगल", "અપહરણ", "કેદ"],
+    "body": "Kidnapping (BNS Sec 137), abduction/kidnapping for ransom or murder (BNS Sec 140), and wrongful confinement (BNS Sec 127) are cognizable crimes. Police cannot demand a 24-hour wait — immediate Zero FIR under BNSS Sec 173 is mandatory.",
+    "law_points": [
+      "BNSS Sec 173(1) & Supreme Court (Lalita Kumari): Police must register a cognizable FIR immediately without refusing on jurisdiction or asking to wait 24 hours.",
+      "BNS Sec 137(2): Kidnapping carries up to 7 years imprisonment + fine; BNS Sec 140 (kidnapping for ransom/endangering life) carries up to life imprisonment or death.",
+      "BNS Sec 127: Wrongfully restraining or locking someone in a room/house is a criminal offence.",
+      "BNSS Sec 100 (Search Warrant): Magistrate can issue an urgent search warrant if a person is suspected to be wrongfully confined."
+    ],
     "speech": {
-      "hi-IN": "अपहरण या गुमशुदगी के मामले में पुलिस आपको 24 घंटे इंतजार करने के लिए नहीं कह सकती। तुरंत एफआईआर दर्ज कराना अनिवार्य है। अभी 112 पर कॉल करें।",
-      "gu-IN": "અપહરણ કે ગુમ થવાના કિસ્સામાં પોલીસ તમને 24 કલાક રાહ જોવાનું કહી શકે નહીં. તાત્કાલિક એફઆઈઆર નોંધવી ફરજિયાત છે. હમણાં જ 112 પર કોલ કરો.",
-      "en-IN": "For kidnapping or abduction threats, police cannot make you wait 24 hours to file an FIR. Immediate action is mandatory by law. Tap to call 112 Police right now."
+      "hi-IN": "अपहरण (BNS धारा 137, 140) या बंधक बनाने (धारा 127) में पुलिस 24 घंटे इंतजार करने को नहीं कह सकती। BNSS धारा 173 में तुरंत FIR अनिवार्य है। अभी 112 पर कॉल करें।",
+      "gu-IN": "અપહરણ (BNS કલમ 137, 140) કે ગેરકાયદેસર કેદ (કલમ 127) માં પોલીસ 24 કલાક રાહ જોવાનું કહી શકે નહીં. BNSS કલમ 173 હેઠળ તાત્કાલિક FIR ફરજિયાત છે. હમણાં 112 પર કોલ કરો.",
+      "en-IN": "For kidnapping under BNS Sections 137 and 140 or wrongful confinement under Section 127, police cannot ask you to wait 24 hours. Immediate FIR under BNSS Section 173 is mandatory. Call 112 right now."
     },
     "helpline": "112",
     "helplineLabel": "Call 112 Police Emergency"
   },
   {
     "id": "false_case",
-    "badge": "IT Act Sec 66E/67 & Legal Defense",
-    "title": "False Case, Blackmail & Cyber Threats",
-    "keywords": ["false", "blackmail", "jhoot", "cyber", "photo", "video", "threat", "extort", "dhamki", "viral", "online", "whatsapp"],
-    "body": "If someone threatens you with a false case, blackmail, or private photos, report immediately to National Cyber Crime Helpline 1930 and get a free NALSA defense lawyer via 15100.",
+    "badge": "IT Act Sec 66E/67 & BNS Sec 77/308",
+    "title": "Cyber Blackmail, Private Images & Threats",
+    "keywords": ["false", "blackmail", "jhoot", "cyber", "photo", "video", "threat", "extort", "dhamki", "viral", "online", "whatsapp", "ब्लैकमेल", "फोटो", "धमकी", "झूठा", "સાયબર", "બ્લેકમેલ", "ધમકી"],
+    "body": "Non-consensual capture or leak of private images violates IT Act Sec 66E & BNS Sec 77 (Voyeurism). Publishing obscene material attracts IT Act Sec 67/67A, and blackmail/threats violate BNS Sec 308 (Extortion) and Sec 351 (Criminal Intimidation).",
+    "law_points": [
+      "IT Act Sec 66E & BNS Sec 77: Capturing, sharing, or publishing private intimate images without consent — up to 3–7 years imprisonment + fine.",
+      "BNS Sec 308 (Extortion) & Sec 351 (Criminal Intimidation): Blackmailing with threats to leak photos/false allegations is a punishable felony.",
+      "Urgent Evidence Rule: Take screenshots/URLs BEFORE deleting chats, report immediately on 1930 or cybercrime.gov.in (anonymous reporting available).",
+      "Free Defense/Victim Lawyer: Under Legal Services Authorities Act Sec 12, get free NALSA representation on 15100."
+    ],
     "speech": {
-      "hi-IN": "यदि कोई आपको झूठे केस, ब्लैकमेल या प्राइवेट फोटो की धमकी से डरा रहा है, तो घबराएँ नहीं। साइबर क्राइम हेल्पलाइन 1930 पर तुरंत शिकायत करें और मुफ्त सरकारी वकील के लिए 15100 पर कॉल करें।",
-      "gu-IN": "જો કોઈ તમને ખોટા કેસ, બ્લેકમેલ કે પ્રાઇવેટ ફોટોની ધમકીથી ડરાવી રહ્યું હોય, તો ગભરાશો નહીં. સાયબર ક્રાઈમ હેલ્પલાઈન 1930 પર ફરિયાદ કરો અને મફત વકીલ માટે 15100 પર કોલ કરો.",
-      "en-IN": "If someone is threatening you with a false case, blackmail, or private photos, do not panic. Report immediately to Cyber Crime Helpline 1930 and get a free defense lawyer via 15100."
+      "hi-IN": "बिना अनुमति निजी फोटो या वीडियो शेयर करना IT एक्ट धारा 66E व BNS धारा 77 में अपराध है, और धमकी देकर ब्लैकमेल करना धारा 308 में जबरन वसूली है। सबूत सेव कर 1930 पर तुरंत रिपोर्ट करें।",
+      "gu-IN": "મંજૂરી વગર પ્રાઇવેટ ફોટો કે વિડિયો શેર કરવો IT એક્ટ 66E અને BNS 77 હેઠળ ગુનો છે, તથા બ્લેકમેલ કલમ 308 હેઠળ ખંડણી છે. પુરાવા સાચવી 1930 પર ફરિયાદ કરો.",
+      "en-IN": "Sharing or threatening to leak private images without consent violates IT Act Section 66E and BNS Section 77, while blackmail is punishable under BNS Section 308. Preserve screenshots and report immediately to 1930 or cybercrime.gov.in."
     },
     "helpline": "1930",
     "helplineLabel": "Call 1930 Cyber Crime"
   },
   {
     "id": "dowry",
-    "badge": "Dowry Prohibition Act & BNS Sec 85",
+    "badge": "DP Act 1961 & BNS Sec 85",
     "title": "Protection Against Dowry Harassment",
-    "keywords": ["dowry", "dahej", "karja", "demand", "gold", "jewelry", "jewellery", "gehna", "stridhan"],
-    "body": "Demanding dowry or harassing a woman for money or stridhan is a non-bailable criminal offense under BNS Section 85 (formerly IPC 498A). Your stridhan legally belongs only to you.",
+    "keywords": ["dowry", "dahej", "karja", "demand", "498a", "दहेज", "दहेज़", "પ્રતાડન", "દહેજ"],
+    "body": "Demanding dowry is an offence under Section 4 of the Dowry Prohibition Act 1961. Cruelty or harassment by a husband or his relatives for dowry/property is a cognizable, non-bailable offence under BNS Section 85 (formerly IPC 498A).",
+    "law_points": [
+      "BNS Sec 85 & 86 (replaces IPC 498A): Physical or mental cruelty by husband or his relatives for unlawful dowry demands — up to 3 years imprisonment + fine (cognizable, non-bailable).",
+      "Dowry Prohibition Act 1961, Sec 4: Merely demanding dowry directly or indirectly carries 6 months to 2 years imprisonment + fine.",
+      "Sec 6 DP Act: Any dowry received must be transferred to the bride; retaining it is punishable up to 2 years.",
+      "Note: Under BNS Sec 80, dowry death within 7 years of marriage carries a minimum of 7 years up to life imprisonment."
+    ],
     "speech": {
-      "hi-IN": "दहेज की मांग करना या इसके लिए प्रताड़ित करना गैर-जमानती अपराध है। आपके स्त्रीधन और गहनों पर केवल आपका कानूनी अधिकार है। आप तुरंत 181 या नजदीकी महिला थाने में शिकायत दर्ज करा सकती हैं।",
-      "gu-IN": "દહેજની માંગણી કરવી કે તેના માટે ત્રાસ આપવો એ બિન-જામીનપાત્ર ગુનો છે. તમારા સ્ત્રીધન અને દાગીના પર ફક્ત તમારો જ કાનૂની અધિકાર છે. તમે 181 પર ફરિયાદ કરી શકો છો.",
-      "en-IN": "Demanding dowry or harassing you for money or jewelry is a non-bailable offense under BNS Section 85. Your stridhan legally belongs solely to you. Call 181 for immediate support."
+      "hi-IN": "दहेज मांगना दहेज निषेध अधिनियम धारा 4 में अपराध है, और प्रताड़ित करना BNS धारा 85 (पूर्व 498A) के तहत गैर-जमानती अपराध है। तुरंत सहायता के लिए 181 या महिला थाने से संपर्क करें।",
+      "gu-IN": "દહેજની માંગણી કરવી દહેજ પ્રતિબંધક કાયદાની કલમ 4 હેઠળ ગુનો છે અને ત્રાસ આપવો BNS કલમ 85 (જૂની 498A) હેઠળ બિન-જામીનપાત્ર ગુનો છે. મદદ માટે 181 પર કોલ કરો.",
+      "en-IN": "Demanding dowry violates Section 4 of the Dowry Prohibition Act, and cruelty for dowry by a husband or his relatives is a cognizable, non-bailable offence under BNS Section 85. Call 181 or file a Zero FIR."
     },
     "helpline": "181",
     "helplineLabel": "Call 181 Women Helpline"
   },
   {
     "id": "fir",
-    "badge": "Zero FIR & Police Rights (BNSS)",
+    "badge": "BNSS Sec 173 (Zero FIR)",
     "title": "How to File a Police Complaint Safely",
-    "keywords": ["fir", "complaint", "thana", "police station", "report", "shikayat", "statement", "bayan"],
-    "body": "You can file a Zero FIR at ANY police station regardless of where the incident happened. A woman has the legal right to have her statement recorded by a female officer and receive a free copy of the FIR.",
+    "keywords": ["fir", "complaint", "thana", "police station", "report", "shikayat", "statement", "bayan", "एफआईआर", "शिकायत", "थाना", "પોલીસ", "ફરિયાદ"],
+    "body": "BNSS Section 173(1) grants explicit statutory backing to Zero FIR: any police station MUST register a cognizable complaint regardless of where the crime occurred. Under Sec 173(2), you must receive a free FIR copy immediately.",
+    "law_points": [
+      "BNSS Sec 173(1) (replaces CrPC 154): Police must record information in a cognizable case irrespective of the area where the offence happened (Zero FIR), including electronic communication signed within 3 days.",
+      "BNSS Sec 173(1) Proviso 1: For specified offences against women (BNS Sec 64–79, 124, etc.), statement MUST be recorded by a woman police officer or woman officer.",
+      "BNSS Sec 173(2): A copy of the recorded FIR must be given forthwith to the informant free of cost.",
+      "BNSS Sec 173(4): If SHO refuses FIR, send complaint in writing by post to the Superintendent of Police (SP); if still unregistered, apply directly to a Magistrate."
+    ],
     "speech": {
-      "hi-IN": "आप किसी भी पुलिस स्टेशन में ज़ीरो एफआईआर दर्ज करा सकती हैं। कानून के अनुसार महिला का बयान केवल महिला अधिकारी ही दर्ज करेगी और आपको एफआईआर की मुफ्त कॉपी पाने का पूरा अधिकार है।",
-      "gu-IN": "તમે કોઈપણ પોલીસ સ્ટેશનમાં ઝીરો એફઆઈઆર નોંધાવી શકો છો. કાયદા મુજબ મહિલાનું નિવેદન મહિલા અધિકારી દ્વારા જ લેવામાં આવશે અને તમને એફઆઈઆરની મફત કોપી મળશે.",
-      "en-IN": "You have the right to file a Zero FIR at any police station in India, regardless of location. Your statement must be recorded by a female officer, and you get a free copy of the FIR."
+      "hi-IN": "BNSS धारा 173(1) के तहत आप कहीं भी हुई घटना की ज़ीरो FIR किसी भी पुलिस स्टेशन में दर्ज करा सकती हैं। महिलाओं से जुड़े मामलों में महिला अधिकारी बयान लेगी और धारा 173(2) में FIR की मुफ्त कॉपी मिलेगी।",
+      "gu-IN": "BNSS કલમ 173(1) હેઠળ ઘટના ગમે ત્યાં બની હોય, કોઈપણ પોલીસ સ્ટેશનમાં ઝીરો FIR નોંધાવવી ફરજિયાત છે. મહિલા સંબંધિત ગુનામાં મહિલા અધિકારી નિવેદન લેશે અને કલમ 173(2) મુજબ મફત FIR નકલ મળશે.",
+      "en-IN": "Under BNSS Section 173(1), any police station must register a Zero FIR regardless of jurisdiction. For specified crimes against women, a woman officer must record your statement, and Section 173(2) entitles you to a free copy immediately."
     },
     "helpline": "112",
     "helplineLabel": "Call 112 Police Assistance"
   },
   {
     "id": "legal",
-    "badge": "NALSA / DLSA Section 12",
-    "title": "100% Free Government Lawyer",
-    "keywords": ["lawyer", "vakil", "advocate", "free", "legal", "nalsa", "court", "case", "kanoon"],
-    "body": "Under Section 12 of the Legal Services Authorities Act, every woman in India is entitled to 100% free legal representation regardless of income.",
+    "badge": "LSA Act 1987 Sec 12(c)",
+    "title": "100% Free Government Lawyer (NALSA)",
+    "keywords": ["lawyer", "vakil", "advocate", "free", "legal", "nalsa", "court", "case", "kanoon", "वकील", "कानूनी", "मुफ्त", "વકીલ", "મફત", "કાનૂની"],
+    "body": "Under Section 12(c) of the Legal Services Authorities Act, 1987, EVERY woman in India — regardless of financial income — is legally entitled to free legal services, court fee exemption, and an appointed advocate.",
+    "law_points": [
+      "Sec 12(c) Legal Services Authorities Act, 1987: 'A woman or a child' qualifies automatically for free legal aid without any annual income ceiling.",
+      "Covers District/State/National Legal Services Authority (DLSA / SLSA / NALSA) panel advocates, petition drafting, process fees, and certified copies.",
+      "Sec 22A–22C (Permanent Lok Adalat) & Mediation: Free pre-litigation mediation and legal counselling clinics exist at District Court complexes.",
+      "Call 15100 (National Legal Aid Helpline, Toll-Free) or visit dlsa/nalsa.gov.in to obtain a lawyer."
+    ],
     "speech": {
-      "hi-IN": "भारत में नालसा और जिला विधिक सेवा प्राधिकरण के तहत हर महिला को 100 प्रतिशत मुफ्त सरकारी वकील पाने का पूरा कानूनी अधिकार है। आपको एक भी रुपया नहीं देना होगा।",
-      "gu-IN": "ભારતમાં NALSA અને DLSA હેઠળ દરેક મહિલાને 100 ટકા મફત સરકારી વકીલ મેળવવાનો સંપૂર્ણ કાનૂની અધિકાર છે. તમારે એક પણ રૂપિયો ચૂકવવો પડશે નહીં.",
-      "en-IN": "Under NALSA and DLSA in India, every woman has the legal right to a 100 percent free government lawyer. You do not need to pay any money."
+      "hi-IN": "विधिक सेवा प्राधिकरण अधिनियम 1987 की धारा 12(c) के तहत भारत में हर महिला को बिना किसी आय सीमा के 100 प्रतिशत मुफ्त वकील और कानूनी सहायता पाने का अधिकार है। अभी 15100 पर कॉल करें।",
+      "gu-IN": "લીગલ સર્વિસીસ ઓથોરિટીઝ એક્ટ 1987 ની કલમ 12(c) મુજબ ભારતમાં દરેક મહિલાને કોઈપણ આવક મર્યાદા વગર 100 ટકા મફત વકીલ અને કાનૂની મદદ મેળવવાનો હક છે. 15100 પર કોલ કરો.",
+      "en-IN": "Under Section 12(c) of the Legal Services Authorities Act 1987, every woman in India is entitled to a 100 percent free government lawyer and court fee support regardless of income. Call toll-free helpline 15100."
     },
     "helpline": "15100",
     "helplineLabel": "Call 15100 Free Legal Aid"
   },
   {
     "id": "shelter",
-    "badge": "Sakhi One Stop Centre",
+    "badge": "Mission Shakti • Sakhi OSC",
     "title": "Nearest Safe Shelter & Medical Aid",
-    "keywords": ["shelter", "centre", "center", "jagah", "sakhi", "stay", "rehna", "hospital", "medical", "food"],
-    "body": "700+ government Sakhi One Stop Centres provide free emergency shelter, food, medical care, and police desk assistance 24×7.",
+    "keywords": ["shelter", "centre", "center", "jagah", "sakhi", "stay", "rehna", "hospital", "medical", "food", "आश्रय", "सखी", "रहना", "આશ્રય", "સખી", "રહેવા"],
+    "body": "Under the Ministry of Women & Child Development's Mission Shakti (Sambal), 700+ government Sakhi One Stop Centres (OSCs) offer emergency rescue, medical aid, FIR assistance, legal counselling, and temporary shelter (up to 5 days initial stay + Shakti Sadan referral).",
+    "law_points": [
+      "Integrated 5-Service Mandate: Emergency Rescue, Medical Assistance, Police/FIR Facilitation, Psycho-social Counselling, and Legal Aid under one roof.",
+      "Temporary Shelter: Up to 5 days emergency residential shelter with food & clothing (extendable/referred to Shakti Sadan / Swadhar Greh homes).",
+      "Open to all women & girls (below 18 linked with Childline/CWC) regardless of marital status, caste, or residence.",
+      "Reachable 24x7 via Women Helpline 181 or directly at District Hospital / Collectorate OSC campuses."
+    ],
     "speech": {
-      "hi-IN": "आपके जिले में सरकारी सखी वन स्टॉप सेंटर उपलब्ध है, जहाँ आपको मुफ्त रहने की जगह, खाना, मेडिकल मदद और पुलिस सहायता मिलती है।",
-      "gu-IN": "તમારા જિલ્લામાં સરકારી સખી વન સ્ટોપ સેન્ટર ઉપલબ્ધ છે, જ્યાં તમને મફત રહેવાની જગ્યા, ભોજન, મેડિકલ મદદ અને પોલીસ સહાય મળે છે.",
-      "en-IN": "Your district has a government One Stop Sakhi Centre offering free safe shelter, food, medical aid, and police support."
+      "hi-IN": "केंद्र सरकार के मिशन शक्ति के तहत देशभर में 700 से अधिक सखी वन स्टॉप सेंटर हैं। यहाँ 5 दिन तक मुफ्त आपातकालीन आश्रय, भोजन, मेडिकल और पुलिस व कानूनी मदद एक ही जगह मिलती है। 181 पर कॉल करें।",
+      "gu-IN": "કેન્દ્ર સરકારના મિશન શક્તિ હેઠળ દેશભરમાં 700 થી વધુ સખી વન સ્ટોપ સેન્ટર કાર્યરત છે, જ્યાં મફત રહેઠાણ, ભોજન, મેડિકલ, પોલીસ અને કાનૂની સહાય એક જ છત નીચે મળે છે. 181 પર કોલ કરો.",
+      "en-IN": "Over 700 government Sakhi One Stop Centres under Mission Shakti provide free emergency shelter, food, medical care, police assistance, and legal counselling under one roof. Call 181 anytime."
     },
     "helpline": "181",
     "helplineLabel": "Call 181 for Shelter"
   },
   {
     "id": "stridhan",
-    "badge": "Stridhan Rights (BNS Sec 85 & Hindu Law)",
-    "title": "Your Gold & Jewellery Belongs Only to You",
-    "keywords": ["stridhan", "gold", "gehna", "jewellery", "jewelry", "saree", "clothes", "gifts", "in-law took", "sasural ne liya", "maa ka diya"],
-    "body": "Stridhan includes all gifts received before, during and after marriage — gold, jewellery, clothes, cash. It legally belongs solely to you. If in-laws/husband refuse to return it, you can file a criminal complaint under BNS Sec 85 and civil suit for recovery. No time limit to file.",
+    "badge": "BNS Sec 316(2) & HSA Sec 14",
+    "title": "Stridhan — Legal Ownership of Your Jewellery",
+    "keywords": ["stridhan", "gold", "gehna", "jewellery", "jewelry", "saree", "gifts", "took my", "snatched", "in-law took", "sasural ne liya", "maa ka diya", "स्त्रीधन", "सोना", "गहने", "સ્ત્રીધન", "સોનું", "દાગીના"],
+    "body": "Under Section 14 of the Hindu Succession Act 1956 and Supreme Court precedent (Pratibha Rani v. Suraj Kumar), all gifts received before, during, or after marriage are a woman's absolute Stridhan. Refusing to return Stridhan on demand is Criminal Breach of Trust under BNS Sec 316(2) (formerly IPC 406).",
+    "law_points": [
+      "Section 14 Hindu Succession Act, 1956 & Pratibha Rani (SC 1985): Stridhan is the woman's absolute property; husband/in-laws hold it only as trustees if entrusted to them.",
+      "BNS Sec 316(2) (replaces IPC 406): Dishonest misappropriation or refusal to return Stridhan upon demand is Criminal Breach of Trust (punishable up to 3 years + fine).",
+      "PWDVA Sec 19(8) & Sec 20: Magistrate can directly pass an order directing return of possession of Stridhan or valuable security.",
+      "Evidence Tip: Gather wedding bills, photos, locker records, or bank statements. Note: While criminal cases have limitation periods (unless continuing), DV / civil recovery remedies are also available."
+    ],
     "speech": {
-      "hi-IN": "आपका स्त्रीधन — शादी से पहले, दौरान, और बाद में मिला सोना, गहने, कपड़े, नकदी — कानूनी रूप से सिर्फ आपका है। कोई भी इसे जबरदस्ती नहीं रख सकता। वापस न करने पर आप बीएनएस धारा 85 के तहत आपराधिक शिकायत दर्ज करा सकती हैं।",
-      "gu-IN": "તમારું સ્ત્રીધન — લગ્ન પહેલા, દરમ્યાન અને પછી મળેલ સોનું, દાગીના, કપડાં, રોકડ — કાયદેસર રીતે ફક્ત તમારું છે. કોઈ જબરદસ્તી રાખી ન શકે. ન આપે તો BNS કલમ 85 હેઠળ ફોજદારી ફરિયાદ કરી શકો.",
-      "en-IN": "Your stridhan — all gifts received before, during, and after marriage — legally belongs solely to you. If your husband or in-laws refuse to return it, you can file a criminal complaint under BNS Section 85. There is no time limit to file this case."
+      "hi-IN": "हिंदू उत्तराधिकार अधिनियम धारा 14 और सुप्रीम कोर्ट के अनुसार आपका स्त्रीधन (सोना, गहने, उपहार) केवल आपकी संपत्ति है। मांगने पर वापस न करना BNS धारा 316(2) में आपराधिक विश्वासघात है।",
+      "gu-IN": "હિંદુ ઉત્તરાધિકાર કાયદાની કલમ 14 અને સુપ્રીમ કોર્ટ મુજબ તમારું સ્ત્રીધન (સોનું, દાગીના, ભેટ) ફક્ત તમારી જ માલિકીનું છે. માંગવા છતાં પરત ન કરવું BNS કલમ 316(2) હેઠળ ગુનો છે.",
+      "en-IN": "Under Section 14 of the Hindu Succession Act and Supreme Court precedent, Stridhan is your absolute property. Refusing to return your jewellery or gifts on demand is Criminal Breach of Trust under BNS Section 316(2) and recoverable under PWDVA Section 19(8)."
     },
     "helpline": "15100",
     "helplineLabel": "Call 15100 Free Legal Aid"
   },
   {
     "id": "acid_attack",
-    "badge": "BNS Sec 124 (Acid Attack)",
-    "title": "Acid Attack — Immediate Legal Rights",
-    "keywords": ["acid", "tezab", "burn", "jala", "attack", "face", "disfigure"],
-    "body": "Acid attack is punishable with minimum 10 years imprisonment under BNS Section 124. The government must provide free medical treatment under Supreme Court orders. Nirbhaya Fund covers treatment and rehabilitation. File Zero FIR at any police station immediately.",
+    "badge": "BNS Sec 124 & BNSS Sec 397",
+    "title": "Acid Attack — Punishment & Free Treatment",
+    "keywords": ["acid", "tezab", "burn", "jala", "attack", "face", "disfigure", "एसिड", "तेजाब", "એસિડ"],
+    "body": "Acid attack causing grievous hurt carries a mandatory minimum of 10 years up to life imprisonment + fine under BNS Sec 124(1). Attempting to throw acid carries 5–7 years under BNS Sec 124(2). Under BNSS Sec 397, ALL public & private hospitals must provide free first-aid and medical treatment.",
+    "law_points": [
+      "BNS Sec 124(1) (replaces IPC 326A): Minimum 10 years to life imprisonment + fine just and reasonable to meet medical expenses, paid directly to the victim.",
+      "BNS Sec 124(2) (replaces IPC 326B): Throwing or attempting to throw acid carries 5 to 7 years imprisonment + fine.",
+      "BNSS Sec 397 (replaces CrPC 357C): Every hospital — public OR private — MUST immediately provide free first-aid or medical treatment and inform police; refusal is a punishable offence under BNS Sec 200.",
+      "BNSS Sec 396 & Laxmi v. Union of India (SC): Eligible for mandatory minimum compensation under State Victim Compensation Schemes / Central Nirbhaya / NALSA schemes."
+    ],
     "speech": {
-      "hi-IN": "एसिड हमला BNS की धारा 124 के तहत न्यूनतम 10 साल की सजा का अपराध है। सुप्रीम कोर्ट के आदेश से आपको मुफ्त चिकित्सा का पूरा अधिकार है। किसी भी पुलिस स्टेशन में तुरंत ज़ीरो FIR दर्ज करें।",
-      "gu-IN": "એસિડ હુમલો BNS કલમ 124 હેઠળ ન્યૂનતમ 10 વર્ષની સજાનો ગુનો છે. સુપ્રીમ કોર્ટના આદેશ મુજબ તમને મફત સારવારનો સંપૂર્ણ અધિકાર છે. તાત્કાલિક ઝીરો FIR નોંધાવો.",
-      "en-IN": "Acid attack is a minimum 10-year imprisonment offense under BNS Section 124. The Supreme Court mandates free government medical treatment for survivors. File a Zero FIR at any police station immediately."
+      "hi-IN": "BNS धारा 124(1) में एसिड हमले पर न्यूनतम 10 साल से आजीवन कारावास की सजा है। BNSS धारा 397 के तहत हर सरकारी व निजी अस्पताल को तुरंत और मुफ्त इलाज देना अनिवार्य है। अभी 112 पर कॉल करें।",
+      "gu-IN": "BNS કલમ 124(1) હેઠળ એસિડ હુમલામાં ઓછામાં ઓછી 10 વર્ષથી આજીવન કેદની સજા છે. BNSS કલમ 397 મુજબ દરેક સરકારી અને ખાનગી હોસ્પિટલે તાત્કાલિક અને મફત સારવાર આપવી ફરજિયાત છે.",
+      "en-IN": "Under BNS Section 124(1), acid attack carries a minimum 10-year to life sentence, and BNS Section 124(2) punishes attempts with 5 to 7 years. Under BNSS Section 397, all public and private hospitals must provide free immediate medical treatment."
     },
     "helpline": "112",
     "helplineLabel": "Call 112 Police Emergency"
   },
   {
     "id": "nri_abuse",
-    "badge": "NRI Domestic Abuse & Passport Rights",
-    "title": "NRI Husband Abuse — What You Can Do From India",
-    "keywords": ["nri", "abroad", "foreign", "husband went", "visa", "passport", "us", "uk", "canada", "dubai", "stranded"],
-    "body": "If your NRI husband abandoned you or took your passport, India's Ministry of External Affairs runs a dedicated NRI Marriage Cell. You can register your marriage, block his OCI/passport renewal, and get maintenance orders enforced via bilateral treaties. Call MEA helpline 1800-11-8111.",
+    "badge": "NCW NRI Cell & BNSS Sec 144",
+    "title": "NRI Husband Abandonment & Passport Relief",
+    "keywords": ["nri", "abroad", "foreign", "husband went", "visa", "passport", "usa", "united states", "united kingdom", "canada", "dubai", "stranded", "विदेश", "पासपोर्ट", "વીઝા", "પાસપોર્ટ"],
+    "body": "If deserted or abused by an NRI spouse, file a complaint with the NCW NRI Cell (14490 / 7827170170) and MEA's MADAD consular portal (madad.gov.in / 1800-11-3090). Courts and Passport Authorities can impound/revoke a passport under Passports Act Sec 10(3) when warrants/charges are pending.",
+    "law_points": [
+      "NCW NRI Cell & 24x7 Helpline: File complaints via ncwapps.nic.in, email nricell-ncw@nic.in, or call 14490 / +91-7827170170.",
+      "MEA MADAD Portal & Helpline: Register consular grievances on madad.gov.in or call MEA Toll-Free 1800-11-3090 (helpline@mea.gov.in).",
+      "Passports Act 1967 Sec 10(3)(c)/(e)/(h): Once an FIR/charge-sheet or court summons/warrant is pending in India, a court or Passport Officer can impound/revoke the accused's Indian passport.",
+      "BNSS Sec 173 Zero FIR & Sec 144 Maintenance: Can file criminal cruelty (BNS 85) / DV Act petition at your current Indian residence under PWDVA Sec 27."
+    ],
     "speech": {
-      "hi-IN": "अगर आपके NRI पति ने आपको छोड़ दिया है या आपका पासपोर्ट रोक लिया है, तो विदेश मंत्रालय का NRI शादी प्रकोष्ठ आपकी मदद करेगा। आप उनके OCI या पासपोर्ट नवीनीकरण को रोक सकती हैं। मुफ्त हेल्पलाइन 1800-11-8111 पर कॉल करें।",
-      "gu-IN": "જો NRI પતિ તમને છોડી ગયા કે પાસપોર્ટ રોક્યો, તો MEA NRI Marriage Cell મદદ કરે છે. OCI/પાસપોર્ટ રિન્યૂઅલ રોકી શકાય. મફત: 1800-11-8111.",
-      "en-IN": "If your NRI husband abandoned you or seized your passport, the Ministry of External Affairs NRI Marriage Cell can help. You can block his OCI renewal, file for maintenance, and get court orders enforced. Call MEA helpline 1800-11-8111 free."
+      "hi-IN": "यदि NRI पति ने छोड़ा या प्रताड़ित किया है, तो राष्ट्रीय महिला आयोग (14490 या 7827170170) और विदेश मंत्रालय के MADAD पोर्टल (1800-11-3090) पर शिकायत करें। कोर्ट वारंट पर पासपोर्ट जब्ती संभव है।",
+      "gu-IN": "જો NRI પતિએ છોડી દીધાં હોય કે ત્રાસ આપ્યો હોય, તો રાષ્ટ્રીય મહિલા આયોગ NRI સેલ (14490 અથવા 7827170170) અને વિદેશ મંત્રાલયના MADAD પોર્ટલ (1800-11-3090) પર ફરિયાદ નોંધાવો.",
+      "en-IN": "If an NRI spouse deserted or abused you, file a complaint with the NCW NRI Cell at 14490 or 7827170170 and the MEA MADAD portal or helpline 1800-11-3090. You can also file locally in India under PWDVA Section 27 and request passport action upon court warrants."
     },
-    "helpline": "18001118111",
-    "helplineLabel": "MEA NRI Marriage Cell"
+    "helpline": "14490",
+    "helplineLabel": "Call 14490 NCW Helpline"
   },
   {
     "id": "maintenance",
-    "badge": "BNSS Sec 144 (Maintenance Rights)",
-    "title": "Monthly Maintenance — Even Without Divorce",
-    "keywords": ["maintenance", "alimony", "guzara", "paisa nahi", "paise nahi deta", "support", "monthly", "kharcha paani"],
-    "body": "Under BNSS Section 144, you can claim monthly maintenance from your husband even without filing for divorce. Courts can direct immediate interim maintenance within days of filing. Even unmarried live-in partners of 'reasonable duration' can claim maintenance.",
+    "badge": "BNSS Sec 144 (ex CrPC 125)",
+    "title": "Monthly Maintenance — Without Divorce",
+    "keywords": ["maintenance", "alimony", "guzara", "paisa nahi", "paise nahi deta", "support", "monthly", "kharcha", "गुजारा", "भत्ता", "खर्चा", "ભરણપોષણ", "ખર્ચ"],
+    "body": "Under BNSS Section 144 (replaces CrPC 125), a wife unable to maintain herself can claim monthly maintenance from a husband having sufficient means, without filing for divorce. The statute directs Magistrates to endeavour to decide interim maintenance within 60 days of notice service.",
+    "law_points": [
+      "BNSS Sec 144(1) (replaces CrPC 125): Monthly allowance for neglected wife, minor/disabled children, and dependent parents — even without divorce.",
+      "BNSS Sec 144(1) Second Proviso: Application for interim maintenance and expenses shall, as far as possible, be disposed of within 60 days from service of notice.",
+      "Rajnesh v. Neha (SC 2020): Both spouses must file an Income & Assets Affidavit so courts fix fair maintenance (enforceable if arrears aren't paid).",
+      "Live-in Relationships: Long-term relationships 'in the nature of marriage' can seek monetary relief under PWDVA 2005 Sec 2(f) & Sec 20 (Indra Sarma SC)."
+    ],
     "speech": {
-      "hi-IN": "आप बिना तलाक लिए भी अपने पति से BNSS की धारा 144 के तहत मासिक गुजारा भत्ता पाने की हकदार हैं। कोर्ट कुछ ही दिनों में अंतरिम खर्चे का आदेश दे सकता है। 15100 पर मुफ्त कानूनी सहायता लें।",
-      "gu-IN": "BNSS કલમ 144 હેઠળ, છૂટાછેડા લીધા વિના પણ પતિ પાસેથી માસિક ભરણપોષણ મળી શકે. કોર્ટ ચોક્કસ દિવસોમાં અંતરિમ ખર્ચ આપી શકે. 15100 પર વિના મૂલ્યે.",
-      "en-IN": "Under BNSS Section 144, you are entitled to monthly maintenance from your husband even without filing for divorce. Courts can order interim maintenance quickly. Call 15100 for a free government lawyer to file your application."
+      "hi-IN": "BNSS धारा 144 (पूर्व CrPC 125) के तहत बिना तलाक लिए भी आप पति से मासिक गुजारा भत्ता मांग सकती हैं। कानून के अनुसार अंतरिम भत्ते पर नोटिस के 60 दिनों के भीतर निर्णय का प्रयास होता है। मुफ्त वकील के लिए 15100 पर कॉल करें।",
+      "gu-IN": "BNSS કલમ 144 (જૂની CrPC 125) હેઠળ છૂટાછેડા લીધા વગર પણ તમે પતિ પાસેથી માસિક ભરણપોષણ માંગી શકો છો. અંતરિમ ભરણપોષણ અંગે નોટિસના 60 દિવસમાં નિર્ણયનો કાયદાકીય નિયમ છે. મફત વકીલ માટે 15100 પર કોલ કરો.",
+      "en-IN": "Under BNSS Section 144, you can claim monthly maintenance from your husband without filing for divorce, and courts aim to decide interim maintenance within 60 days of notice service. Relationships in the nature of marriage can seek relief under PWDVA Section 20. Call 15100 for free legal aid."
     },
     "helpline": "15100",
     "helplineLabel": "Call 15100 Free Legal Aid"
   },
   {
     "id": "sos",
-    "badge": "Silent Emergency Trigger",
-    "title": "Immediate Safety & 112 Routing",
-    "keywords": ["bachao", "sos", "emergency", "danger", "112", "madad", "help", "aa raha"],
-    "body": "Emergency distress detected. Use Quick Hide (Esc) if someone approaches, or connect directly to 112 Police.",
+    "badge": "ERSS 112 • Emergency Trigger",
+    "title": "Immediate Emergency Police Routing (112)",
+    "keywords": ["bachao", "sos", "emergency", "danger", "112", "madad", "help", "aa raha", "बचाओ", "मदद", "खतरा", "બચાવો", "મદદ", "જોખમ"],
+    "body": "India's Emergency Response Support System (ERSS-112) connects Police (100), Ambulance (108), and Women's Emergency Dispatch through a single toll-free number 112 nationwide. Press Quick Hide (Esc) anytime if someone walks near your screen.",
+    "law_points": [
+      "112 (ERSS): Single Pan-India emergency helpline integrating Police dispatch, Ambulance, and Women Safety PCR units 24x7.",
+      "181 Women Helpline / 1091 Women Police Helpline: Dedicated women-staffed crisis dispatch and Sakhi Centre coordination.",
+      "Zero-Trace Shield: Suno-Sakhi stores zero chat logs in any database; press Esc anytime to disguise screen as a Calculator."
+    ],
     "speech": {
-      "hi-IN": "आपातकालीन संकेत मिल गया है। यदि कोई पास आ रहा है तो क्विक हाइड दबाएँ, या तुरंत 112 पुलिस पर कॉल करें।",
-      "gu-IN": "કટોકટીનો સંકેત મળી ગયો છે. જો કોઈ નજીક આવી રહ્યું હોય તો ક્વિક હાઇડ દબાવો, અથવા 112 પોલીસને કોલ કરો.",
-      "en-IN": "Emergency trigger detected. Press Quick Hide if someone is approaching, or tap to connect to 112 Police immediately."
+      "hi-IN": "आपातकालीन स्थिति में तुरंत 112 पुलिस हेल्पलाइन या 181 महिला हेल्पलाइन पर कॉल करें। स्क्रीन तुरंत छुपाने के लिए Esc दबाएँ।",
+      "gu-IN": "કટોકટીમાં તરત જ 112 પોલીસ અથવા 181 મહિલા હેલ્પલાઇન પર કોલ કરો. સ્ક્રીન છુપાવવા માટે Esc દબાવો.",
+      "en-IN": "In immediate danger, call India's national 112 emergency response number or 181 Women Helpline right now. Press Escape anytime to hide your screen."
     },
     "helpline": "112",
     "helplineLabel": "Connect 112 Emergency"

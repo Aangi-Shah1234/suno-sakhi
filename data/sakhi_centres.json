@@ -24,8 +24,16 @@
     "lng": 73.1924
   },
   {
+    "name": "Sakhi One Stop Centre — Civil Hospital, Rajkot",
+    "city": "Rajkot, Gujarat",
+    "address": "Hospital Chowk, Pandit Dindayal Upadhyay Hospital, Rajkot 360001",
+    "phone": "181",
+    "lat": 22.3039,
+    "lng": 70.8022
+  },
+  {
     "name": "Sakhi One Stop Centre — Lok Nayak Hospital, New Delhi",
-    "city": "New Delhi",
+    "city": "New Delhi, Delhi",
     "address": "Jawaharlal Nehru Marg, New Delhi 110002",
     "phone": "181",
     "lat": 28.6383,
@@ -40,11 +48,99 @@
     "lng": 72.8415
   },
   {
+    "name": "Sakhi One Stop Centre — Sassoon General Hospital, Pune",
+    "city": "Pune, Maharashtra",
+    "address": "Station Road, Agarkar Nagar, Pune 411001",
+    "phone": "181",
+    "lat": 18.5262,
+    "lng": 73.8712
+  },
+  {
     "name": "Sakhi One Stop Centre — Victoria Hospital, Bengaluru",
     "city": "Bengaluru, Karnataka",
     "address": "Fort Road, Kalasipalya, Bengaluru 560002",
     "phone": "181",
     "lat": 12.9634,
     "lng": 77.5736
+  },
+  {
+    "name": "Sakhi One Stop Centre — Bharosa Centre, Hyderabad",
+    "city": "Hyderabad, Telangana",
+    "address": "Haca Bhavan Road, Saifabad, Khairtabad, Hyderabad 500004",
+    "phone": "181",
+    "lat": 17.4065,
+    "lng": 78.4691
+  },
+  {
+    "name": "Sakhi One Stop Centre — Kilpauk Medical College, Chennai",
+    "city": "Chennai, Tamil Nadu",
+    "address": "Poonamallee High Road, Kilpauk, Chennai 600010",
+    "phone": "181",
+    "lat": 13.0789,
+    "lng": 80.2435
+  },
+  {
+    "name": "Sakhi One Stop Centre — Medical College Campus, Kolkata",
+    "city": "Kolkata, West Bengal",
+    "address": "88 College Street, Bowbazar, Kolkata 700073",
+    "phone": "181",
+    "lat": 22.5736,
+    "lng": 88.3627
+  },
+  {
+    "name": "Sakhi One Stop Centre — Mahila Chikitsalaya, Jaipur",
+    "city": "Jaipur, Rajasthan",
+    "address": "Sanganeri Gate, Bapu Bazar, Jaipur 302003",
+    "phone": "181",
+    "lat": 26.9154,
+    "lng": 75.8235
+  },
+  {
+    "name": "Sakhi One Stop Centre — Lok Bandhu Hospital, Lucknow",
+    "city": "Lucknow, Uttar Pradesh",
+    "address": "LDA Colony, Kanpur Road, Lucknow 226012",
+    "phone": "181",
+    "lat": 26.7945,
+    "lng": 80.8926
+  },
+  {
+    "name": "Sakhi One Stop Centre — JP Hospital Campus, Bhopal",
+    "city": "Bhopal, Madhya Pradesh",
+    "address": "1250 Tulsi Nagar, Shivaji Nagar, Bhopal 462003",
+    "phone": "181",
+    "lat": 23.2358,
+    "lng": 77.4173
+  },
+  {
+    "name": "Sakhi One Stop Centre — MY Hospital Campus, Indore",
+    "city": "Indore, Madhya Pradesh",
+    "address": "Chhoti Gwaltoli, CRP Line, Indore 452001",
+    "phone": "181",
+    "lat": 22.7126,
+    "lng": 75.8819
+  },
+  {
+    "name": "Sakhi One Stop Centre — PMCH Campus, Patna",
+    "city": "Patna, Bihar",
+    "address": "Ashok Rajpath, Bankipore, Patna 800004",
+    "phone": "181",
+    "lat": 25.6207,
+    "lng": 85.1588
+  },
+  {
+    "name": "Sakhi One Stop Centre — Sector 19, Chandigarh",
+    "city": "Chandigarh",
+    "address": "Nari Niketan Complex, Sector 19-C, Chandigarh 160019",
+    "phone": "181",
+    "lat": 30.7289,
+    "lng": 76.7872
+  },
+  {
+    "name": "Sakhi One Stop Centre — General Hospital, Kochi",
+    "city": "Kochi, Kerala",
+    "address": "Hospital Road, Ernakulam South, Kochi 682011",
+    "phone": "181",
+    "lat": 9.9726,
+    "lng": 76.2806
   }
 ]
