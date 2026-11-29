@@ -84,6 +84,20 @@ Verifies server boot with zero API keys, all 7 routes (`200 OK`), English/Hindi/
 
 ---
 
+## Tech Stack
+
+- **Backend:** Node.js 22, Express 4
+- **Database & Search:** Built-in SQLite (`node:sqlite`) with Unicode-aware text search across English, Hindi, and Gujarati, plus Haversine GPS distance calculation
+- **Frontend:** Vanilla HTML5, CSS3, JavaScript (multi-page UI with shared navigation, calculator quick-hide screen, and dynamic `en-IN` / `hi-IN` / `gu-IN` translation)
+- **Voice & AI:**
+  - Speech input via Wispr Flow dictation/text bar, browser Web Speech API, and `MediaRecorder` fallback
+  - Female voice output via `msedge-tts` (`gu-IN-DhwaniNeural`, `hi-IN-SwaraNeural`, `en-IN-NeerjaNeural`), optional Sarvam AI (`meera`), optional Gemini TTS (`Aoede`), and female browser speech synthesis fallback
+  - Optional Gemini API (`gemini-3.1-flash-lite` / `gemini-3.5-flash`) for conversational phrasing on top of local SQLite RAG
+- **Safety & Testing:** Custom code-level guardrails (`guardrails.js`) and built-in Node test runner (`node --test`)
+- **Deployment:** Docker and Docker Compose (runs cleanly with zero API keys)
+
+---
+
 ## Project Structure
 
 | Path | Purpose |
