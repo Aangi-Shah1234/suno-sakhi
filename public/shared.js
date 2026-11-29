@@ -85,7 +85,7 @@
   const navMount = document.getElementById("shared-nav");
   if (navMount) {
     navMount.innerHTML = `
-      <nav class="site-nav">
+      <nav class="site-nav" aria-label="Primary navigation">
         <a href="/" class="nav-brand">
           ${window.LOTUS_SVG("nav-lotus-svg", "navlotus")}
           <span class="nav-brand-name">Suno-Sakhi</span>
@@ -105,7 +105,7 @@
             <button type="button" class="nav-lang-btn" data-lang-switch="en-IN">English</button>
           </div>
 
-          <button id="global-panic-btn" class="btn-panic" title="Quick Hide (Esc)">
+          <button id="global-panic-btn" class="btn-panic" title="Quick Hide (Esc)" aria-label="Quick Hide and open calculator">
             ${shieldSvg}
             <span data-i18n="nav_quick_hide">Quick Hide</span>
           </button>
@@ -140,6 +140,7 @@
     const mob = document.createElement("nav");
     mob.id = "mobile-bottom-nav";
     mob.className = "mobile-bottom-nav";
+    mob.setAttribute("aria-label", "Mobile navigation");
     mob.innerHTML = `
       <a href="/app" class="mob-tab ${isActive("/app") || isActive("/") ? "active" : ""}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>

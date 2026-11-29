@@ -23,7 +23,7 @@
               <div class="left-brand-title">Suno-Sakhi</div>
             </div>
           </div>
-          <button id="audio-only-btn" type="button" class="pill-btn" style="padding:5px 9px; font-size:0.72rem;" title="Hide screen cards for complete privacy">
+          <button id="audio-only-btn" type="button" class="pill-btn" style="padding:5px 9px; font-size:0.72rem;" title="Hide screen cards for complete privacy" aria-label="Toggle Audio-Only privacy mode">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
             <span id="audio-only-label" data-i18n="app_audio_off">Audio-Only</span>
           </button>
@@ -125,9 +125,9 @@
               <div id="speaking-bar" class="speaking-bar hidden">
                 <div class="eq-bars"><span></span><span></span><span></span><span></span></div>
                 <span data-i18n="app_speaking">Speaking...</span>
-                <button id="stop-audio-btn" type="button" class="btn-stop" data-i18n="app_stop">Stop</button>
+                <button id="stop-audio-btn" type="button" class="btn-stop" data-i18n="app_stop" aria-label="Stop speaking">Stop</button>
               </div>
-              <button id="repeat-slow-btn" type="button" class="btn-repeat hidden" data-i18n="app_repeat">Repeat Slowly</button>
+              <button id="repeat-slow-btn" type="button" class="btn-repeat hidden" data-i18n="app_repeat" aria-label="Repeat response slowly">Repeat Slowly</button>
             </div>
           </div>
 
@@ -137,7 +137,7 @@
               <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v20M8 6v12M4 10v4M16 6v12M20 10v4"/></svg>
               Wispr Flow
             </span>
-            <input id="wispr-input" type="text" data-i18n-ph="app_wispr_ph" placeholder="Type or dictate safely via Wispr Flow..." autocomplete="off" />
+            <input id="wispr-input" type="text" data-i18n-ph="app_wispr_ph" placeholder="Type or dictate safely via Wispr Flow..." aria-label="Type or dictate your legal or safety question" autocomplete="off" />
             <button id="wispr-send-btn" type="button" class="btn-send" aria-label="Ask">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </button>
@@ -149,7 +149,7 @@
               <span id="smart-badge" class="badge-rose" data-i18n="app_card_badge">Pre-Crisis Guidance</span>
               <div style="display:flex; align-items:center; gap:10px;">
                 <span id="wipe-timer" style="font-size:0.78rem; color:var(--emerald);" data-i18n="app_card_wipe_timer">Auto-wipes in 30s</span>
-                <button id="clear-card-btn" type="button" class="btn-wipe" data-i18n="app_card_wipe_btn">Wipe ×</button>
+                <button id="clear-card-btn" type="button" class="btn-wipe" data-i18n="app_card_wipe_btn" aria-label="Wipe guidance card">Wipe ×</button>
               </div>
             </div>
             <h2 id="smart-title" class="card-title" data-i18n="app_card_title">Speak or select a topic</h2>
