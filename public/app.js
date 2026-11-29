@@ -101,10 +101,21 @@ audioOnlyBtn.addEventListener("click", () => {
 
 clearCardBtn.addEventListener("click", wipeCards);
 
+function tr(key, fallback, vars = null) {
+  let text = typeof window.t === "function" ? window.t(key) : fallback;
+  if (!text || text === key) text = fallback;
+  if (vars) {
+    Object.entries(vars).forEach(([k, v]) => {
+      text = text.replace(`{${k}}`, String(v));
+    });
+  }
+  return text;
+}
+
 function wipeCards() {
   hasActiveGuidance = false;
   if (wipeInterval) clearInterval(wipeInterval);
-  smartBadge.textContent = "Wiped Safely";
+  smartBadge.textContent = tr("app_wiped_safely", "Wiped Safely");
   smartTitle.textContent = "Session Cleared";
   smartBody.textContent = "All temporary guidance and drafts have been cleared from view.";
   if (smartLawPoints) {
@@ -149,11 +160,11 @@ function startAutoWipeTimer() {
   if (wipeInterval) clearInterval(wipeInterval);
   hasActiveGuidance = true;
   let sec = 60;
-  wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
+  wipeTimerEl.textContent = tr("app_wipes_in", `Auto-wipes in ${sec}s`, { s: sec });
   if (traceTimerBig) traceTimerBig.textContent = formatWipeClock(sec);
   wipeInterval = setInterval(() => {
     if (isSpeakingNow()) {
-      wipeTimerEl.textContent = `Speaking… (${sec}s)`;
+      wipeTimerEl.textContent = tr("app_speaking_sec", `Speaking… (${sec}s)`, { s: sec });
       return;
     }
     sec--;
@@ -161,10 +172,10 @@ function startAutoWipeTimer() {
       hasActiveGuidance = false;
       wipeCards();
       clearInterval(wipeInterval);
-      wipeTimerEl.textContent = "Wiped";
+      wipeTimerEl.textContent = tr("app_wiped", "Wiped");
       if (traceTimerBig) traceTimerBig.textContent = "0:00";
     } else {
-      wipeTimerEl.textContent = `Auto-wipes in ${sec}s`;
+      wipeTimerEl.textContent = tr("app_wipes_in", `Auto-wipes in ${sec}s`, { s: sec });
       if (traceTimerBig) traceTimerBig.textContent = formatWipeClock(sec);
     }
   }, 1000);
@@ -277,7 +288,7 @@ async function speak(text, lang, rate = null, fallbackEnglish = null, onSpeakSta
   ttsAbortController = new AbortController();
   const tid = setTimeout(() => {
     if (ttsAbortController) ttsAbortController.abort();
-  }, 9500);
+  }, 4500);
 
   try {
     const res = await fetch("/api/tts", {
@@ -432,14 +443,18 @@ function applyAskResponse(data, isCodeword = false) {
           ? "btn-danger"
           : "btn-rose"
       }`;
-      callEl.textContent = isCodeword ? "Call 112 Police Emergency Now" : (data.helplineLabel || "Call 181 Helpline");
+      callEl.textContent = isCodeword
+        ? tr("app_call_112", "Call 112 Police Emergency Now")
+        : currentLang === "en-IN" && data.helplineLabel
+        ? data.helplineLabel
+        : tr("app_call_helpline", `Call ${data.helpline || "181"} Helpline`, { n: data.helpline || "181" });
 
       const waEl = document.createElement("a");
       waEl.href = `https://wa.me/?text=${shareMsg}`;
       waEl.target = "_blank";
       waEl.rel = "noopener";
       waEl.className = "action-btn btn-dark-outline";
-      waEl.textContent = "Share Safely (Context-Free)";
+      waEl.textContent = tr("app_share_safely", "Share Safely (Context-Free)");
 
       smartActions.append(gpsBtnEl, callEl, waEl);
       smartCard.classList.remove("hidden");
@@ -447,8 +462,8 @@ function applyAskResponse(data, isCodeword = false) {
     }
   };
 
-  statusSub.textContent = "Preparing voice & legal guidance...";
-  revealTimer = setTimeout(revealUI, 2500);
+  statusSub.textContent = tr("app_preparing_voice", "Preparing voice & legal guidance...");
+  revealTimer = setTimeout(revealUI, 5500);
   speak(data.spokenText, currentLang, 0.92, data.fallbackEnglish, revealUI);
 }
 
@@ -479,7 +494,7 @@ async function askBackendDirect(queryText, isCodeword = false) {
   const seq = ++askSeq;
   const tid = setTimeout(() => controller.abort(), 9500);
 
-  statusSub.textContent = "Checking verified Indian law guidance...";
+  statusSub.textContent = tr("app_checking", "Checking verified Indian law guidance...");
   try {
     const res = await fetch("/api/ask", {
       method: "POST",

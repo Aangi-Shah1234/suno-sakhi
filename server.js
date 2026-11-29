@@ -166,6 +166,31 @@ function matchesSecretCodeword(spoken, phrase) {
   return words.length > 0 && words.every((w) => boundaryMatch(w));
 }
 
+const LOCALIZED_CARD_TITLES = {
+  dv: { hi: "घर में रहने और सुरक्षा का अधिकार", gu: "ઘરમાં રહેવાનો અને સુરક્ષાનો અધિકાર" },
+  custody_maintenance: { hi: "बच्चे की कस्टडी और गुजारा भत्ता", gu: "બાળકની કસ્ટડી અને ભરણપોષણ" },
+  harassment: { hi: "पीछा करना, छेड़छाड़ और उत्पीड़न से सुरक्षा", gu: "પીછો કરવો, છેડતી અને સતામણી સામે રક્ષણ" },
+  posh: { hi: "कार्यस्थल पर यौन उत्पीड़न से अधिकार", gu: "કાર્યસ્થળે જાતીય સતામણી સામે અધિકાર" },
+  kidnapping: { hi: "अपहरण और अवैध बंधक से सुरक्षा", gu: "અપહરણ અને ગેરકાયદેસર કેદ સામે રક્ષણ" },
+  false_case: { hi: "साइबर ब्लैकमेल, निजी फोटो और धमकी", gu: "સાયબર બ્લેકમેલ, ખાનગી ફોટા અને ધમકી" },
+  dowry: { hi: "दहेज उत्पीड़न के विरुद्ध सुरक्षा", gu: "દહેજ સતામણી સામે કાનૂની રક્ષણ" },
+  fir: { hi: "सुरक्षित रूप से पुलिस शिकायत (ज़ीरो FIR)", gu: "સુરક્ષિત રીતે પોલીસ ફરિયાદ (ઝીરો FIR)" },
+  legal: { hi: "100% मुफ्त सरकारी वकील (NALSA)", gu: "100% મફત સરકારી વકીલ (NALSA)" },
+  shelter: { hi: "नज़दीकी सुरक्षित आश्रय और चिकित्सा मदद", gu: "નજીકનું સુરક્ષિત આશ્રયસ્થાન અને તબીબી મદદ" },
+  stridhan: { hi: "स्त्रीधन — आपके गहनों पर कानूनी अधिकार", gu: "સ્ત્રીધન — તમારા ઘરેણાં પર કાનૂની માલિકી" },
+  acid_attack: { hi: "एसिड हमला — सख्त सज़ा और मुफ्त इलाज", gu: "એસિડ હુમલો — કડક સજા અને મફત સારવાર" },
+  nri_abuse: { hi: "NRI पति द्वारा परित्याग और पासपोर्ट मदद", gu: "NRI પતિ દ્વારા ત્યાગ અને પાસપોર્ટ સહાય" },
+  maintenance: { hi: "तलाक के बिना मासिक गुजारा भत्ता", gu: "છૂટાછેડા વગર માસિક ભરણપોષણ" },
+  sos: { hi: "तुरंत आपातकालीन पुलिस सहायता (112)", gu: "તાત્કાલિક કટોકટી પોલીસ સહાય (112)" }
+};
+
+function getLocalizedTitle(matched, lang) {
+  const entry = LOCALIZED_CARD_TITLES[matched.id];
+  if (lang === "hi-IN" && entry?.hi) return entry.hi;
+  if (lang === "gu-IN" && entry?.gu) return entry.gu;
+  return matched.title;
+}
+
 async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCodeword = false }) {
   // Deterministic input guardrails (crisis override + injection / harmful blocking)
   if (!isCodeword) {
@@ -196,8 +221,13 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
       : lang === "gu-IN"
       ? matched.speech_gu
       : matched.speech_en;
-  let cardTitle = matched.title;
-  let cardBody = matched.body;
+  let cardTitle = getLocalizedTitle(matched, lang);
+  let cardBody =
+    lang === "hi-IN"
+      ? matched.speech_hi
+      : lang === "gu-IN"
+      ? matched.speech_gu
+      : matched.body;
   let fallbackEnglish = matched.speech_en;
   let action = null;
   let usedLiveLLM = false;
@@ -215,7 +245,7 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
       spokenText = `${matched.speech_en} This falls under ${matched.badge}, and the exact law details are shown below on your screen.`;
       fallbackEnglish = spokenText;
     }
-    if (cleanQ.length > 4) {
+    if (cleanQ.length > 4 && lang === "en-IN") {
       const snippet = cleanQ.length > 75 ? cleanQ.slice(0, 72) + "..." : cleanQ;
       cardBody = `For your situation ("${snippet}"): ${matched.body}`;
     }
@@ -223,9 +253,18 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
 
   if (isCodeword) {
     action = "codeword_sos";
-    cardTitle = "Secret Code-Word Triggered (112 Ready)";
+    cardTitle =
+      lang === "hi-IN"
+        ? "गुप्त कोड-वर्ड सक्रिय (112 तैयार)"
+        : lang === "gu-IN"
+        ? "ગુપ્ત કોડ-વર્ડ સક્રિય (112 તૈયાર)"
+        : "Secret Code-Word Triggered (112 Ready)";
     cardBody =
-      "Secret code-word recognized. 112 Police emergency link and nearest Sakhi Centre GPS lookup have been activated silently.";
+      lang === "hi-IN"
+        ? "गुप्त कोड-वर्ड पहचाना गया है। 112 पुलिस सहायता और नज़दीकी सखी केंद्र GPS चुपचाप सक्रिय हो गया है।"
+        : lang === "gu-IN"
+        ? "ગુપ્ત કોડ-વર્ડ ઓળખાયો છે. 112 પોલીસ સહાય અને નજીકનું સખી કેન્દ્ર GPS ચૂપચાપ સક્રિય થઈ ગયું છે."
+        : "Secret code-word recognized. 112 Police emergency link and nearest Sakhi Centre GPS lookup have been activated silently.";
     spokenText =
       lang === "hi-IN"
         ? "गुप्त कोड-वर्ड पहचाना गया है। 112 पुलिस सहायता और आपका नज़दीकी सखी GPS केंद्र तैयार है। स्क्रीन छुपाने के लिए कभी भी Esc दबाएं।"
@@ -236,9 +275,18 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
       "Secret code-word detected. Silent 112 Police routing and nearest Sakhi Centre GPS are now ready on your screen.";
   } else if (isFirCommand) {
     action = "fir_draft";
-    cardTitle = "Yes — Writing Your Zero-FIR Draft";
+    cardTitle =
+      lang === "hi-IN"
+        ? "हाँ — आपका ज़ीरो-FIR ड्राफ्ट तैयार है"
+        : lang === "gu-IN"
+        ? "હા — તમારો ઝીરો-FIR ડ્રાફ્ટ તૈયાર છે"
+        : "Yes — Writing Your Zero-FIR Draft";
     cardBody =
-      "Your formal Zero-FIR complaint draft has been written into the Zero-FIR Drafter on the right. Review details, copy, or download .TXT.";
+      lang === "hi-IN"
+        ? "आपका औपचारिक ज़ीरो-FIR ड्राफ्ट दाईं ओर तैयार है। आप इसे पढ़, कॉपी या .TXT में डाउनलोड कर सकती हैं।"
+        : lang === "gu-IN"
+        ? "તમારો ઔપચારિક ઝીરો-FIR ડ્રાફ્ટ જમણી બાજુ તૈયાર છે. તમે તેને વાંચી, કોપી કે .TXT તરીકે ડાઉનલોડ કરી શકો છો."
+        : "Your formal Zero-FIR complaint draft has been written into the Zero-FIR Drafter on the right. Review details, copy, or download .TXT.";
     spokenText =
       lang === "hi-IN"
         ? "हाँ, मैं अभी आपका ज़ीरो-FIR शिकायत ड्राफ्ट लिख रही हूँ। यह दाईं ओर तैयार है — आप इसे पढ़, कॉपी या डाउनलोड कर सकती हैं।"
@@ -291,8 +339,8 @@ Return strict JSON with these 4 string fields:
         ? 'Start by confirming you are writing their Zero-FIR complaint draft right now.'
         : ""
     }
-2. "cardTitle": Short 4-7 word heading in English summarizing the legal advice.
-3. "cardBody": Clear 2-sentence actionable summary in English citing exact sections/helplines from the context above.
+2. "cardTitle": Short 4-7 word heading in ${langName} summarizing the legal advice.
+3. "cardBody": Clear 2-sentence actionable summary in ${langName} citing exact sections/helplines from the context above.
 4. "incidentSummary": A crisp 1-sentence formal factual summary (in English) suitable for a Zero-FIR complaint body based on the user's input.`;
 
     const gemRes = await callGemini([{ text: prompt }], {
@@ -541,7 +589,7 @@ app.post("/api/tts", apiLimiter, async (req, res) => {
   // Primary free, unlimited female neural voices for Gujarati (Dhwani), Hindi (Swara), English (Neerja)
   if (!process.env.SUNO_SAKHI_DISABLE_EDGE_TTS) {
     try {
-      const edgeRes = await synthesizeEdgeFemaleVoice(cleanText, lang, 6500);
+      const edgeRes = await synthesizeEdgeFemaleVoice(cleanText, lang, 4000);
       if (edgeRes?.audioBase64) {
         return rememberTts({
           fallback: false,
