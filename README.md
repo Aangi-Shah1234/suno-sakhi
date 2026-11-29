@@ -1,41 +1,112 @@
-# Suno-Sakhi — Voice-First, Zero-Trace Legal & Safety Companion
+# Suno-Sakhi
 
-> **Scaler × Wispr Flow: Build for Bharat** | Theme: **Public Infrastructure and Civic Services**
+Voice-first, privacy-safe legal and safety web companion for women in India.  
+Built for **Scaler x Wispr Flow: Build for Bharat** (Theme: Public Infrastructure and Civic Services).
 
-**Suno-Sakhi** is a zero-login, zero-trace, voice-first web companion empowering women in India (Tier-2, Tier-3 cities, and rural areas) to understand their legal rights and reach verified public safety infrastructure (**181 Women Helpline**, **112 Police**, **15100 NALSA Free Legal Aid**, **1930 Cyber Crime**, and **700+ Sakhi One Stop Centres**) in **Hindi, Gujarati, and Hinglish**—without leaving a browser or chat history on shared family smartphones.
-
----
-
-## ✨ Key Features
-- **Zero-Login & Zero-Trace Privacy:** 1-tap start with no account or OTP. User conversations are never stored in any database or `localStorage`; ephemeral follow-up memory is kept strictly in RAM and wiped on exit.
-- **Verified Legal RAG (No Hallucinations):** Answers are grounded in a closed, verified Indian legal knowledge base (`data/legal_kb.json`) covering PWDVA 2005, BNS Sec 74–78 (Eve-Teasing/Stalking), POSH Act 2013, BNS Sec 137–140 (Kidnapping), Cyber Crime 1930, Dowry BNS Sec 85, Zero FIR, and NALSA Sec 12.
-- **Wispr Flow + Multilingual Voice:** Seamless voice input via **Wispr Flow** (auto-wipes dictated text in 1.5s) and browser SpeechRecognition, paired with optional **Sarvam AI** Indian TTS (with automatic browser TTS fallback).
-- **Memory vs. Privacy:** Includes a **🔁 Repeat Slowly** button (`0.75×` speed), a **30-second Auto-Wipe "Safe Glance" card**, an **Audio-Only Mode**, and a context-free **Share Safely** WhatsApp link.
-- **Panic Shield (`Esc` / Quick Hide):** Instantly disguises the entire tab as an innocent working *"StudyNotes • Calculator"* and wipes session state.
-- **Live GPS Sakhi Centre Finder:** Uses Haversine distance on verified One Stop Centre coordinates (`data/sakhi_centres.json`).
+Suno-Sakhi helps women across India understand their exact legal rights, prepare a Zero FIR, and reach free government support in **English, Hindi, and Gujarati** without creating an account or leaving chat history on shared phones.
 
 ---
 
-## 🚀 Quick Start (Zero Secret Keys Required)
+## Why Suno-Sakhi Exists
 
-Suno-Sakhi starts and runs completely **without any API keys** using its built-in **Offline Verified RAG** engine.
+- **No Login, No Chat History:** Opens directly with zero registration. Conversations are never saved to any database or `localStorage`. Temporary follow-up context stays in server memory only (auto-expires in 15 minutes) and screen guidance wipes automatically after 30 seconds.
+- **Verified Indian Law Answers:** Legal information comes from a closed local SQLite database grounded in Indian statutes (**BNS 2023**, **BNSS 2023**, **PWDVA 2005**, **POSH Act 2013**, **Dowry Prohibition Act 1961**, **Hindu Succession Act Sec 14**, **IT Act Sec 66E**, and **Legal Services Authorities Act Sec 12(c)**).
+- **Works Without API Keys:** Starts and runs completely offline for legal lookup, Zero-FIR drafting, shelter search, Fake Call, and safety tools. Adding a Gemini API key enables conversational phrasing and voice-note fallback.
+- **Comforting Female Voices Only:** Speaks answers clearly aloud in female voices across Gujarati (**Dhwani**), Hindi (**Swara**), and Indian English (**Neerja**), with strict female-only browser voice fallback and a `Repeat Slowly` button. Every spoken legal answer also displays the exact law details below on the screen.
 
-### Option 1: One-Command Docker Start (Recommended)
+---
+
+## Main Features
+
+### 1. Voice & Text Guidance (`/app`)
+- **Voice Assistant & Wispr Flow:** Speak in English, Hindi, or Gujarati, or type/dictate quietly using the Wispr Flow bar (clears input immediately after sending).
+- **Whisper Mode:** Switch to softer acoustic sensitivity and slower (`0.78x`) voice replies when someone is nearby.
+- **Audio-Only Mode:** Hides text cards so only voice plays.
+
+### 2. Built-In Safety Tools
+- **Fake Call (Maa):** Simulates an incoming call from "Maa" with immediate spoken dialogue and caption so you have a calm reason to leave a room or end a conversation.
+- **Secret Code-Word SOS:** Set an everyday phrase (default: `"order pizza"`). Saying or typing it arms **112 Police Emergency** routing and finds the nearest **Sakhi One Stop Centre**.
+- **Quick Hide (`Esc`):** Clicking **Quick Hide** or pressing the **Escape** key on any page stops all audio, wipes session cards, and replaces the screen with a working **StudyNotes Calculator**.
+
+### 3. Legal & Shelter Tools
+- **Legal Library (`/library`):** Search 15 verified Indian legal topics with direct tap-to-call helpline buttons and a clear statute modal explaining real sections, timelines, and remedies.
+- **Zero-FIR Complaint Drafter (`/fir`):** Generates a structured Zero-FIR draft under **BNSS Section 173** that can be copied or downloaded as `.txt`. Saying `"Write an FIR"` in `/app` drafts one using your current legal context.
+- **Sakhi Shelter Finder (`/shelter`):** Uses optional GPS distance calculation across 18 city Sakhi One Stop Centres (`data/sakhi_centres.json`).
+- **What To Do Guide (`/guide`) & Emergency Hub (`/emergency`):** Step-by-step action guides and one-tap helpline links.
+
+---
+
+## Quick Start (No API Keys Required)
+
+Suno-Sakhi runs out of the box with zero secrets.
+
+### Option A: Docker (Recommended)
 ```bash
 docker compose up --build
 ```
-Open **`http://localhost:8080`** in your browser.
+Open `http://localhost:8080` in your browser.
 
-### Option 2: Run Locally with Node.js
+### Option B: Node.js (Node 22+)
 ```bash
 npm install
 npm start
 ```
-Open **`http://localhost:8080`** in your browser.
+Open `http://localhost:8080` in your browser.
 
-### Optional Live AI Keys
-If you want to enable live Gemini phrasing and Sarvam AI natural Indian voices, copy `.env.example` to `.env` and add:
+### Optional API Keys
+Copy `.env.example` to `.env` (never commit `.env`) if you want optional cloud enhancements:
+
 ```env
-GEMINI_API_KEY=your_key_here
-SARVAM_API_KEY=your_key_here
+GEMINI_API_KEY=your_gemini_key_here
+SARVAM_API_KEY=your_sarvam_key_here
+PORT=8080
 ```
+
+- **Without any key:** Uses local SQLite verified legal lookup, Zero-FIR drafting, Microsoft Edge Neural / browser female voices, and all safety tools.
+- **With `GEMINI_API_KEY`:** Adds conversational multi-turn phrasing in English/Hindi/Gujarati and server-side audio transcription when browser speech recognition is unavailable.
+- **With `SARVAM_API_KEY`:** Enables Sarvam AI Indian female TTS before falling back to Microsoft Neural / browser female voices.
+
+---
+
+## Safety Guardrails & Automated Testing
+
+- **Code-Level Guardrails (`guardrails.js`):**
+  - Immediate crisis override for self-harm or severe threat phrases, routing directly to **112**, **181**, and **14416 / 1800-599-0019** without calling an LLM.
+  - Prompt-injection and harmful-request filtering before LLM calls.
+  - Post-LLM output sanitization and phone-number verification so unverified numbers are never shown.
+  - In-memory rate limiting on API routes.
+
+- **Run Automated Tests (Offline Zero-Key Harness):**
+```bash
+npm test
+```
+Verifies server boot with zero API keys, all 7 routes (`200 OK`), English/Hindi/Gujarati RAG and multi-turn follow-up accuracy, crisis override, injection blocking, output verification, GPS lookup, FIR drafting, and session wipe.
+
+---
+
+## Project Structure
+
+| Path | Purpose |
+|------|---------|
+| `server.js` | Express server, `/api/ask`, `/api/voice-ask`, `/api/tts`, `/api/fir-draft`, `/api/nearest-centre` |
+| `db.js` | Local SQLite setup (`node:sqlite`), Unicode-safe Hindi/Gujarati/English search, Haversine GPS distance |
+| `guardrails.js` | Input safety checks, crisis override, output verification, HTML sanitization, rate limiter |
+| `data/legal_kb.json` | 15 verified Indian law provisions with statutory points and multilingual speech |
+| `data/sakhi_centres.json` | Directory of 18 Sakhi One Stop Centres with addresses, phones, and coordinates |
+| `public/` | Frontend pages (`index.html`, `app.html`, `library.html`, `guide.html`, `fir.html`, `shelter.html`, `emergency.html`) |
+| `public/i18n.js` | Full UI translations for English (`en-IN`), Hindi (`hi-IN`), and Gujarati (`gu-IN`) |
+| `public/shared.js` | Shared navigation, 3-column footer, Quick Hide calculator screen, and female-only voice selector |
+| `test/harness.test.js` | Built-in `node --test` automated verification suite |
+| `Dockerfile` & `docker-compose.yml` | Container setup built for zero-key cold start |
+
+---
+
+## Official Indian Helplines Covered
+
+- **181** — Women Helpline & Sakhi One Stop Centres
+- **112** — National Emergency Response (Police & Ambulance)
+- **15100** — NALSA Free Legal Aid Helpline
+- **1930** — National Cyber Crime Helpline
+- **1091** — Women Police Safety Helpline
+- **14490 / 7827170170** — National Commission for Women (NCW) Helpline & NRI Cell
+- **14416 / 1800-599-0019** — Tele-MANAS / Kiran Mental Health Support
