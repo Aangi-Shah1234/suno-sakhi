@@ -99,6 +99,11 @@
         </div>
 
         <div class="nav-right">
+          <div class="nav-font-switch" role="group" aria-label="Text size">
+            <button type="button" id="font-dec-btn" class="nav-font-btn" aria-label="Decrease text size" title="Smaller text">A-</button>
+            <button type="button" id="font-inc-btn" class="nav-font-btn" aria-label="Increase text size" title="Larger text">A+</button>
+          </div>
+
           <div class="nav-lang-switch" role="group" aria-label="Language">
             <button type="button" class="nav-lang-btn" data-lang-switch="hi-IN">हिंदी</button>
             <button type="button" class="nav-lang-btn" data-lang-switch="gu-IN">ગુજરાતી</button>
@@ -133,6 +138,16 @@
     if (ham && links) {
       ham.addEventListener("click", () => links.classList.toggle("open"));
     }
+
+    let rootFontSize = 16;
+    const decBtn = document.getElementById("font-dec-btn");
+    const incBtn = document.getElementById("font-inc-btn");
+    const applyFontSize = (next) => {
+      rootFontSize = Math.min(20, Math.max(14, next));
+      document.documentElement.style.fontSize = `${rootFontSize}px`;
+    };
+    if (decBtn) decBtn.addEventListener("click", () => applyFontSize(rootFontSize - 1));
+    if (incBtn) incBtn.addEventListener("click", () => applyFontSize(rootFontSize + 1));
   }
 
   // 2. Inject Mobile 4-Tab Bottom Navigation (matches Mobile Mockup Screen 1)

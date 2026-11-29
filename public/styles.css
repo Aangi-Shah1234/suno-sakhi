@@ -2286,15 +2286,47 @@ button { cursor: pointer; }
   .mob-tab.active { color: var(--blush-soft); }
 }
 
+.nav-font-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 99px;
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+}
+
+.nav-font-btn {
+  background: transparent;
+  color: var(--text-muted);
+  border: none;
+  border-radius: 99px;
+  padding: 4px 8px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.nav-font-btn:hover,
+.nav-font-btn:focus-visible {
+  background: rgba(244, 160, 176, 0.16);
+  color: var(--text);
+}
+
 @media (max-width: 480px) {
   .site-nav { padding: 8px 10px; gap: 6px; }
+  .nav-right { gap: 6px; }
+  .nav-font-btn { padding: 3px 6px; font-size: 0.72rem; }
+  .nav-lang-btn { padding: 4px 7px; font-size: 0.72rem; }
   .sentinel-bar { flex-wrap: wrap; gap: 6px; padding: 8px 10px; font-size: 0.76rem; }
   .stage-inner-box { padding: 14px 10px; }
   .stage-heading { font-size: 1.35rem; }
-  .orb { transform: scale(0.88); }
+  .orb { transform: scale(0.86); margin: -6px 0; }
   .voice-controls-row { flex-wrap: wrap; justify-content: center; gap: 8px; }
   .wispr-wrap { flex-wrap: wrap; gap: 8px; padding: 8px 10px; }
   .wispr-wrap input { min-width: 0; width: 100%; font-size: 0.9rem; }
+  .live-answer-box { padding: 14px 12px; }
   .btn, .pill-btn { padding: 8px 12px; font-size: 0.82rem; }
 }
 
