@@ -132,7 +132,7 @@ function wipeCards() {
     statusSub.textContent =
       typeof window.t === "function"
         ? window.t("app_orb_sub")
-        : "No rush. Speak comfortably in English, Hindi, or Gujarati.";
+        : "No rush. Speak comfortably in English or Hindi.";
   }
   if (codewordBox) codewordBox.classList.remove("armed");
   if (smartCard) smartCard.classList.remove("sos-armed");
@@ -197,7 +197,7 @@ const labels = {
   },
   "en-IN": {
     idle: "You are safe here",
-    sub: "No rush. Speak comfortably in English, Hindi, or Gujarati.",
+    sub: "No rush. Speak comfortably in English or Hindi.",
     listening: "Suno-Sakhi is listening — speak now...",
     greeting: "Welcome to Suno-Sakhi. You can ask anything."
   }
@@ -1039,7 +1039,7 @@ function applyWhisperState(enabled) {
     if (wisprInput) wisprInput.placeholder = "Whisper or type quietly via Wispr Flow...";
   } else {
     acousticBadge.textContent = typeof window.t === "function" ? window.t("app_acoustic_normal") : "Normal Mode";
-    statusSub.textContent = typeof window.t === "function" ? window.t("app_orb_sub") : "No rush. Speak comfortably in English, Hindi, or Gujarati.";
+    statusSub.textContent = typeof window.t === "function" ? window.t("app_orb_sub") : "No rush. Speak comfortably in English or Hindi.";
     if (wisprInput) wisprInput.placeholder = typeof window.t === "function" ? window.t("app_wispr_ph") : "Type or dictate safely via Wispr Flow...";
   }
 }
