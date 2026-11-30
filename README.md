@@ -5,6 +5,9 @@ Built for **Scaler x Wispr Flow: Build for Bharat** (Theme: Public Infrastructur
 
 Suno-Sakhi helps women across India understand their exact legal rights, prepare a Zero FIR, and reach free government support in **English, Hindi, and Gujarati** without creating an account or leaving chat history on shared phones.
 
+- **Live Demo (Render):** `https://suno-sakhi.onrender.com/` *(uses `GEMINI_API_KEY` via Render Environment Variables for enhanced conversational phrasing)*
+- **Local / GitHub Mode:** Runs 100% locally with **zero API keys required** using built-in SQLite and `msedge-tts` / browser female voices.
+
 ---
 
 ## Why Suno-Sakhi Exists
