@@ -687,30 +687,84 @@ app.get("/api/centres", (req, res) => {
 app.post("/api/fir-draft", apiLimiter, async (req, res) => {
   const name = sanitizeFirField(req.body?.name, "[Complainant Name]", 120);
   const when = sanitizeFirField(req.body?.when, "", 80);
-  const where = sanitizeFirField(req.body?.where, "[Location of Incident]", 180);
-  const who = sanitizeFirField(req.body?.who, "[Accused Name / Relationship]", 180);
-  const what = sanitizeFirField(req.body?.what, "", 800);
+  let where = sanitizeFirField(req.body?.where, "", 180);
+  let who = sanitizeFirField(req.body?.who, "", 180);
+  const rawWhat = sanitizeFirField(req.body?.what, "", 800);
   const category = sanitizeFirField(req.body?.category, "", 100);
 
-  const topMatches = searchTopLegalKnowledge(`${category} ${what}`, null, 2);
-  const matched = topMatches[0];
+  // Deduplicate repeated voice phrases (e.g. "my in laws are harassing my in laws are harassing me")
+  const what = rawWhat.replace(/\b(.{8,60}?)\s+\1\b/gi, "$1").trim();
+
+  // Strip generic "for this FIR / write FIR" filler when matching the substantive offence
+  const searchQuery = `${category} ${what}`
+    .replace(/\b(for\s+this\s+fir|write\s+(an?\s+)?fir|draft\s+(an?\s+)?fir|zero\s+fir|his\s+name)\b/gi, " ")
+    .trim();
+  const topMatches = searchTopLegalKnowledge(searchQuery || `${category} ${what}`, null, 3);
+  const substantive = topMatches.find((m) => m.id !== "fir" && m.id !== "general") || topMatches[0];
+  const matched = substantive;
+
+  // Auto-infer Who and Where from the incident description if the user left them blank
+  if (!who) {
+    if (/\b(in[-\s]?laws|sasural|mother[-\s]?in[-\s]?law|father[-\s]?in[-\s]?law)\b/i.test(what)) {
+      who = "In-laws / Husband's Family";
+    } else if (/\b(husband|pati)\b/i.test(what)) {
+      who = "Husband";
+    } else if (/\b(boss|manager|supervisor|colleague|employer)\b/i.test(what)) {
+      who = "Employer / Workplace Supervisor";
+    } else {
+      who = "[Accused Name / Relationship]";
+    }
+  }
+  if (!where) {
+    if (/\b(home|house|sasural|in[-\s]?laws|matrimonial)\b/i.test(what)) {
+      where = "Matrimonial / Shared Home";
+    } else if (/\b(office|workplace|company|work)\b/i.test(what)) {
+      where = "Workplace / Office";
+    } else {
+      where = "[Location of Incident]";
+    }
+  }
+
   const now = new Date();
   const dateStr =
     when ||
     now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
   const timeStr = now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" });
 
-  let incidentBlock = what || matched.body;
+  let subjectLine = `Formal Complaint regarding ${matched.title}`;
+  let incidentBlock = what
+    ? `I am facing ${matched.title.toLowerCase()} (${matched.badge}). Specifically, ${what}. This has caused me serious distress and threatens my safety and legal rights.`
+    : matched.body;
+
   if (process.env.GEMINI_API_KEY && what.length > 8) {
     const gemRes = await callGemini(
       [
         {
-          text: `Rewrite the following statement into a clear, formal, respectful 3-4 sentence Indian police Zero-FIR incident paragraph in English without adding any fake facts. Applicable Law: ${matched.badge}. Statement: "${what}"`
+          text: `You are drafting a formal Indian police Zero-FIR complaint.
+User's raw statement: "${what}"
+Known accused: "${who}" | Known location: "${where}" | Applicable Law: ${matched.badge} (${matched.title})
+Return strict JSON with 4 string fields:
+1. "subject": Crisp 6-12 word police complaint subject line citing ${matched.title}.
+2. "who": Accused person/relationship extracted from the statement if "${who}" is a placeholder, otherwise keep "${who}".
+3. "where": Incident location extracted from the statement if "${where}" is a placeholder, otherwise keep "${where}".
+4. "incidentParagraph": Clear, formal, respectful 3-4 sentence Indian police Zero-FIR incident paragraph in English summarizing only the facts provided (never invent names, dates, or fake facts).`
         }
       ],
-      { expectJson: false, temperature: 0.25, timeoutMs: 3200 }
+      { expectJson: true, temperature: 0.2, timeoutMs: 4200 }
     );
-    if (gemRes?.text) incidentBlock = stripHtmlAndControl(gemRes.text, 900) || incidentBlock;
+    if (gemRes?.text) {
+      try {
+        const parsed = JSON.parse(gemRes.text);
+        if (parsed.subject) subjectLine = stripHtmlAndControl(parsed.subject, 160) || subjectLine;
+        if (parsed.who && who.startsWith("[")) who = stripHtmlAndControl(parsed.who, 140) || who;
+        if (parsed.where && where.startsWith("[")) where = stripHtmlAndControl(parsed.where, 140) || where;
+        if (parsed.incidentParagraph) {
+          incidentBlock = stripHtmlAndControl(parsed.incidentParagraph, 900) || incidentBlock;
+        }
+      } catch {
+        // Keep deterministic customized block
+      }
+    }
   }
 
   const draft = `ZERO FIR / FORMAL INCIDENT COMPLAINT
@@ -721,7 +775,7 @@ To,
 The Officer-in-Charge,
 Nearest Police Station (Zero FIR — Mandatory Registration under BNSS)
 
-Subject: Formal Complaint regarding ${matched.title}
+Subject: ${subjectLine}
 
 Respected Sir/Madam,
 

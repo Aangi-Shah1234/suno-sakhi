@@ -136,7 +136,11 @@
       micBtn.style.display = "none";
     }
 
-    document.getElementById("generate-fir-btn").addEventListener("click", async () => {
+    const genBtn = document.getElementById("generate-fir-btn");
+    genBtn.addEventListener("click", async () => {
+      const origLabel = genBtn.textContent;
+      genBtn.disabled = true;
+      genBtn.textContent = "Customizing Zero-FIR Draft...";
       try {
         const res = await fetch("/api/fir-draft", {
           method: "POST",
@@ -159,6 +163,9 @@
         lawBadge.textContent = data.badge || "Zero FIR Ready";
       } catch {
         outputEl.value = "Unable to connect to server.";
+      } finally {
+        genBtn.disabled = false;
+        genBtn.textContent = origLabel;
       }
     });
 
