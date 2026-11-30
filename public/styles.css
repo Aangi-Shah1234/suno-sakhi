@@ -53,6 +53,14 @@ button { cursor: pointer; }
 .hidden { display: none !important; }
 
 /* ============= SHARED TOP NAVIGATION ============= */
+#shared-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(13, 14, 23, 0.94);
+  backdrop-filter: blur(20px);
+}
+
 .site-nav {
   position: sticky;
   top: 0;
