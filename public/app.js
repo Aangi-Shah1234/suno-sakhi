@@ -1050,7 +1050,7 @@ window.switchAppStage = function (stageKey) {
   const targetViewId = stageKey === "whisper" ? "view-voice" : `view-${stageKey}`;
   stageViews.forEach((v) => v.classList.toggle("active", v.id === targetViewId));
 
-  if (whisperBanner) whisperBanner.classList.toggle("hidden", stageKey !== "whisper");
+  if (whisperBanner) whisperBanner.classList.remove("hidden");
   if (stageKey === "whisper") {
     applyWhisperState(true);
   } else if (stageKey === "voice") {
