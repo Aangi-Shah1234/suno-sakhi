@@ -462,6 +462,15 @@ function applyAskResponse(data, isCodeword = false) {
     }
   };
 
+  if (!audioOnlyMode && data.action === "fir_draft") {
+    if (firPreview) firPreview.value = data.firDraft || "";
+    if (typeof window.switchAppStage === "function") window.switchAppStage("fir");
+    if (firCardBox) {
+      firCardBox.classList.add("pulse-highlight");
+      setTimeout(() => firCardBox.classList.remove("pulse-highlight"), 3500);
+    }
+  }
+
   statusSub.textContent = tr("app_preparing_voice", "Preparing voice & legal guidance...");
   revealTimer = setTimeout(revealUI, 5500);
   speak(data.spokenText, currentLang, 0.92, data.fallbackEnglish, revealUI);
@@ -652,34 +661,61 @@ function stopDecibelMonitor() {
 const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let recognition = null;
 let gotSpeechResult = false;
+let latestSpeechTranscript = "";
+let silenceSubmitTimer = null;
+
+function finalizeSpeechCapture() {
+  if (silenceSubmitTimer) {
+    clearTimeout(silenceSubmitTimer);
+    silenceSubmitTimer = null;
+  }
+  const textToSend = latestSpeechTranscript.trim();
+  if (!textToSend || gotSpeechResult) return;
+  gotSpeechResult = true;
+  latestSpeechTranscript = "";
+  if (recognition) {
+    try { recognition.stop(); } catch {}
+  }
+  stopMicUI();
+  askBackend(textToSend);
+}
 
 if (SpeechRecognition) {
   recognition = new SpeechRecognition();
-  recognition.continuous = false;
+  recognition.continuous = true;
   recognition.interimResults = true;
 
   recognition.onresult = (e) => {
-    let transcript = "";
-    let isFinal = false;
-    for (let i = e.resultIndex; i < e.results.length; i++) {
-      transcript += e.results[i][0].transcript;
-      if (e.results[i].isFinal) isFinal = true;
+    let finalPart = "";
+    let interimPart = "";
+    for (let i = 0; i < e.results.length; i++) {
+      const chunk = e.results[i][0].transcript;
+      if (e.results[i].isFinal) {
+        finalPart += chunk + " ";
+      } else {
+        interimPart += chunk;
+      }
     }
-    transcript = transcript.trim();
-    if (!transcript) return;
+    const fullTranscript = (finalPart + interimPart).trim();
+    if (!fullTranscript) return;
 
-    statusSub.textContent = `Hearing: "${transcript}"`;
-    if (isFinal) {
-      gotSpeechResult = true;
-      try { recognition.stop(); } catch {}
-      stopMicUI();
-      askBackend(transcript);
-    }
+    latestSpeechTranscript = fullTranscript;
+    statusSub.textContent = `Hearing: "${fullTranscript}"`;
+    if (silenceSubmitTimer) clearTimeout(silenceSubmitTimer);
+    silenceSubmitTimer = setTimeout(finalizeSpeechCapture, 1800);
   };
 
   recognition.onerror = (e) => {
+    if (silenceSubmitTimer) {
+      clearTimeout(silenceSubmitTimer);
+      silenceSubmitTimer = null;
+    }
     stopMicUI();
     if (gotSpeechResult || e.error === "aborted") return;
+    if (latestSpeechTranscript.trim()) {
+      finalizeSpeechCapture();
+      return;
+    }
     if (e.error === "not-allowed" || e.error === "service-not-allowed") {
       statusSub.textContent = "Mic permission blocked — allow microphone access in browser or type/dictate via Wispr Flow below.";
     } else if (e.error === "network") {
@@ -698,6 +734,14 @@ if (SpeechRecognition) {
   };
 
   recognition.onend = () => {
+    if (silenceSubmitTimer) {
+      clearTimeout(silenceSubmitTimer);
+      silenceSubmitTimer = null;
+    }
+    if (!gotSpeechResult && latestSpeechTranscript.trim()) {
+      finalizeSpeechCapture();
+      return;
+    }
     if (isListening) {
       stopMicUI();
       if (!gotSpeechResult) {
@@ -829,6 +873,10 @@ micBtn.addEventListener("click", () => {
     return;
   }
   if (isListening) {
+    if (latestSpeechTranscript.trim()) {
+      finalizeSpeechCapture();
+      return;
+    }
     if (recognition) {
       try { recognition.stop(); } catch {}
     }
@@ -847,6 +895,11 @@ micBtn.addEventListener("click", () => {
   }
 
   gotSpeechResult = false;
+  latestSpeechTranscript = "";
+  if (silenceSubmitTimer) {
+    clearTimeout(silenceSubmitTimer);
+    silenceSubmitTimer = null;
+  }
   recognition.lang = currentLang;
 
   // Avoid concurrent getUserMedia calls while SpeechRecognition holds mic access

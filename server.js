@@ -144,15 +144,22 @@ function pcmL16ToWavBase64(pcmBase64, sampleRate = 24000, channels = 1) {
 
 function detectFirCommand(query) {
   const qLower = (query || "").trim().toLowerCase();
-  if (/^(can|could|will|would|please)\s+(you\s+)?(please\s+)?(help\s+me\s+)?(write|draft|create|prepare|generate)\b.*\b(zero\s*)?(fir|complaint|shikayat)\b/i.test(qLower)) {
-    return true;
+  if (
+    /\b(write|draft|create|prepare|generate|make)\s+(my|me\s+an?|an?\s+)?(zero\s*)?(fir|police\s+complaint|complaint|shikayat)\b/i.test(qLower) ||
+    /\b(help\s+me|want\s+to|need\s+(?:an?\s+)?)\s*(write|draft|create|prepare|make)?\s*(?:an?\s+)?(zero\s*)?(fir|complaint|shikayat)\b/i.test(qLower) ||
+    /^(can|could|will|would|please)\s+(you\s+)?(please\s+)?(help\s+me\s+)?(write|draft|create|prepare|generate)\b.*\b(zero\s*)?(fir|complaint|shikayat)\b/i.test(qLower)
+  ) {
+    if (!/^(how|where|what|why|when)\b/i.test(qLower)) return true;
   }
   if (/^(how|can|could|where|what|why|when|is|does|should|kya|kaise|क्या|कैसे|શું|કેવી રીતે)\b/i.test(qLower)) {
+    if (/(fir|एफआईआर|એફઆઈઆર).*(लिख|बना|तैयार|લખ|બનાવ)|(लिख|बना|तैयार|લખ|બનાવ).*(fir|एफआईआर|એફઆઈઆર)/i.test(qLower)) {
+      return true;
+    }
     return false;
   }
   return (
     /^(write|draft|create|prepare|generate|likh|likho)\b.*\b(fir|complaint|shikayat)\b/i.test(qLower) ||
-    /\b(write|draft|prepare|generate)\s+(my|an?\s+)?(zero\s*)?fir\b/i.test(qLower) ||
+    /(fir|एफआईआर|એફઆઈઆર)\s*(लिख|लख|बना|લખ|બનાવ)/i.test(qLower) ||
     qLower.includes("एफआईआर लिख") ||
     qLower.includes("એફઆઈઆર લખ")
   );
@@ -286,18 +293,18 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
         : "Yes — Writing Your Zero-FIR Draft";
     cardBody =
       lang === "hi-IN"
-        ? "आपका औपचारिक ज़ीरो-FIR ड्राफ्ट दाईं ओर तैयार है। आप इसे पढ़, कॉपी या .TXT में डाउनलोड कर सकती हैं।"
+        ? "आपका औपचारिक ज़ीरो-FIR ड्राफ्ट ज़ीरो-FIR ड्राफ्टर टैब में तैयार कर दिया गया है। आप इसे पढ़, कॉपी या .TXT में डाउनलोड कर सकती हैं।"
         : lang === "gu-IN"
-        ? "તમારો ઔપચારિક ઝીરો-FIR ડ્રાફ્ટ જમણી બાજુ તૈયાર છે. તમે તેને વાંચી, કોપી કે .TXT તરીકે ડાઉનલોડ કરી શકો છો."
-        : "Your formal Zero-FIR complaint draft has been written into the Zero-FIR Drafter on the right. Review details, copy, or download .TXT.";
+        ? "તમારો ઔપચારિક ઝીરો-FIR ડ્રાફ્ટ ઝીરો-FIR ડ્રાફ્ટર ટેબમાં તૈયાર કરી દેવામાં આવ્યો છે. તમે તેને વાંચી, કોપી કે .TXT તરીકે ડાઉનલોડ કરી શકો છો."
+        : "Your formal Zero-FIR complaint draft has already been generated in the Zero-FIR Drafter tab. Review details, copy, or download .TXT.";
     spokenText =
       lang === "hi-IN"
-        ? "हाँ, मैं अभी आपका ज़ीरो-FIR शिकायत ड्राफ्ट लिख रही हूँ। यह दाईं ओर तैयार है — आप इसे पढ़, कॉपी या डाउनलोड कर सकती हैं।"
+        ? "मैंने आपका ज़ीरो-FIR शिकायत ड्राफ्ट पहले ही ज़ीरो-FIR ड्राफ्टर टैब में तैयार कर दिया है — आप इसे पढ़, कॉपी या डाउनलोड कर सकती हैं।"
         : lang === "gu-IN"
-        ? "હા, હું અત્યારે તમારો ઝીરો-FIR ફરિયાદ ડ્રાફ્ટ લખી રહી છું. તે જમણી બાજુ તૈયાર છે — તમે તેને વાંચી, કોપી કે ડાઉનલોડ કરી શકો છો."
-        : "Yes, I am writing your Zero-FIR complaint draft now. It is ready in the Zero-FIR panel on the right for you to review, copy, or download.";
+        ? "મેં તમારો ઝીરો-FIR ફરિયાદ ડ્રાફ્ટ પહેલેથી જ ઝીરો-FIR ડ્રાફ્ટર ટેબમાં તૈયાર કરી દીધો છે — તમે તેને વાંચી, કોપી કે ડાઉનલોડ કરી શકો છો."
+        : "I have already drafted your Zero-FIR complaint in the Zero-FIR Drafter tab on your screen. You can review, copy, or download it right now.";
     fallbackEnglish =
-      "Yes, I am writing your Zero-FIR complaint draft now. It is ready on the right panel to copy or download.";
+      "I have already drafted your Zero-FIR complaint in the Zero-FIR Drafter tab on your screen to copy or download.";
   }
 
   // Upgrade reply with Live Gemini Multi-Topic RAG when GEMINI_API_KEY is configured
@@ -338,10 +345,10 @@ User's current input: "${cleanQ}"
 Is this an explicit command to write an FIR?: ${isFirCommand ? "YES" : "NO"}
 
 Return strict JSON with these 4 string fields:
-1. "spokenText": 2 to 3 warm, crystal-clear spoken sentences in plain everyday ${langName} so any listener easily understands without heavy legal jargon. Explicitly state the exact Indian law/section protecting them (for example "${matched.badge}") and clearly add that the full law details are shown below on their screen. ${
+1. "spokenText": 2 to 3 warm, crystal-clear spoken sentences in plain everyday ${langName} so any listener easily understands without heavy legal jargon. Explicitly state the exact Indian law/section protecting them (for example "${matched.badge}"). ${
       isFirCommand
-        ? 'Start by confirming you are writing their Zero-FIR complaint draft right now.'
-        : ""
+        ? 'Start by clearly confirming that you have already drafted their Zero-FIR complaint in the Zero-FIR Drafter tab on their screen so they can review, copy, or download it.'
+        : 'Clearly add that the full law details are shown below on their screen.'
     }
 2. "cardTitle": Short 4-7 word heading in ${langName} summarizing the legal advice.
 3. "cardBody": Clear 2-sentence actionable summary in ${langName} citing exact sections/helplines from the context above.
@@ -358,6 +365,15 @@ Return strict JSON with these 4 string fields:
         const verified = sanitizeAndVerifyLLMOutput(parsed);
         if (verified) {
           spokenText = verified.spokenText;
+          if (isFirCommand && !/(fir|ડ્રાફ્ટ|ड्राफ्ट|टैब|ટેબ|tab)/i.test(spokenText)) {
+            const firPrefix =
+              lang === "hi-IN"
+                ? "मैंने आपका ज़ीरो-FIR ड्राफ्ट पहले ही ज़ीरो-FIR ड्राफ्टर टैब में तैयार कर दिया है। "
+                : lang === "gu-IN"
+                ? "મેં તમારો ઝીરો-FIR ડ્રાફ્ટ પહેલેથી જ ઝીરો-FIR ડ્રાફ્ટર ટેબમાં તૈયાર કરી દીધો છે. "
+                : "I have already drafted your Zero-FIR in the Zero-FIR Drafter tab on your screen. ";
+            spokenText = firPrefix + spokenText;
+          }
           if (verified.cardTitle) cardTitle = verified.cardTitle;
           cardBody = verified.cardBody;
           if (verified.incidentSummary) customIncidentSummary = verified.incidentSummary;

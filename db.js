@@ -101,6 +101,20 @@ function tokenize(text) {
     .filter((w) => w.length >= 2);
 }
 
+const STOPWORDS = new Set([
+  "the", "and", "for", "are", "but", "not", "you", "all", "can", "had", "her", "was", "one",
+  "our", "out", "has", "his", "how", "its", "may", "now", "see", "she", "two", "way", "who",
+  "did", "get", "let", "put", "say", "too", "use", "any", "ask", "him", "own", "why", "will",
+  "with", "that", "this", "from", "have", "they", "what", "when", "where", "which", "would",
+  "could", "should", "there", "their", "about", "being", "please", "tell", "want", "need",
+  "hai", "hain", "kya", "kaise", "kar", "karo", "mera", "meri", "mere", "mujhe", "hum", "aap",
+  "nahi", "nhi", "bhi", "aur", "par", "koi", "kuch", "yeh", "woh", "liye", "raha", "rahi",
+  "है", "हैं", "क्या", "कैसे", "कर", "करो", "मेरा", "मेरी", "मेरे", "मुझे", "हम", "आप",
+  "नहीं", "भी", "और", "पर", "कोई", "कुछ", "यह", "वह", "लिए", "रहा", "रही", "चाहिए",
+  "છે", "શું", "કેવી", "રીતે", "કરો", "મારા", "મારી", "મારે", "મને", "અમે", "તમે",
+  "નથી", "પણ", "અને", "પર", "કોઈ", "કંઈ", "આ", "તે", "માટે", "રહ્યા", "જોઈએ"
+]);
+
 const FOLLOWUP_CONTINUATION_RE = /\b(more|explain|detail|details|next|further|elaborate|what else|tell me more|step by step|aur|vistar|aage)\b|और|विस्तार|आगे|વધુ|વિગત|આગળ/i;
 
 function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
@@ -112,6 +126,7 @@ function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
   if (exactIdMatch) return [exactIdMatch];
 
   const qTokens = tokenize(q);
+  const uniqueContentTokens = [...new Set(qTokens)].filter((tok) => !STOPWORDS.has(tok));
 
   // Explicit short continuation ("tell me more", "what next?") stays on previous topic
   if (prevMatchedId && qTokens.length <= 4 && FOLLOWUP_CONTINUATION_RE.test(q)) {
@@ -124,30 +139,38 @@ function searchTopLegalKnowledge(query, prevMatchedId = null, limit = 3) {
   for (const row of rows) {
     const keywords = JSON.parse(row.keywords);
     let score = 0;
+    let keywordHits = 0;
 
     for (const kw of keywords) {
       const k = kw.normalize("NFC").toLowerCase();
       const isMultiWord = /\s/.test(k);
       if (isMultiWord) {
-        if (q.includes(k)) score += 6;
+        if (q.includes(k)) {
+          score += 6;
+          keywordHits += 1;
+        }
       } else if (qTokens.includes(k)) {
         score += k.length > 4 ? 5 : 4;
+        keywordHits += 1;
       } else if (k.length >= 5) {
         const stem = k.slice(0, 5);
-        if (qTokens.some((tok) => tok.length >= 5 && (tok.startsWith(stem) || k.startsWith(tok.slice(0, 5))))) {
+        if (uniqueContentTokens.some((tok) => tok.length >= 5 && (tok.startsWith(stem) || k.startsWith(tok.slice(0, 5))))) {
           score += 2;
+          keywordHits += 1;
         }
       }
     }
 
-    const docText = `${row.title} ${row.badge} ${row.body} ${row.speech_en} ${row.speech_hi} ${row.speech_gu} ${row.law_points || ""}`.toLowerCase();
-    for (const tok of qTokens) {
-      if (tok.length >= 3 && docText.includes(tok)) {
+    const docTokens = new Set(
+      tokenize(`${row.title} ${row.badge} ${row.body} ${row.speech_en} ${row.speech_hi} ${row.speech_gu} ${row.law_points || ""}`)
+    );
+    for (const tok of uniqueContentTokens) {
+      if (tok.length >= 3 && docTokens.has(tok)) {
         score += 1;
       }
     }
 
-    if (score >= 2) scored.push({ row, score });
+    if (keywordHits > 0 || score >= 3) scored.push({ row, score });
   }
 
   scored.sort((a, b) => b.score - a.score);
