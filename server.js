@@ -609,7 +609,8 @@ app.post("/api/tts", apiLimiter, async (req, res) => {
   // Primary free, unlimited female neural voices for Gujarati (Dhwani), Hindi (Swara), English (Neerja)
   if (!process.env.SUNO_SAKHI_DISABLE_EDGE_TTS) {
     try {
-      const edgeRes = await synthesizeEdgeFemaleVoice(cleanText, lang, 4000);
+      const edgeTimeoutMs = lang === "gu-IN" ? 8000 : 4500;
+      const edgeRes = await synthesizeEdgeFemaleVoice(cleanText, lang, edgeTimeoutMs);
       if (edgeRes?.audioBase64) {
         return rememberTts({
           fallback: false,

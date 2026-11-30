@@ -286,9 +286,10 @@ async function speak(text, lang, rate = null, fallbackEnglish = null, onSpeakSta
 
   const seq = ++ttsSeq;
   ttsAbortController = new AbortController();
+  const ttsTimeoutMs = lang === "gu-IN" ? 8500 : 4500;
   const tid = setTimeout(() => {
     if (ttsAbortController) ttsAbortController.abort();
-  }, 4500);
+  }, ttsTimeoutMs);
 
   try {
     const res = await fetch("/api/tts", {
@@ -472,7 +473,8 @@ function applyAskResponse(data, isCodeword = false) {
   }
 
   statusSub.textContent = tr("app_preparing_voice", "Preparing voice & legal guidance...");
-  revealTimer = setTimeout(revealUI, 5500);
+  const revealTimeoutMs = currentLang === "gu-IN" ? 9000 : 5500;
+  revealTimer = setTimeout(revealUI, revealTimeoutMs);
   speak(data.spokenText, currentLang, 0.92, data.fallbackEnglish, revealUI);
 }
 
