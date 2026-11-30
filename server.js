@@ -144,6 +144,9 @@ function pcmL16ToWavBase64(pcmBase64, sampleRate = 24000, channels = 1) {
 
 function detectFirCommand(query) {
   const qLower = (query || "").trim().toLowerCase();
+  if (/^(can|could|will|would|please)\s+(you\s+)?(please\s+)?(help\s+me\s+)?(write|draft|create|prepare|generate)\b.*\b(zero\s*)?(fir|complaint|shikayat)\b/i.test(qLower)) {
+    return true;
+  }
   if (/^(how|can|could|where|what|why|when|is|does|should|kya|kaise|क्या|कैसे|શું|કેવી રીતે)\b/i.test(qLower)) {
     return false;
   }
@@ -324,6 +327,7 @@ async function runAskPipeline({ query = "", lang = "en-IN", sessionId = "", isCo
 
     const prompt = `You are Suno-Sakhi, a calm, empowering female legal & safety companion for women in India.
 STRICT GROUNDING RULE: Base your legal facts ONLY on the verified Indian law provisions provided below (and standard Indian women helplines 181, 112, 15100, 1930, 1091). Never fabricate section numbers or helplines.
+APP CAPABILITY RULE: Suno-Sakhi HAS a built-in Zero-FIR Complaint Drafter in the app. NEVER say "I cannot draft an FIR" or "I cannot write a complaint". If the user wants an FIR, guide them to the Zero-FIR Drafter or confirm it is ready.
 
 ${recentHistoryText}
 
