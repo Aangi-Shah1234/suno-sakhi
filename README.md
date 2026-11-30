@@ -3,7 +3,7 @@
 Voice-first, privacy-safe legal and safety web companion for women in India.  
 Built for **Scaler x Wispr Flow: Build for Bharat** (Theme: Public Infrastructure and Civic Services).
 
-Suno-Sakhi helps women across India understand their exact legal rights, prepare a Zero FIR, and reach free government support in **English, Hindi, and Gujarati** without creating an account or leaving chat history on shared phones.
+Suno-Sakhi helps women across India understand their exact legal rights, prepare a Zero FIR, and reach free government support in **English and Hindi** without creating an account or leaving chat history on shared phones.
 
 - **Live Demo (Render):** `https://suno-sakhi.onrender.com/` *(uses `GEMINI_API_KEY` via Render Environment Variables for enhanced conversational phrasing)*
 - **Local / GitHub Mode:** Runs 100% locally with **zero API keys required** using built-in SQLite and `msedge-tts` / browser female voices.
@@ -15,7 +15,7 @@ Suno-Sakhi helps women across India understand their exact legal rights, prepare
 - **No Login, No Chat History:** Opens directly with zero registration. Conversations are never saved to any database or `localStorage`. Temporary follow-up context stays in server memory only (auto-expires in 15 minutes) and screen guidance wipes automatically after 60 seconds.
 - **Verified Indian Law Answers:** Legal information comes from a closed local SQLite database grounded in Indian statutes (**BNS 2023**, **BNSS 2023**, **PWDVA 2005**, **POSH Act 2013**, **Dowry Prohibition Act 1961**, **Hindu Succession Act Sec 14**, **IT Act Sec 66E**, and **Legal Services Authorities Act Sec 12(c)**).
 - **Works Without API Keys:** Starts and runs completely offline for legal lookup, Zero-FIR drafting, shelter search, Fake Call, and safety tools. Adding a Gemini API key enables conversational phrasing and voice-note fallback.
-- **Comforting Female Voices Only:** Speaks answers clearly aloud in female voices across Gujarati (**Dhwani**), Hindi (**Swara**), and Indian English (**Neerja**), with strict female-only browser voice fallback and a `Repeat Slowly` button. Every spoken legal answer also displays the exact law details below on the screen.
+- **Comforting Female Voices Only:** Speaks answers clearly aloud in female voices across Hindi (**Swara**) and Indian English (**Neerja**), with strict female-only browser voice fallback and a `Repeat Slowly` button. Every spoken legal answer also displays the exact law details below on the screen.
 
 ---
 

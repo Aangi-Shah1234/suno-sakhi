@@ -101,7 +101,6 @@
         <div class="nav-right">
           <div class="nav-lang-switch" role="group" aria-label="Language">
             <button type="button" class="nav-lang-btn" data-lang-switch="hi-IN">हिंदी</button>
-            <button type="button" class="nav-lang-btn" data-lang-switch="gu-IN">ગુજરાતી</button>
             <button type="button" class="nav-lang-btn" data-lang-switch="en-IN">English</button>
           </div>
 
